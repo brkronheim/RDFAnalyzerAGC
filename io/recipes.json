@@ -1,0 +1,59 @@
+{
+  "reference_commit": "c37bf595519089fb1f20272721c705a20cd34d24",
+  "reference_path": "analyses/cms-open-data-ttbar/utils/config.py",
+  "reference_sha256": "5db11b32942b2b744c18c6d4e73201e8f5ff45686e1160c2b269fc1fd5b32db8",
+  "labels_are_recipe_names_not_measured_percentages": true,
+  "recipes": {
+    "4.1": [
+      "Jet_pt",
+      "Jet_eta",
+      "Jet_phi",
+      "Jet_btagCSVV2",
+      "Jet_mass",
+      "Muon_pt",
+      "Electron_pt"
+    ],
+    "15": [
+      "LHEPdfWeight",
+      "GenPart_pdgId",
+      "CorrT1METJet_phi"
+    ],
+    "25": [
+      "LHEPdfWeight",
+      "GenPart_pt",
+      "GenPart_eta",
+      "GenPart_pdgId",
+      "LHEScaleWeight"
+    ],
+    "50": [
+      "LHEPdfWeight",
+      "GenPart_pt",
+      "GenPart_eta",
+      "GenPart_phi",
+      "GenPart_pdgId",
+      "GenPart_genPartIdxMother",
+      "GenPart_statusFlags",
+      "GenPart_mass",
+      "LHEScaleWeight",
+      "GenJet_pt",
+      "GenPart_status",
+      "LHEPart_eta",
+      "LHEPart_phi",
+      "LHEPart_pt",
+      "GenJet_eta",
+      "GenJet_phi",
+      "Jet_eta",
+      "Jet_phi",
+      "SoftActivityJet_pt",
+      "SoftActivityJet_phi",
+      "SoftActivityJet_eta",
+      "GenJet_mass",
+      "Jet_pt",
+      "Jet_mass",
+      "LHEPart_mass",
+      "Jet_qgl",
+      "Jet_muonSubtrFactor",
+      "Jet_puIdDisc"
+    ]
+  }
+}

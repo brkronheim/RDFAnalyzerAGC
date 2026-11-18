@@ -1,0 +1,35 @@
+{
+  "schema": "bamboo-4j1b-systematics-source-v1",
+  "recorded_utc": "2026-11-08T00:16:50.876613+00:00",
+  "source_readiness_accepted": true,
+  "native_correctness_accepted": false,
+  "accepted_for_timing": false,
+  "contract_sha256": "da35661aae084986bbdfb0efd4535269c8dc507e95e962000671d4e76fad765e",
+  "source_sha256": {
+    "analysis.py": "ff2b15c2b3607e177a8837635fe847e4b492a81682d441808a6bc10e7b5f88c5",
+    "api_check.py": "e6d61275e91ded7a809b230e23f1301e0e6cfa97542adea288891b6d5cf2b721",
+    "contract.py": "590aaba0db24edd451b9781c84dfc423b978933f452ad3e29031ae1e07e6fc89",
+    "fixture.py": "bff463687779785722d301ac757ea1b01ba5a81f2bd465a0098c7c68e2f7f1b5",
+    "readiness.py": "0575d902ef3faa49c9373a84fcbab5efe3ae19824e9f4ad7200017142374180a",
+    "test_contract.py": "a0ff5fe97672ff38a54e48ddf392d363023b7b65b14c66083acbfb8e2e66cb57"
+  },
+  "scope": "source/API and8stdlib tests only; no Bamboo/ROOT import/execution, native build or datasets",
+  "tests": {
+    "count": 8,
+    "cpu": 83,
+    "nice": 19,
+    "log": "offline-v1/tests-accepted.log"
+  },
+  "pinned_api": "offline-v1/source-api.json",
+  "planned_backend": "Bamboo1.1.0 DataframeBackend",
+  "pending": [
+    "Write unsigned-counter fixture with ROOT on quiet host",
+    "Execute pinned Bamboo automatic graph, inspect compiled expressions and one native event loop",
+    "Compare fixture against independent RDFAnalyzerCore and bare RDF controls",
+    "Read-only preflight exact smoke/six-file bytes,sha256,entrycount and order",
+    "Validate all10slices/full27flows,sumw2,selectioncounts and generator bookkeeping on real files",
+    "Inspect actual weight-only selection reuse and shape-only acceptance migrations",
+    "Separate implementation/proof for fully compiled Bamboo backend",
+    "Matched counterbalanced>=300execute-seconds-per-worker timing campaign after correctness"
+  ]
+}

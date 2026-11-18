@@ -1,0 +1,36 @@
+Original benchmark code by Braden Kronheim is distributed under the MIT License in LICENSE.
+Third-party code and adaptations retain their upstream notices and licensing terms.
+See columnflow/NOTICE, columnflow/UPSTREAM-LICENSE, and bamboo/compiled/upstream_v1_1_0/LICENSE.
+
+The vendored Bamboo v1.1.0 compiled template and its instrumented adaptations
+in bamboo/compiled/main.cc and bamboo/systematics/compiled_ht10_main.cc retain
+the upstream Bamboo licensing notice in bamboo/compiled/upstream_v1_1_0/LICENSE.
+That directory's FindFilesystem.cmake carries its own BSD 3-Clause notice and
+accompanying Copyright.txt. A copy of GPL version 3 is in columnflow/UPSTREAM-LICENSE.
+
+Analysis task and adapted processing logic: IRIS-HEP Analysis Grand Challenge
+https://github.com/iris-hep/analysis-grand-challenge
+Active reference: v2.0.0, c37bf595519089fb1f20272721c705a20cd34d24
+Archived task-1 reference: v1.4.0, 42a095692d6db879b862e6a78d0cce50c8c47c0c
+
+MIT License
+
+Copyright (c) 2022 IRIS-HEP
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

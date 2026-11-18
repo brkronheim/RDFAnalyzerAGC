@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "agc_tag": "v2.0.0",
+  "agc_commit": "c37bf595519089fb1f20272721c705a20cd34d24",
+  "source_url": "https://github.com/iris-hep/analysis-grand-challenge/blob/c37bf595519089fb1f20272721c705a20cd34d24/analyses/atlas-open-data-hzz/HZZ_analysis_pipeline.py",
+  "source_sha256": "d982f52cbba2ac7e480786388d38033e0cd630f0ec18a295437570a879b59d07",
+  "tree": "mini",
+  "status": "planned; URLs derived from pinned source, availability requires preflight",
+  "files": [
+    {
+      "category": "Data",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/data_A.4lep.root"
+    },
+    {
+      "category": "Data",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/data_B.4lep.root"
+    },
+    {
+      "category": "Data",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/data_C.4lep.root"
+    },
+    {
+      "category": "Data",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/data_D.4lep.root"
+    },
+    {
+      "category": "z_ttbar",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_361106.Zee.4lep.root"
+    },
+    {
+      "category": "z_ttbar",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_361107.Zmumu.4lep.root"
+    },
+    {
+      "category": "z_ttbar",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_410000.ttbar_lep.4lep.root"
+    },
+    {
+      "category": "zzstar",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_363490.llll.4lep.root"
+    },
+    {
+      "category": "signal",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_345060.ggH125_ZZ4lep.4lep.root"
+    },
+    {
+      "category": "signal",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_344235.VBFH125_ZZ4lep.4lep.root"
+    },
+    {
+      "category": "signal",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_341964.WH125_ZZ4lep.4lep.root"
+    },
+    {
+      "category": "signal",
+      "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/ATLAS_HZZ/mc_341947.ZH125_ZZ4lep.4lep.root"
+    }
+  ]
+}

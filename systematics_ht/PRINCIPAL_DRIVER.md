@@ -1,0 +1,29 @@
+# Concrete principal paired-block driver and offline report
+
+`principal_driver.py` prepares and, explicitly, executes one14worker forward/reverse pair from the seven-implementation principal1M study. It reuses `principal_block.run_block`, accepted direct/compiled logger profiles, the bounded replay guard, matched original library environment, selected source/runtime checks and complete numerical/coverage/duration acceptance. It does not execute the full78worker campaign or the separate chunk study.
+
+Default planning reads only source/JSON/runtime metadata. It reconstructs the saved sustained plan from the exact accepted finite calibration and actual warm pilot and rejects a mismatch. Both actual handler/controller profiles are required. Its plan records the14worker processing floor, fast/slow observed processing projections, the full78worker floor/projections, source/profile identities and the global deadline. Guards, hashes, setup, export and slower future conditions add time; projections are not duration guarantees. A deadline below the processing floor plus120seconds is rejected. Default per-invocation deadline is6hours, while each worker remains bounded by the saved per-worker limit.
+
+```bash
+/usr/bin/python -B analyses/AGC/systematics_ht/principal_driver.py \
+  --sustained-plan /absolute/current-sustained-plan.json \
+  --activation-profile /absolute/ACTIVATION_PROFILE_V2.json \
+  --compiled-controller-profile /absolute/COMPILED_WINDOW_ACTIVATION_PROFILE_V1.json \
+  --block principal-pair0 --deadline 21600 > /absolute/principal-driver-plan.json
+```
+
+Explicit execution additionally requires a saved current driver plan, its canonical SHA and matching internal source-review readiness. The exact readiness fields are schema `agc-ht10-principal-driver-readiness-v1`, accepted `true`, the driver `plan_sha256`, its complete `source_sha256`, and scope `one reviewed principal paired block only`. These are source/drift checks within already authorized benchmarking; no new user permission question is implied. The controller requires CPU82, nice19 and idle I/O priority, with fresh CPU82/26/NIC gates for each child. It checks the parent PATH program resolution explicitly and sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to1 in child environments to retain the finite comparison policy.
+
+The separate new `principal_owned.py` leaves the frozen warm process helper unchanged. It stops running children at the earlier worker or absolute per-invocation deadline and reaches bounded owned cleanup. It checks the deadline around prelaunch guards and refuses a new processing child with insufficient remaining duration headroom. This cannot preempt blocked kernel I/O inside a guard callback: a root-owned outer wall supervisor with cleanup grace remains required around an actual invocation. Source/mock tests do not substitute for that supervisor's lifecycle validation.
+
+Accepted workers always need at least300seconds in the saved qualified scope: independently verified ROOT loop lower bounds for native variants, labelled full Runner/ChunkedIO processing windows for arrays. Setup or enclosing process time cannot waive this requirement. The full histogram/flow/variance/count/bookkeeping oracle, ordered inputs and native one-loop or exact actual file-range coverage are preserved.
+
+The existing checkpoint accepts only a contiguous immutable prefix after a safe boundary/host deferral or a completed block. Accepted rows are revalidated and never rerun. A failed or interrupted active worker is retained and requires a fresh matching block; it is not implicitly adopted or retried. A new explicit invocation gets a new global deadline while retaining the same workload/source/runtime identities. A failure during final replay postflight cannot become timing acceptance without the required byte proof.
+
+Fresh preparation is performed before entering the frozen block API, whose first raw-manifest check requires an existing file. Its first verification call receives that cached preflight proof; the final call performs a fresh postflight, retaining exactly two physical hash checks rather than three. A known failed/interrupted checkpoint is rejected cheaply before any input scan. A final postflight host deferral remains a failed block requiring a fresh matching block; this source driver does not promote that condition into boundary resume.
+
+`principal_report.py --driver-plan /absolute/principal-driver-plan.json` reads only recorded artifacts. It requires a complete accepted14row checkpoint and rechecks whole-plan/source binding, all acceptance/result/step hashes, numerical outputs, coverage, actual qualified durations and saved/recomputed metrics. It reports per-worker processing/process/verified-loop kHz, clock/setup scopes, sampled RSS, two-direction core/bare ratios and within-pair ranges before summary medians. A partial or failed block is rejected. The report does not observe a new runtime, prove missing historical deployment or treat arrays' processing windows as isolated kernels. A single pair is not the full three-pair campaign.
+
+The reporter also binds all borrowed decoder source bytes to the reviewed source inventory, retains both immutable published pre/post replay proofs and their actual six-file hash reports/owned-step records, and rejects missing/drifting postflight evidence. Physical stat witnesses are checked as historical metadata without reopening or statting the datasets. Worker owned wall/RSS/cleanup records must agree with accepted metrics. New-only source validation covers12focused methods, including actual tiny stdlib deadline/cleanup tests; these are not ROOT/backend timing results.
+
+The new driver/report remain source-validation work until actual warm acceptance, source review and supervised principal execution. No principal backend worker has been launched by this development task.

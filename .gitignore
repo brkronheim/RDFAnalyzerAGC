@@ -1,0 +1,26 @@
+# Local campaign archives include site-specific paths, logs, and frozen runtimes.
+/results/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+*.log
+
+# Generated datasets, arrays, compiled modules, and native build products.
+*.root
+*.so
+*.o
+*.npz
+*.raw
+/build/
+/build-*/
+
+# Frozen offline snapshots and worker plans live beside these adapters.
+/bamboo/systematics/offline-v*/
+/bamboo/systematics/compiled-offline-v*/
+/columnflow/systematics/offline-v*/
+
+# Local environment overrides and grid credentials.
+.env
+.env.local
+x509up_u*

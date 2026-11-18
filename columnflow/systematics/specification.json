@@ -1,0 +1,40 @@
+{
+  "schema": "agc-4j1b-systematics-v1",
+  "labels": [
+    "nominal",
+    "pt_scale_up",
+    "btag_var_0_up",
+    "btag_var_0_down",
+    "btag_var_1_up",
+    "btag_var_1_down",
+    "btag_var_2_up",
+    "btag_var_2_down",
+    "btag_var_3_up",
+    "btag_var_3_down"
+  ],
+  "region": "4j1b",
+  "bins": 25,
+  "low": 50.0,
+  "high": 550.0,
+  "flows": true,
+  "variance": "sum of squared event weights",
+  "nominal_weight": 1.0,
+  "generator_weight": "preselection bookkeeping only; not histogram weighting",
+  "normalization": "unit, no luminosity/xsec factor",
+  "pt_scale": "float32(pt * float32(1.03))",
+  "electron_selection": "pt>30f && abs(eta)<2.1f && cutBased==4 && sip3d<4f",
+  "muon_selection": "pt>30f && abs(eta)<2.1f && tightId && sip3d<4f && pfRelIso04_all<0.15f",
+  "ht_arithmetic": "double sequential sum of selected float32 pT, in original input order",
+  "jet_selection": "pt>30f && abs(eta)<2.4f && (jetId&4)!=0; original input order",
+  "region_selection": "exactly one selected lepton, >=4 selected jets, exactly one CSVv2>0.5f tag",
+  "analytic_weight": "1 +/- 0.075 * double(nominal_selected_jets[index].pt) / 50",
+  "nuisance_policy": "one at a time; shape shifts reselection and double HT; weights reuse nominal objects",
+  "excluded": [
+    "4j2b/trijet",
+    "correctionlib weights",
+    "resolution RNG",
+    "ML",
+    "calibrated JEC/JER",
+    "normalization"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "agc_tag": "v2.0.0",
+  "agc_commit": "c37bf595519089fb1f20272721c705a20cd34d24",
+  "checked_on": "2026-11-04",
+  "source_inventory_url": "https://github.com/iris-hep/analysis-grand-challenge/blob/c37bf595519089fb1f20272721c705a20cd34d24/analyses/cms-open-data-ttbar/nanoaod_inputs.json",
+  "source_inventory_sha256": "84704916322c6eb48b2f21ff7ef305ffd36aed132be5f43f1f48343cb5ef283f",
+  "validation": "Initial sets checked via remote ROOT metadata. See per-dataset validation and campaign records for additional full-read/checksum checks.",
+  "datasets": {
+    "ttbar-first-file": {
+      "files": [
+        {
+          "process": "ttbar",
+          "variation": "nominal",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "expected_entries": 1334428,
+          "entries": 1334428,
+          "bytes": 3295266958,
+          "bytes_read": 2015285
+        }
+      ],
+      "total_bytes": 3295266958,
+      "total_entries": 1334428
+    },
+    "ttbar-first-five": {
+      "files": [
+        {
+          "name": "ttbar_0",
+          "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "expected_entries": 1334428,
+          "entries": 1334428,
+          "bytes": 3295266958,
+          "bytes_read": 2015285
+        },
+        {
+          "name": "ttbar_1",
+          "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+          "expected_entries": 1297266,
+          "entries": 1297266,
+          "bytes": 3202941206,
+          "bytes_read": 1912176
+        },
+        {
+          "name": "ttbar_2",
+          "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+          "expected_entries": 1337402,
+          "entries": 1337402,
+          "bytes": 3302902541,
+          "bytes_read": 1963399
+        },
+        {
+          "name": "ttbar_3",
+          "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0003.root",
+          "expected_entries": 1228708,
+          "entries": 1228708,
+          "bytes": 3036016033,
+          "bytes_read": 1808719
+        },
+        {
+          "name": "ttbar_4",
+          "url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0004.root",
+          "expected_entries": 1191997,
+          "entries": 1191997,
+          "bytes": 2946280996,
+          "bytes_read": 1762617
+        }
+      ],
+      "total_bytes": 15783407734,
+      "total_entries": 6389801
+    },
+    "one-file-per-sample": {
+      "files": [
+        {
+          "process": "ttbar",
+          "variation": "nominal",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "expected_entries": 1334428,
+          "entries": 1334428,
+          "bytes": 3295266958,
+          "bytes_read": 2015285
+        },
+        {
+          "process": "ttbar",
+          "variation": "scaledown",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "expected_entries": 1268248,
+          "entries": 1268248,
+          "bytes": 3171359982,
+          "bytes_read": 1865476
+        },
+        {
+          "process": "ttbar",
+          "variation": "scaleup",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0000.root",
+          "expected_entries": 1278695,
+          "entries": 1278695,
+          "bytes": 3116814140,
+          "bytes_read": 1874849
+        },
+        {
+          "process": "ttbar",
+          "variation": "ME_var",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0000.root",
+          "expected_entries": 1356800,
+          "entries": 1356800,
+          "bytes": 3390631269,
+          "bytes_read": 2032940
+        },
+        {
+          "process": "ttbar",
+          "variation": "PS_var",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0000.root",
+          "expected_entries": 1310232,
+          "entries": 1310232,
+          "bytes": 2970195222,
+          "bytes_read": 1917877
+        },
+        {
+          "process": "single_top_s_chan",
+          "variation": "nominal",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "expected_entries": 632000,
+          "entries": 632000,
+          "bytes": 1199730902,
+          "bytes_read": 819788
+        },
+        {
+          "process": "single_top_t_chan",
+          "variation": "nominal",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "expected_entries": 1178640,
+          "entries": 1178640,
+          "bytes": 2323518991,
+          "bytes_read": 1465852
+        },
+        {
+          "process": "single_top_tW",
+          "variation": "nominal",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "expected_entries": 847600,
+          "entries": 847600,
+          "bytes": 1716138064,
+          "bytes_read": 1119241
+        },
+        {
+          "process": "wjets",
+          "variation": "nominal",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0000.root",
+          "expected_entries": 1249076,
+          "entries": 1249076,
+          "bytes": 1692927254,
+          "bytes_read": 1213657
+        }
+      ],
+      "total_bytes": 22876582782,
+      "total_entries": 10455719
+    },
+    "ttbar-first-six": {
+      "files": [
+        {
+          "adler32": "961f8bec",
+          "bytes": 3295266958,
+          "entries": 1334428,
+          "expected_entries": 1334428,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "local_sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2"
+        },
+        {
+          "adler32": "880c72b6",
+          "bytes": 3202941206,
+          "entries": 1297266,
+          "expected_entries": 1297266,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "local_sha256": "0b2021d8b6ace5e52026c0bb1db914eb6024b17a6324fb4d1a87d795354d34b0"
+        },
+        {
+          "adler32": "85d1f780",
+          "bytes": 3302902541,
+          "entries": 1337402,
+          "expected_entries": 1337402,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "local_sha256": "7f2b5dacebddd8cbbe706fcfaf4f5a28b3d9a5d192e390f66921af1bb97a253f"
+        },
+        {
+          "adler32": "64d56880",
+          "bytes": 3036016033,
+          "entries": 1228708,
+          "expected_entries": 1228708,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0003.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "local_sha256": "3a20ba565f9fd3f94f42918bfe678881d74a2633ee8acb40092e1d194b6641db"
+        },
+        {
+          "adler32": "2ddafe88",
+          "bytes": 2946280996,
+          "entries": 1191997,
+          "expected_entries": 1191997,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0004.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "local_sha256": "382e38d0e14a3b94f689d9b9c338b40be6de3a5854d642ce2ae2cf80a554d666"
+        },
+        {
+          "adler32": "6de3ae9e",
+          "bytes": 92732586,
+          "entries": 36651,
+          "expected_entries": 36651,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "local_sha256": "395bb1a597ede6fe60221fc709408e0ae1f733378deeaf4575b3330a9f8ab258"
+        }
+      ],
+      "total_entries": 6426452,
+      "total_bytes": 15876140320,
+      "validation": "All sizes, entries and server/local Adler32 match; complete histogram workload processed at both locations with four backends and equal outputs",
+      "evidence": "../results/20261104-ttbar-six-cross-location.json"
+    }
+  }
+}

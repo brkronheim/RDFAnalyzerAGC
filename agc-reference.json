@@ -1,0 +1,97 @@
+{
+  "project": "IRIS-HEP Analysis Grand Challenge",
+  "local_analysis": "analyses/AGC",
+  "project_url": "https://iris-hep.org/projects/agc.html",
+  "specification_url": "https://agc.readthedocs.io/en/latest/versionsdescription.html",
+  "reference_repository": "https://github.com/iris-hep/analysis-grand-challenge",
+  "reference_tag": "v2.0.0",
+  "reference_commit": "c37bf595519089fb1f20272721c705a20cd34d24",
+  "reference_path": "analyses/cms-open-data-ttbar/ttbar_analysis_pipeline.py",
+  "task_version": 2,
+  "scope": "original matched task-2 histogram subset; additional separately declared workloads listed below; not full AGC execution",
+  "included": [
+    "exactly one selected lepton: pt > 30 GeV, abs(eta) < 2.1, sip3d < 4",
+    "electrons: cutBased == 4; muons: tightId and pfRelIso04_all < 0.15",
+    "at least four jets: pt > 30 GeV, abs(eta) < 2.4, jetId tight-lepton-veto bit (jetId & 4) != 0",
+    "btagCSVV2 > 0.5",
+    "4j1b HT",
+    "4j2b highest-pt tagged trijet mass",
+    "3 percent jet-pt scale-up",
+    "four jet-pt-dependent btag weight pairs",
+    "25 observable bins from 50 to 550 GeV and flows",
+    "sumw2"
+  ],
+  "excluded": [
+    "stochastic jet resolution variation",
+    "alternative generator samples",
+    "W+jets-specific scale variations",
+    "physical luminosity and cross-section normalization",
+    "task-2 optional ML/BDT jet assignment and ML histograms",
+    "correctionlib evaluation overhead (matched analytic btag formula is used)",
+    "ServiceX",
+    "statistical inference",
+    "distributed scaling",
+    "NDHistogramManager backend comparison"
+  ],
+  "numerics": "float32 inputs and cut boundaries, float32 jet pt scale product; double Cartesian four-vector arithmetic, HT reduction and histogram accumulation; unit nominal normalization; Python kernels use Numba nopython",
+  "rdf_frontends": [
+    "native C++",
+    "Python with Numba-compiled Python/NumPy kernels; no custom C++ helper calls"
+  ],
+  "histogram_contract": "20 histograms including weight and shape slices, with underflow and overflow",
+  "bare_root_reference_repository": "https://github.com/root-project/analysis-grand-challenge",
+  "bare_root_reference_commit_observed": "ee7946440d27a730d67a366ee495ca5c0735a57e",
+  "bare_root_implementation": "local matched callable baseline; does not execute the upstream ROOT implementation",
+  "reference_discrepancies": [
+    "v2.0.0 docs/versionsdescription.rst still labels task 2 and release 2.0.0 as WIP; pin the published release and executable processor instead",
+    "prose equates tight-lepton-veto with jetId==6, but processor uses Jet.isTightLeptonVeto, testing bit 2; retain 4, 6, 7 and other IDs with that bit set"
+  ],
+  "reference_files_sha256": {
+    "analyses/cms-open-data-ttbar/ttbar_analysis_pipeline.py": "fc4d468d1d0632ef590a90ffbfcc58df0169d15828f46430f74126ee56c48a9e",
+    "analyses/cms-open-data-ttbar/corrections.json": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d",
+    "analyses/cms-open-data-ttbar/utils/config.py": "5db11b32942b2b744c18c6d4e73201e8f5ff45686e1160c2b269fc1fd5b32db8",
+    "docs/versionsdescription.rst": "729ef332eb96f849fec43e6b8b5051ca497a1101c5ba9c69be606783db62b81b",
+    "analyses/cms-open-data-ttbar/utils/ml.py": "12fbc397aa16b36b9541bb8e4100da1651d9534fb811c464cb73810ca8194622",
+    "analyses/cms-open-data-ttbar/models/model_even.json": "6b83e87d6e74a931195de041650dba342b5d2e687ed941f0ff07069b10f0961c",
+    "analyses/cms-open-data-ttbar/models/model_odd.json": "67c0f5469000305d704c5c9e583862008b5bdb02e6edd0306e7057c36b5afaa1",
+    "analyses/cms-open-data-ttbar/utils/file_input.py": "f9925aadec6a8a8f97f85d232e2b247649988b48f41ee7834e39218e46ddf93b"
+  },
+  "ml_benchmark": {
+    "scope": "separate nominal 4j2b inference on exact upstream 20-feature permutation rows, maximum six selected jets",
+    "models": "upstream model_even.json and model_odd.json, converted to FastForest text with logit base score",
+    "frontends": [
+      "C++ RDFAnalyzerCore BDTManager",
+      "Python RDFAnalyzerCore BDTManager bindings",
+      "Coffea/XGBoost Booster"
+    ],
+    "fold_routing": "even event evaluated by model_odd; odd event evaluated by model_even",
+    "excluded": [
+      "timed feature construction",
+      "integrated ML histograms with all systematics",
+      "training",
+      "Triton service"
+    ],
+    "validation": "all per-permutation scores and event-wise winning candidates, with numerical tie diagnostics"
+  },
+  "additional_workloads": {
+    "integrated_ml": {
+      "contract": "integrated/config/contract.json",
+      "implementation": "integrated/README.md",
+      "precision": "common64 after original float32 object cuts; original32 audit is separate",
+      "systematics": "two pT shapes, normalization, eight registered correctionlib weight slices; see SYSTEMATICS.md",
+      "pocket": "released Pocket0.9.13 plus legacy Coffea control; nominal only"
+    },
+    "simple_ht": {
+      "implementation": "simple/README.md",
+      "contract": "nominal4j1b HT, one25bin histogram50-550, unit weights with matched MC bookkeeping"
+    },
+    "atlas_hzz": {
+      "implementation": "atlas/README.md",
+      "contract": "direct12file HZZ with sample normalization, signed weights and illustrative final mass/weight shifts"
+    },
+    "storage_stress": {
+      "implementation": "stress/README.md",
+      "contract": "synthetic ND histogram occupancy/region/weight/shape stress; no additional AGC physics claim"
+    }
+  }
+}
