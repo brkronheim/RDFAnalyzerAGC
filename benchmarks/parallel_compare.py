@@ -223,13 +223,20 @@ def main(argv=None):
     parser.add_argument('--columnflow-python', type=Path)
     parser.add_argument('--columnflow-reference', type=Path)
     parser.add_argument('--bootstrap', type=Path, help='optional Python bootstrap directory to freeze')
-    parser.add_argument('--native-directory', type=Path, default=REPO/'build/analyses/AGC')
-    parser.add_argument('--python-directory', type=Path, default=REPO/'build/python')
+    parser.add_argument('--build-directory', type=Path, default=REPO/'build',
+                        help='configured build containing CMakeCache.txt and native runtime libraries')
+    parser.add_argument('--native-directory', type=Path)
+    parser.add_argument('--python-directory', type=Path)
     parser.add_argument('--timeout', type=float, default=7200)
     parser.add_argument('--readiness-only', action='store_true', help='allow short runs and fewer repetitions; never performance acceptance')
     parser.add_argument('--reuse-accepted-from', type=Path,
         help='retain verified non-PocketCoffea repetitions from a terminal matching campaign')
     args = parser.parse_args(argv)
+    args.build_directory = args.build_directory.absolute()
+    if args.native_directory is None:
+        args.native_directory = args.build_directory/'analyses/AGC'
+    if args.python_directory is None:
+        args.python_directory = args.build_directory/'python'
     if not args.execute:
         parser.error('--execute required for explicit benchmark scheduling')
     if args.repeats < (1 if args.readiness_only else 3) or args.input_passes < 2:
@@ -260,7 +267,8 @@ def main(argv=None):
     base_oracle = oracle_from(args.validation_source, unique)
     runtime = args.output/'runtime'
     libraries = freeze_runtime(runtime, args.native_directory, args.python_directory,
-        args.columnflow_reference if any(b.startswith('columnflow') for b in args.backends) else None, bootstrap=args.bootstrap)
+        args.columnflow_reference if any(b.startswith('columnflow') for b in args.backends) else None,
+        bootstrap=args.bootstrap, build_directory=args.build_directory)
     hashes = snapshot_hashes(runtime)
     inputs = create_replay_inputs(unique, args.input_passes, args.output/'replay-inputs')
     save(args.output/'inputs.json', inputs)

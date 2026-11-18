@@ -97,6 +97,19 @@ assert not {'ROOT','rdfanalyzer','numpy','numba','coffea'}.intersection(sys.modu
             with self.assertRaisesRegex(ValueError,'incomplete'):
                 rdf_runtime_environment(runtime,original)
 
+    def test_private_build_selects_its_own_configured_libraries(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            private = root / 'private-build'
+            private.mkdir()
+            runtime = root / 'runtime'
+            runtime.mkdir()
+            (private / 'CMakeCache.txt').write_text('RDF_ENABLE_XRD_ADAPTOR:BOOL=OFF\n')
+            report = freeze_project_libraries(runtime, root / 'repository', build_directory=private)
+            self.assertEqual(report['build_directory'], str(private))
+            self.assertEqual(report['files'], {})
+            self.assertEqual(rdf_runtime_environment(runtime, {}).get('LD_PRELOAD'), None)
+
     def test_core_build_without_optional_libraries(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);repository=root/'repository';runtime=root/'runtime'

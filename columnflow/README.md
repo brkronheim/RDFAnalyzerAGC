@@ -78,30 +78,43 @@ source restoration was checked independently, not binary relocation of the venv.
 
 ## Reproduce locally
 
-Start with the archived reference or clone exactly the source-lock commits.
-The commands below use fresh `/tmp` directories and do not invoke upstream setup.
+Start with the five source archives and their lock manifest. The commands
+use a fresh Python 3.11 environment and keep the runtime and build dependencies
+separate. The installer verifies the Coffea archive, restores the pinned LAW
+and Order sources, builds their wheels in a disposable directory, installs the
+[recorded runtime versions](requirements-py311.lock), and runs `pip check`.
+Configure the package index or an offline wheelhouse through pip's environment
+options.
 
 ```bash
+CF_WORK=$(mktemp -d)
+CF_LOCK=/path/to/columnflow-source-lock
+CF_COFFEA="$CF_WORK/coffea-5f7651aff69cf4fb19e5c7cbcb18be5fe9c89a91.tar.gz"
+curl --fail --location \
+  https://codeload.github.com/CoffeaTeam/coffea/tar.gz/5f7651aff69cf4fb19e5c7cbcb18be5fe9c89a91 \
+  --output "$CF_COFFEA"
+python3.11 analyses/AGC/columnflow/setup_environment.py \
+  --lock "$CF_LOCK" --coffea-archive "$CF_COFFEA" --output "$CF_WORK/venv"
 python3 analyses/AGC/columnflow/restore_reference.py \
-  --lock analyses/AGC/results/20261106-columnflow-preflight/reference \
-  --output /tmp/rdf-columnflow-restored-new
-
-# Use a compatible independent Python 3.11 interpreter, not the production venv.
-python3.11 -m venv /tmp/rdf-columnflow-env-new
-/tmp/rdf-columnflow-env-new/bin/python -m pip install \
-  -c analyses/AGC/columnflow/requirements-compatibility.txt \
-  -r /tmp/rdf-columnflow-restored-new/modules/columnflow/sandboxes/cf.txt \
-  -r /tmp/rdf-columnflow-restored-new/sandboxes/columnar_xgboost.txt \
-  /tmp/rdf-columnflow-restored-new/modules/columnflow/modules/law \
-  /tmp/rdf-columnflow-restored-new/modules/columnflow/modules/order
+  --lock "$CF_LOCK" --output "$CF_WORK/reference"
 
 python3 analyses/AGC/columnflow/run_local.py \
-  --reference /tmp/rdf-columnflow-restored-new \
-  --python /tmp/rdf-columnflow-env-new/bin/python \
-  --work /tmp/rdf-columnflow-work-new preflight \
-  --output /tmp/rdf-columnflow-preflight-new.json
-# Replace preflight/output options with 'test' or 'help' for the other probes.
+  --reference "$CF_WORK/reference" --python "$CF_WORK/venv/bin/python" \
+  --work "$CF_WORK/probe" preflight --output "$CF_WORK/preflight.json"
+
+python3 analyses/AGC/columnflow/systematics/run_array_tests.py \
+  --lock "$CF_LOCK" --reference "$CF_WORK/reference" \
+  --python "$CF_WORK/venv/bin/python" --work "$CF_WORK/array-tests"
 ```
+
+For a matched local timing run use
+[`framework_compare.py`](../benchmarks/framework_compare.py) with the same
+input manifest and accepted oracle for every backend. Pass the isolated
+framework CMake build with `--build-directory`, the pinned interpreter with
+`--columnflow-python`, and its restored source tree with
+`--columnflow-reference`. Run the TAF and persisted workflow rows independently
+with `--backends columnflow-taf columnflow-workflow` alongside the selected
+controls. Use `--smoke` for short readiness timings.
 
 For the supplied six local files, use the same runner and:
 

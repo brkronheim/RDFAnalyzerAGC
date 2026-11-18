@@ -69,16 +69,17 @@ def runtime_matches(directory,expected):
     return runtime_hashes(directory)==expected
 
 
-def freeze_project_libraries(runtime, repository):
-    runtime, repository = Path(runtime), Path(repository)
+def freeze_project_libraries(runtime, repository, *, build_directory=None):
+    runtime = Path(runtime)
+    build = Path(build_directory) if build_directory is not None else Path(repository) / 'build'
     library = runtime / 'lib'
     if library.exists():
         return {'origin': 'reused frozen library payload', 'loader': 'LD_PRELOAD SONAMEs'}
     library.mkdir()
     origins = {}
-    adaptor = repository / 'build/core/xrd'
+    adaptor = build / 'core/xrd'
     # Read the configured library rather than guessing a downloaded version.
-    cache = (repository / 'build/CMakeCache.txt').read_text().splitlines()
+    cache = (build / 'CMakeCache.txt').read_text().splitlines()
     adaptor_enabled='RDF_ENABLE_XRD_ADAPTOR:BOOL=OFF' not in cache
     candidates = [adaptor / 'libRDFXrdAdaptor.so'] if adaptor_enabled else []
     if adaptor_enabled:
@@ -98,7 +99,7 @@ def freeze_project_libraries(runtime, repository):
         origins[source.name] = {'source': str(source), 'sha256': copy_verified(source, destination)}
     required=(["libRDFXrdAdaptor.so"] if adaptor_enabled else [])+(["libonnxruntime.so.1"] if 'libonnxruntime.so.1' in origins else [])
     (library/'runtime-libraries.json').write_text(json.dumps({'required_sonames':required},indent=2))
-    return {'origin': 'current configured build at staging', 'files': origins,
+    return {'origin': 'configured build at staging', 'build_directory': str(build), 'files': origins,
             'loader': 'LD_PRELOAD SONAMEs', 'external_abi': 'ROOT, XRootD, compiler and system libraries are environment-owned'}
 
 

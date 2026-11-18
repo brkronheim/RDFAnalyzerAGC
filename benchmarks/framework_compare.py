@@ -209,7 +209,7 @@ def oracle_from(path, validated, mirrored=False):
     raise ValueError('reference must be the accepted minimal-HT comparison, including bookkeeping')
 
 
-def freeze_runtime(destination, native_directory, python_directory, columnflow_reference=None, *, bootstrap=None):
+def freeze_runtime(destination, native_directory, python_directory, columnflow_reference=None, *, bootstrap=None, build_directory=None):
     destination.mkdir()
     for name in ('rdf-agc-simple', 'rdf-agc-simple-bare'):
         source = native_directory/name
@@ -238,7 +238,7 @@ def freeze_runtime(destination, native_directory, python_directory, columnflow_r
         copy_verified(ANALYSIS/name,destination/name)
     if bootstrap is not None:
         shutil.copytree(bootstrap,destination/'bootstrap',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    libraries = freeze_project_libraries(destination, REPO)
+    libraries = freeze_project_libraries(destination, REPO, build_directory=build_directory)
     return libraries
 
 
@@ -366,8 +366,10 @@ def main(argv=None):
     parser.add_argument('--columnflow-python', type=Path)
     parser.add_argument('--columnflow-reference', type=Path)
     parser.add_argument('--bootstrap', type=Path, help='optional Python bootstrap directory to freeze')
-    parser.add_argument('--native-directory', type=Path, default=REPO/'build/analyses/AGC')
-    parser.add_argument('--python-directory', type=Path, default=REPO/'build/python')
+    parser.add_argument('--build-directory', type=Path, default=REPO/'build',
+                        help='configured build containing CMakeCache.txt and native runtime libraries')
+    parser.add_argument('--native-directory', type=Path)
+    parser.add_argument('--python-directory', type=Path)
     parser.add_argument('--cpu', type=int, default=min(os.sched_getaffinity(0)))
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--chunksizes', type=int, nargs='+', default=[500_000, 1_000_000, 2_000_000])
@@ -382,6 +384,11 @@ def main(argv=None):
     parser.add_argument('--monitor-interval', type=float, default=.05,
         help='resource sample interval; use 1 second for sustained jobs')
     args = parser.parse_args(argv)
+    args.build_directory = args.build_directory.absolute()
+    if args.native_directory is None:
+        args.native_directory = args.build_directory/'analyses/AGC'
+    if args.python_directory is None:
+        args.python_directory = args.build_directory/'python'
     if args.repeats < (1 if args.smoke else 3):
         parser.error('at least three fresh-process repeats required, or use explicitly labeled --smoke')
     if not args.chunksizes or min(args.chunksizes) < DEFAULT_CHUNKSIZE or len(set(args.chunksizes)) != len(args.chunksizes):
@@ -411,7 +418,8 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=False)
     runtime = args.output/'runtime'
     libraries = freeze_runtime(runtime, args.native_directory, args.python_directory,
-        args.columnflow_reference if any(name.startswith('columnflow') for name in args.backends) else None, bootstrap=args.bootstrap)
+        args.columnflow_reference if any(name.startswith('columnflow') for name in args.backends) else None,
+        bootstrap=args.bootstrap, build_directory=args.build_directory)
     frozen_hashes=snapshot_hashes(runtime)
     if args.input_passes > 1:
         args.validated = create_replay_inputs(unique_inputs, args.input_passes, args.output/'replay-inputs')
@@ -435,7 +443,7 @@ def main(argv=None):
         'host_start':host_metadata(args.cpu),'runtime_sha256':frozen_hashes,
         'source_revision':subprocess.check_output(['git','-C',str(REPO),'rev-parse','HEAD'],text=True).strip(),
         'source_identity':'commit is provenance only; frozen per-file hashes describe this dirty checkout',
-        'configured_build_cache_sha256':digest(REPO/'build/CMakeCache.txt'),
+        'configured_build_cache_sha256':digest(args.build_directory/'CMakeCache.txt'),
         'jit_cache_policy':'fresh empty campaign-owned NUMBA_CACHE_DIR per worker/probe; no persistent disk-cache reuse; ROOT.Numba process cache starts empty in every fresh worker',
         'extra_outputs':'RDFAnalyzerCore native/Python/hybrid lifecycle also writes metadata/counters; bare ROOT/Bamboo produce only declared histograms/bookkeeping; full worker and execute scopes are both retained',
         'schedule': [{'repeat': r, 'backend': b, 'requested_chunksize': c} for r,b,c in points],
