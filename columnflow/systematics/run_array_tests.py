@@ -13,12 +13,15 @@ def main():
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--python", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
-    args = parser.parse_args()
     here = Path(__file__).resolve().parent
+    parser.add_argument("--lock", type=Path,
+                        default=here.parents[1] / "results/20261106-columnflow-preflight/reference",
+                        help="Source lock directory produced by columnflow/freeze_reference.py")
+    args = parser.parse_args()
     if args.work.exists():
         parser.error("choose a fresh work directory")
     from offline_audit import audit
-    source_state, _ = audit(args.reference.resolve(), here.parents[1] / "results/20261106-columnflow-preflight/reference")
+    source_state, _ = audit(args.reference.resolve(), args.lock.resolve())
     sys.path.insert(0, str(here.parent))
     from run_local import environment
     env = environment(args.reference, args.work)

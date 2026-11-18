@@ -199,3 +199,5 @@ contract. Audit persisted `keep_columns`, Select/Reduce shift acceptance,
 ProduceColumns and CreateHistograms routes, fresh-store/cache-hit semantics and
 all final templates. Preserve the original task implementations and measure
 whole-workflow throughput separately from the TAF kernel.
+
+For a source-only checkout, pass `--lock /path/to/frozen-reference` to `run_array_tests.py`. This selects the manifest and archives produced by `columnflow/freeze_reference.py`. Use the matching restored source tree for `--reference`.
