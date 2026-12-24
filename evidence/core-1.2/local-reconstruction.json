@@ -1,0 +1,196 @@
+{
+  "core_version": "1.2.0",
+  "core_commit": "03ff59218234562562dd5d5022ba316410eea196",
+  "input": [
+    {
+      "expected_entries": 1334428,
+      "bytes": 3295266958,
+      "sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2",
+      "origin_url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root"
+    },
+    {
+      "expected_entries": 36651,
+      "bytes": 92732586,
+      "sha256": "395bb1a597ede6fe60221fc709408e0ae1f733378deeaf4575b3330a9f8ab258",
+      "origin_url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root"
+    }
+  ],
+  "events": 1371079,
+  "weighted_slices": 20,
+  "root": "6.40.04",
+  "coffea": "2026.9.0",
+  "scope": "Warm local copies, one logical CPU, one thread per fresh worker; three trials in alternating backend order; graph construction and output included.",
+  "input_order_sha256": "260db581221f7b1149ec6d57553f5e1ee4e4854d22c86439fcfa51bf42c0991f",
+  "executable_sha256": "4fddd88bdbbf4b7dd88ecf5a110716bab54c8b14245063af632759aa8ded99dd",
+  "comparison": [
+    {
+      "atol": 1e-08,
+      "backend": "core",
+      "differences": [],
+      "equal": true,
+      "repeat": 0,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "python",
+      "differences": [],
+      "equal": true,
+      "repeat": 0,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "coffea",
+      "differences": [],
+      "equal": true,
+      "repeat": 0,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "coffea",
+      "differences": [],
+      "equal": true,
+      "repeat": 1,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "python",
+      "differences": [],
+      "equal": true,
+      "repeat": 1,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "core",
+      "differences": [],
+      "equal": true,
+      "repeat": 1,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "core",
+      "differences": [],
+      "equal": true,
+      "repeat": 2,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "python",
+      "differences": [],
+      "equal": true,
+      "repeat": 2,
+      "rtol": 1e-10
+    },
+    {
+      "atol": 1e-08,
+      "backend": "coffea",
+      "differences": [],
+      "equal": true,
+      "repeat": 2,
+      "rtol": 1e-10
+    }
+  ],
+  "medians": {
+    "coffea": {
+      "cpu_s": 4.982581308,
+      "execute_throughput_khz": 312.0354514517999,
+      "peak_rss_mib": 411.12109375,
+      "throughput_khz": 246.4988514382636,
+      "wall_s": 5.562212529592216
+    },
+    "core": {
+      "cpu_s": 3.015428,
+      "execute_throughput_khz": 491.6107796997186,
+      "peak_rss_mib": 611.7265625,
+      "throughput_khz": 396.2348406003132,
+      "wall_s": 3.460268657654524
+    },
+    "python": {
+      "cpu_s": 9.217522358,
+      "execute_throughput_khz": 331.4133331842977,
+      "peak_rss_mib": 960.671875,
+      "throughput_khz": 132.79228858742718,
+      "wall_s": 10.324989610351622
+    }
+  },
+  "trials": [
+    {
+      "backend": "core",
+      "repeat": 0,
+      "wall_s": 6.326337482780218,
+      "aggregate_cpu_s": 5.336895999999999,
+      "execute_s": 4.716295378,
+      "sampled_tree_peak_rss_mib": 609.80859375
+    },
+    {
+      "backend": "python",
+      "repeat": 0,
+      "wall_s": 18.389516063965857,
+      "aggregate_cpu_s": 12.246885,
+      "execute_s": 4.126372608356178,
+      "sampled_tree_peak_rss_mib": 964.515625
+    },
+    {
+      "backend": "coffea",
+      "repeat": 0,
+      "wall_s": 5.9741749269887805,
+      "aggregate_cpu_s": 5.2328209999999995,
+      "execute_s": 4.422779878601432,
+      "sampled_tree_peak_rss_mib": 411.93359375
+    },
+    {
+      "backend": "coffea",
+      "repeat": 1,
+      "wall_s": 5.553124792873859,
+      "aggregate_cpu_s": 5.1306259999999995,
+      "execute_s": 4.393984701484442,
+      "sampled_tree_peak_rss_mib": 412.15234375
+    },
+    {
+      "backend": "python",
+      "repeat": 1,
+      "wall_s": 10.225771946832538,
+      "aggregate_cpu_s": 9.550161000000001,
+      "execute_s": 4.137066504918039,
+      "sampled_tree_peak_rss_mib": 961.1484375
+    },
+    {
+      "backend": "core",
+      "repeat": 1,
+      "wall_s": 3.460268657654524,
+      "aggregate_cpu_s": 3.16832,
+      "execute_s": 2.78895227,
+      "sampled_tree_peak_rss_mib": 613.98828125
+    },
+    {
+      "backend": "core",
+      "repeat": 2,
+      "wall_s": 3.35895355977118,
+      "aggregate_cpu_s": 3.0936600000000003,
+      "execute_s": 2.710393173,
+      "sampled_tree_peak_rss_mib": 612.36328125
+    },
+    {
+      "backend": "python",
+      "repeat": 2,
+      "wall_s": 10.324989610351622,
+      "aggregate_cpu_s": 9.664102999999999,
+      "execute_s": 4.156756324693561,
+      "sampled_tree_peak_rss_mib": 961.1796875
+    },
+    {
+      "backend": "coffea",
+      "repeat": 2,
+      "wall_s": 5.562212529592216,
+      "aggregate_cpu_s": 5.091188000000001,
+      "execute_s": 4.221865683794022,
+      "sampled_tree_peak_rss_mib": 411.35546875
+    }
+  ]
+}

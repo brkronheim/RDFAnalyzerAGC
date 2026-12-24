@@ -101,8 +101,10 @@ def main():
     parser.add_argument('--chunksize',type=int,default=DEFAULT_CHUNKSIZE)
     parser.add_argument('--threads',type=int,default=1)
     parser.add_argument('--cpu',default=str(min(os.sched_getaffinity(0))))
-    parser.add_argument('--strict',action='store_true',help='use the Core v1.1.1 checked graph APIs')
+    parser.add_argument('--strict',action='store_true',help='use Core checked graph APIs')
     parser.add_argument('--native-booking',choices=('manual','helper'),default='manual')
+    parser.add_argument('--native-setting', action='append', default=[],
+                        help='candidate-specific native worker setting as KEY=VALUE')
     parser.add_argument('--audit-rows',action='store_true',help='same extra feature/score snapshot for every backend; separate output contract')
     parser.add_argument('--audit-original-precision',action='store_true')
     parser.add_argument('--systematics',action='store_true',help='normalized AGC ttbar ML with two pT shifts and eight correctionlib weight slices')
@@ -336,6 +338,15 @@ def main():
                     settings['saveConfig']=str(cols)
                 if args.strict:settings['strictSystematics']='true'
                 if args.native_booking=='helper':settings['agcNativeHistogramHelper']='true'
+                for override in args.native_setting:
+                    key, separator, value = override.partition('=')
+                    if not separator or key not in {
+                        'agcHistogramBank', 'bdtNodeLayout', 'agcFoldScores', 'agcRawRanking',
+                        'rootInputBackend', 'treeCacheSizeMB', 'treeCacheStats', 'treeCachePrefetchNextFile',
+                        'treeCacheEnabled', 'treeCacheAsyncPrefetch', 'treeCacheAsyncOpenNext',
+                    }:
+                        raise ValueError('unknown native optimization setting: ' + override)
+                    settings[key] = value
                 write_config(settings, config)
                 command=[str(binary),'{}'.format(config),str(result)]
             elif backend == 'bare':

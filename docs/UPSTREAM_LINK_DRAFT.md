@@ -12,7 +12,7 @@ The public-data quickstart uses Core v1.1.0 and the AGC v2.0.0 release.
 The small CMS comparison checks nominal and systematic bins, flows and
 statistical variances against the pinned IRIS-HEP processor. The project also
 documents fresh nine-sample and full-inventory XRootD template production
-and fits with the Core v1.1.1 candidate. The full report retains the
+and fits with the Core development candidate. The full report retains the
 archived-template bin residuals, BDT score-tie examples and the published
 ROOT resolution comparison. The timing records identify each workload,
 backend and resource configuration.

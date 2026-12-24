@@ -1,15 +1,15 @@
-# Core v1.1.1 qualification
+# Core development qualification
 
 The independent project was built against Core v1.1.0
 (`90177d4192855ae57dff8a548f2456e5914e5cd8`) and the local
-`release/v1.1.1` candidate
+development candidate
 (`35a9ed598f9579b1f34ecb8a835b2737ff366978`). The candidate was still at
 the previously reported revision when checked. Each release's C++ SDK
 and Python bindings were selected from its own prefix. The common ABI
 uses ROOT 6.40.04, GCC 11.5.0, Boost 1.88, Python 3.12.11 and CPU ONNX
 Runtime 1.24.1. The analysis and references use the unchanged upstream
 AGC release `c37bf595519089fb1f20272721c705a20cd34d24`.
-[Exact pins](../evidence/v111/pins.json), including the ROOT comparison
+[Exact pins](../evidence/development/pins.json), including the ROOT comparison
 reference at `ee7946440d27a730d67a366ee495ca5c0735a57e`.
 
 ## Cross-release evidence
@@ -23,7 +23,7 @@ reference at `ee7946440d27a730d67a366ee495ca5c0735a57e`.
 | Twelve-file ATLAS | Released direct-TTree pass | Fresh native/Python oracle agreement | Checked selections and explicit mass/weight bindings. Native MC uses the TH1 helper and Python uses varied TH1 booking |
 | Local partition/retry/merge | Released loopback Dask check | The previous nominal execution route remains available | Fresh two-worker Dask retry and reduction using typed source ranges. This exercises the nominal graph with strict definitions enabled |
 
-The [failure diagnostics and minimal reproducer](V111_AUTHORING.md) show which
+The [failure diagnostics and minimal reproducer](STRICT_AUTHORING.md) show which
 checks reject duplicate producers, missing shifted inputs, stale mappings
 and late axis changes. No such failure appeared in the original AGC
 production graphs in these runs. Raw RDF terminal actions have caller-owned
@@ -39,8 +39,8 @@ nominal b-tag-weight alternatives. The largest difference in the observable
 is about `9.8e-12` GeV. There are 15 migrations from outside to 4j1b, 29
 from outside to 4j2b, and seven from 4j1b to 4j2b. The identity and region
 fingerprints match independently of row ordering.
-[Event comparison](../evidence/v111/cms-events.json) ·
-[Upstream bin/variance comparison](../evidence/v111/cms-upstream.json).
+[Event comparison](../evidence/development/cms-events.json) ·
+[Upstream bin/variance comparison](../evidence/development/cms-upstream.json).
 
 The integrated BDT audit validates the input entry identity, feature rows,
 scores and winning assignments for nominal, scale-up and keyed resolution.
@@ -50,7 +50,7 @@ weight shifts and 9,051 calls for the two extra kinematic states, with or
 without weights. The scores cover the corresponding rows with one active
 parity fold. Individual calls inside the BDT library and source-index tuples for the
 ordinary trijets remain outside the captured row contract.
-[Integrated checkpoints](../evidence/v111/integrated-validation.json).
+[Integrated checkpoints](../evidence/development/integrated-validation.json).
 
 The focused ATLAS input contains 898 entries. All four workers agree on
 the 242 selected source entries, including 14 with negative generator
@@ -58,19 +58,19 @@ weights. Nominal and shifted scale-factor weights agree entry by entry.
 The mass difference is at most about `1.1e-12` GeV in the common-precision
 convention. The full twelve-file comparison still checks all 60 histogram
 slices, including shifted mass, flows and sumw2.
-[ATLAS checks](../evidence/v111/atlas-validation.json).
-The [direct cross-release comparisons](../evidence/v111/cross-release.json)
+[ATLAS checks](../evidence/development/atlas-validation.json).
+The [direct cross-release comparisons](../evidence/development/cross-release.json)
 compare same-input outputs to the v1.1.0 baseline for the small CMS,
 integrated and ATLAS checkpoints.
 
 In the nominal partition test, both source ranges commit once after an
 injected failure per backend and reproduce the unpartitioned histograms.
 The Coffea worker uses virtual arrays within each Dask job.
-[Local reduction evidence](../evidence/v111/partition-validation.json).
+[Local reduction evidence](../evidence/development/partition-validation.json).
 
 ## Performance
 
-The [fresh six-file trials](../evidence/v111/six/timing.md) compare the
+The [fresh six-file trials](../evidence/development/six/timing.md) compare the
 same source, compiler flags and file bytes. All 18 pass the 20-slice
 histogram comparison after a single event loop per RDF worker.
 C++ booking was around 6–7 ms at the median for candidate strict and
@@ -80,7 +80,7 @@ checking on this graph. The event-loop timing and whole-process numbers
 vary on the shared node. CPU affinity and sampled CPU/SMT observations
 are retained. Page-cache residency and CPU frequency were uncontrolled.
 
-The [integrated performance runs](../evidence/v111/integrated-performance.json)
+The [integrated performance runs](../evidence/development/integrated-performance.json)
 start from one ordinary 1,334,428-event nominal ttbar file. They use
 common64 arithmetic, shared BDT input rows, and Coffea's declared-input
 record pruning. Each row reports
@@ -103,7 +103,7 @@ execution times span 44.64–46.22 s. Use the per-trial phase data when
 interpreting these differences. The six-file plain-histogram comparison
 uses a different workload.
 
-A [native booking A/B](../evidence/v111/booking-ab.json) runs the
+A [native booking A/B](../evidence/development/booking-ab.json) runs the
 same mixed graph and file in two reversed trial blocks. The three modes
 produced 242 identical templates and one loop. Median setup booking
 times were about 0.276 s for legacy manual, 0.231 s for strict manual and
@@ -115,7 +115,7 @@ control keeps explicit per-label branches.
 
 ### Python initialization and reuse
 
-The [disjoint-file session experiment](../evidence/v111/startup.json)
+The [disjoint-file session experiment](../evidence/development/startup.json)
 splits the six-file input into two independent jobs. Fresh processes each
 compile four kernels. In a persistent `AnalysisSession`, the second job
 has zero new compilations and four signature hits, and the merged output
@@ -129,7 +129,7 @@ registrations. There is no cross-process Numba artifact claim.
 
 ### ND histogram stress and other framework results
 
-The [250,000-entry diagnostic](../evidence/v111/stress.json) reproduces
+The [250,000-entry diagnostic](../evidence/development/stress.json) reproduces
 the baseline and no-weight cases with Boost sparse, Boost dense and
 Coffea/Hist. The weighted case agrees on all 594 occupied cells with
 flows and variances. Coffea's median execution was about 0.17 s and Boost
@@ -162,7 +162,7 @@ sumw2. The comparison uses absolute `1e-8` and relative `1e-10` tolerances
 for common64 arithmetic and differently ordered floating-point reductions.
 Sample-specific weights use the AGC convention of luminosity times cross
 section divided by the input count for that sample. The [sample report
-with input checksums and region yields](../evidence/v111/nine-samples.json)
+with input checksums and region yields](../evidence/development/nine-samples.json)
 retains the process labels, normalization denominators and variation-level
 yields. These sample runs qualify the physics and use concurrent jobs.
 
@@ -172,7 +172,7 @@ treat the ten resolution templates as distinct realizations. All three
 local workers use the same event-keyed resolution, so those local templates
 also pass the matched-bin and variance comparison. There is no upstream
 variance contract in the published JSON template snapshot. The
-[fresh mass-edge replay](../evidence/v111/mass-edge.json) isolates entry
+[fresh mass-edge replay](../evidence/development/mass-edge.json) isolates entry
 253133 in the scaledown ttbar file. The mass is `370.0` GeV in upstream
 float32 and `369.99998990325406` GeV in common64. This moves one event
 with weight 1.943941185 between adjacent 4j2b bins. The strict external
@@ -204,15 +204,15 @@ These differences are reported as observed fit residuals. The qualification
 compares workspaces built from the pinned common model. An external fitted
 workspace or parameter covariance was unavailable. The
 [historical v1.1.0 fit](VALIDATION.md) used development-snapshot exports.
-[Fresh fit and strict upstream comparison](../evidence/v111/nine-fit.json) ·
-[Candidate workspace](../evidence/v111/nine-workspace.json).
+[Fresh fit and strict upstream comparison](../evidence/development/nine-fit.json) ·
+[Candidate workspace](../evidence/development/nine-workspace.json).
 
 ## Publication threshold
 
 The physics and integration threshold is met for the tested candidate and
 scope, with the upstream arithmetic and random-draw differences recorded
 above. The public quickstart currently uses the fetchable v1.1.0 tag. To
-make v1.1.1 the public default, its exact Core pin needs to become
+make development baseline the public default, its exact Core pin needs to become
 fetchable. Rerun the small, integrated and ATLAS strict checkpoints if the
 released revision differs. Hosted CI has been prepared and the local
 contract suites passed. Full-inventory processing, matched Dask-Awkward

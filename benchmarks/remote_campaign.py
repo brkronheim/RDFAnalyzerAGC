@@ -98,10 +98,17 @@ def run_shard(args, job, slot, metadata):
             "--strict", "--native-booking", "helper", "--share-matrix", "--prune-records",
             "--timeout", str(args.worker_timeout), "--backends", *args.backends,
         ]
+        for setting in args.native_setting:
+            command += ["--native-setting", setting]
         if args.bare_executable is not None:
             command += ["--bare-executable", str(args.bare_executable)]
         exit_code = None
         if not work.exists():
+            timing = directory / f"attempt-{attempt}.resources.tsv"
+            # Record the full attempt, including input inspection, staging and
+            # worker shutdown, when the inner worker never produces a result.
+            command = ["/usr/bin/time", "--quiet", "--output", str(timing),
+                       "--format", "%e\t%U\t%S\t%M\t%x", *command]
             with (directory / f"attempt-{attempt}.log").open("w") as stream:
                 exit_code = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT).returncode
         try:
@@ -139,6 +146,8 @@ def main():
     parser.add_argument("--chunksize", type=int, default=500_000)
     parser.add_argument("--worker-timeout", type=int, default=7200)
     parser.add_argument("--attempts", type=int, default=2)
+    parser.add_argument("--native-setting", action="append", default=[],
+                        help="candidate-specific native worker setting as KEY=VALUE")
     parser.add_argument("--stratified", action="store_true")
     parser.add_argument("--wait-for-preflight", type=int, default=0, help="seconds to wait while the preflight is active")
     args = parser.parse_args()
@@ -172,7 +181,7 @@ def main():
                   executable_sha256=sha256(args.executable.read_bytes()).hexdigest(),
                   backends=args.backends, files_per_shard=args.files_per_shard,
                   stratified=args.stratified, chunksize=args.chunksize,
-                  cpu_slots=args.cpus)
+                  cpu_slots=args.cpus, native_settings=args.native_setting)
     if args.bare_executable is not None:
         config["bare_executable_sha256"] = sha256(args.bare_executable.read_bytes()).hexdigest()
     previous = args.output / "config.json"

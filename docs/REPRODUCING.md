@@ -3,19 +3,19 @@
 ## Build with the public Core SDK
 
 Run from this repository. Use x86-64 EL9 with the environment from
-[RDFAnalyzerCore v1.1.0](https://github.com/brkronheim/RDFAnalyzerCore/tree/v1.1.0)
+[RDFAnalyzerCore 1.2.0](https://github.com/brkronheim/RDFAnalyzerCore/tree/v1.2.0)
 and access to the public CERN CVMFS software distribution for this recipe.
 Use scratch space with several GB free for the build, virtual environment,
 SDK and frozen runtime. Set `TMPDIR` to choose the scratch filesystem.
 The tested combination is GCC 11.5.0, ROOT 6.40.04, Python 3.12.11, Boost 1.88.0
 and CPU ONNX Runtime 1.24.1. The Core-only build relies on public software and input files. The SDK also supports a separately installed ABI-matched ROOT
-and compiler environment following the [Core SDK guide](https://github.com/brkronheim/RDFAnalyzerCore/blob/v1.1.0/docs/ANALYZER_SDK.md).
+and compiler environment following the [Core SDK guide](https://github.com/brkronheim/RDFAnalyzerCore/blob/v1.2.0/docs/ANALYZER_SDK.md).
 
 ```bash
 export AGC_WORK="$(mktemp -d)"
 export AGC_CORE="$AGC_WORK/core"
 export AGC_SDK="$AGC_WORK/sdk"
-git clone --branch "${AGC_CORE_REF:-v1.1.0}" https://github.com/brkronheim/RDFAnalyzerCore.git "$AGC_CORE"
+git clone --branch "${AGC_CORE_REF:-v1.2.0}" https://github.com/brkronheim/RDFAnalyzerCore.git "$AGC_CORE"
 git -C "$AGC_CORE" rev-parse HEAD
 git -C "$AGC_CORE" submodule update --init --recursive -- core/extern
 export RDF_CVMFS_ROOT_RELEASE=6.40.04
@@ -36,19 +36,14 @@ cmake --install "$AGC_WORK/core-build" --prefix "$AGC_SDK" --component AnalyzerS
 cmake --install "$AGC_WORK/core-build" --prefix "$AGC_SDK" --component Python
 
 export PYTHONPATH="$AGC_SDK/python${PYTHONPATH:+:$PYTHONPATH}"
-export LD_LIBRARY_PATH="$AGC_SDK/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH="$AGC_SDK/lib:$AGC_SDK/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export RDF_AGC_CORE_PYTHON_DIR="$AGC_SDK/python"
 export RDF_AGC_REPO_ROOT="$AGC_CORE"
 
 cmake -S . -B "$AGC_WORK/agc-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$AGC_SDK"
-cmake --build "$AGC_WORK/agc-build" --target rdf-agc-benchmark --parallel 2
+cmake --build "$AGC_WORK/agc-build" --target rdf-agc-benchmark rdf-agc-integrated --parallel 2
 "$AGC_PY" -c 'import ROOT, rdfanalyzer; print(ROOT.gROOT.GetVersion(), rdfanalyzer.__version__)'
 ```
-
-To reproduce with the versioned 1.2 SDK after publication, set
-`AGC_CORE_REF=v1.2.0` before cloning. Use the exact development runtime and
-analysis overlays listed in the [1.2 benchmark summary](https://github.com/brkronheim/RDFAnalyzerCore/blob/v1.2.0/docs/performance/AGC.md)
-when replaying the recorded full-inventory performance lanes.
 
 Core can download the pinned CPU ONNX runtime during configuration. To use an
 existing copy, add `-DONNXRUNTIME_ROOT_DIR=/path/to/onnxruntime-linux-x64-1.24.1`.
@@ -182,49 +177,53 @@ The strict external check exits nonzero on deterministic bin differences and
 still writes its full report. The shipped nine-sample evidence includes one
 adjacent-bin migration. Independent workspace reproduction from the saved
 [v1.1.0 fit workspace](../evidence/cms-nine/workspace.json) or the fresh
-[v1.1.1 candidate workspace](../evidence/v111/nine-workspace.json) needs only
+[development candidate workspace](../evidence/development/nine-workspace.json) needs only
 the fit stack. The candidate command adds `--strict --native-booking helper`
 to `full_compare.py`.
 
-### Run the full input inventory
+### Run the full CMS inventory
 
-For the measured v1.1.1 full XRootD production, use the resumable
-[campaign command](REMOTE_CAMPAIGN.md#reproduce-the-remote-checks).
-The same nine-sample driver can also group the entire upstream manifest by
-process and sample variation. Build the following manifest, then use
-`--inventory "$AGC_WORK/cms-full.json" --dataset cms-full` in the
-`full_compare.py` command above. The public dataset totals about 1.78 TB.
-Staging space, available CPU, memory and endpoint throughput will determine
-whether a remote or locally staged run is practical.
+The full run reads 787 public files directly through XRootD. It groups files
+by sample and variation and keeps the full sample normalization denominator
+for every shard. It builds the nominal and systematic templates, verifies
+source coverage, and merges only complete shard outputs.
+
+First prepare the [pinned AGC source and BDT model files](#small-public-cms-checkpoint).
+Use the locally built Core SDK and the `rdf-agc-integrated` target above. The
+following example uses two available CPUs on different physical cores. Set
+`AGC_CPUS` to a small list appropriate for your host and link.
 
 ```bash
-"$AGC_PY" - "$AGC_REFERENCE" "$AGC_WORK/cms-full.json" <<'PY'
-import json
-from pathlib import Path
-import sys
-
-inventory = Path(sys.argv[1]) / "analyses/cms-open-data-ttbar/nanoaod_inputs.json"
-manifest = json.loads(inventory.read_text())
-prefix = "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/"
-files = [
-    {"process": process, "variation": variation,
-     "url": prefix + item["path"].split("/nanoAOD/", 1)[1], "expected_entries": item["nevts"]}
-    for process, variations in manifest.items()
-    for variation, sample in variations.items()
-    for item in sample["files"]
-]
-assert len(files) == 787 and sum(item["expected_entries"] for item in files) == 940160174
-with Path(sys.argv[2]).open("x") as stream:
-    json.dump({"datasets": {"cms-full": {"files": files}}}, stream, indent=2)
-PY
+AGC_CPUS=(2 4) # replace with two available CPUs
+AGC_INVENTORY="$PWD/evidence/remote/cms-v2-inventory.json"
+"$AGC_PY" benchmarks/remote_inventory.py preflight --inventory "$AGC_INVENTORY" \
+  --output "$AGC_WORK/cms-metadata.jsonl"
+"$AGC_PY" benchmarks/remote_campaign.py \
+  --inventory "$AGC_INVENTORY" --metadata "$AGC_WORK/cms-metadata.jsonl" \
+  --reference "$AGC_REFERENCE" --models "$AGC_WORK/models" \
+  --executable "$AGC_WORK/agc-build/rdf-agc-integrated" --sdk "$AGC_SDK" \
+  --core-build-directory "$AGC_WORK/core-build" \
+  --core-revision "$(git -C "$AGC_CORE" rev-parse HEAD)" \
+  --cpus "${AGC_CPUS[@]}" --backends core --files-per-shard 8 \
+  --worker-timeout 1200 --attempts 3 \
+  --native-setting rootInputBackend=root --native-setting treeCacheEnabled=1 \
+  --native-setting treeCacheSizeMB=32 --native-setting treeCacheAsyncPrefetch=1 \
+  --native-setting treeCacheAsyncOpenNext=1 --native-setting treeCacheStats=0 \
+  --native-setting treeCachePrefetchNextFile=0 --native-setting agcHistogramBank=true \
+  --native-setting bdtNodeLayout=packed --native-setting agcFoldScores=true \
+  --output "$AGC_WORK/full"
+"$AGC_PY" benchmarks/merge_remote_campaign.py --campaign "$AGC_WORK/full" \
+  --inventory "$AGC_INVENTORY" --output "$AGC_WORK/merged"
+"$AGC_PY" benchmarks/collect_full_outputs.py --suite "$AGC_WORK/merged/suite.json" \
+  --output "$AGC_WORK/exports"
+"$AGC_PY" -m pip install -r requirements-fit-py312.lock
+"$AGC_PY" benchmarks/fit_ttbar.py --histograms "$AGC_WORK/exports/core.root" \
+  --reference "$AGC_REFERENCE" --output "$AGC_WORK/fit"
 ```
 
-The nine-sample runner and the full strict native remote production both
-retain the analysis's common precision and keyed resolution conventions.
-The [full validation report](REMOTE_CAMPAIGN.md#full-inventory-core-result)
-records the archived-template differences. The upstream pipeline also describes ServiceX delivery and
-optional configurations for the full task.
-[Official full-workflow instructions](https://agc.readthedocs.io/en/latest/cms-open-data-ttbar/ttbar_analysis_pipeline.html).
+To resume, rerun the campaign with the same arguments and output directory.
+The runner reuses accepted shards. The [Core 1.2 benchmark](CORE_1_2_BENCHMARK.md)
+describes the release run and its physics checks.
 
 ## ATLAS and partitioned execution
 
@@ -267,14 +266,14 @@ and provide a deployment-specific workflow. The Core Snakemake production
 DAG provides the deployment pattern.
 [Core production examples](https://github.com/brkronheim/RDFAnalyzerCore/tree/v1.1.0/examples/snakemake).
 
-## Core v1.1.1 qualification candidate
+## Core development qualification candidate
 
-The tested candidate is the local `release/v1.1.1` revision
+The tested candidate is the local development revision
 `35a9ed598f9579b1f34ecb8a835b2737ff366978`. The original v1.1.0
 recipe remains available and reproduces the evidence shipped with that
 release. Use a checkout of the exact candidate for this qualification.
 Build the SDK, Python module, and AGC executables in separate prefixes
-for the two versions. Pass `-DAGC_CORE_VERSION=1.1.1` when configuring the
+for the two versions. Pass `-DAGC_CORE_VERSION` set to the version reported by the installed historical SDK when configuring the
 standalone AGC build for the candidate.
 
 Keep the ROOT ABI, compiler and Python versions from the original recipe.
@@ -297,7 +296,7 @@ legacy integrated graph, omit `--strict` and use `--native-booking manual`. For 
 native fault diagnostics, build `rdf-agc-strict-probe` and pass a strict
 native YAML from the small CMS comparison and one mode from `definition`,
 `helper` and `raw`. The probe opens the small input and uses separate
-processes for the scenarios. [Graph and authoring findings](V111_AUTHORING.md).
+processes for the scenarios. [Graph and authoring findings](STRICT_AUTHORING.md).
 
 ### Candidate performance diagnostics
 

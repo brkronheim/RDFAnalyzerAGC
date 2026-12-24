@@ -1,11 +1,11 @@
 # Public-release assessment
 
-The final v1.1.1 candidate passed the strict independent SDK checkpoints
+The final development candidate passed the strict independent SDK checkpoints
 and completed the 787-file XRootD CMS campaign. The exact final commit
 was available locally. The public v1.1.0 tag remains the installation
-route for independent readers until v1.1.1 is publicly fetchable.
+route for readers of that archived comparison.
 [Final-candidate results](REMOTE_CAMPAIGN.md) ·
-[Earlier candidate qualification](V111_QUALIFICATION.md).
+[Earlier candidate qualification](DEVELOPMENT_VALIDATION.md).
 
 The full run supports a release statement about inventory coverage and
 fit reproducibility. All six remote lanes have a complete source receipt

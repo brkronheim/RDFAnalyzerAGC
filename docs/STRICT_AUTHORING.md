@@ -1,4 +1,4 @@
-# Strict graph and histogram authoring in Core v1.1.1
+# Strict graph and histogram authoring in Core development
 
 The integrated C++ checkpoint uses the checked definition and filter APIs,
 propagates jet-pT columns through reconstruction and packed BDT inputs,
@@ -16,7 +16,7 @@ The existing AGC graphs passed their initial checked bookings. The
 qualification found no duplicate producer or stale mapping in those paths.
 The [fault-injection program](../tests/strict_booking_probe.cc) exercises the
 candidate using the same SDK and inputs. It preserves the actual messages in
-[the diagnostics](../evidence/v111/strict-diagnostics.txt).
+[the diagnostics](../evidence/development/strict-diagnostics.txt).
 
 | Probe | Result |
 | --- | --- |

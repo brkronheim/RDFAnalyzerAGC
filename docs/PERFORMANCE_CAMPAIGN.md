@@ -1,6 +1,6 @@
-# Remote execution and computational cost on Core v1.1.1
+# Remote execution and computational cost on Core development
 
-This study uses the frozen Core v1.1.1 candidate
+This study uses the frozen Core development candidate
 `423daba36b6ac02c39800c140e787e36ffc2845a` and the
 [upstream revisions and releases from the full remote campaign](REMOTE_CAMPAIGN.md).
 Its controls use the same CMS selection, normalization, correctionlib payload,
@@ -681,7 +681,7 @@ separate pinned Python 3.11 stack.
    remaining CPU cost. The Callgrind misses are simulated, and hardware
    cache, network and allocation profiles would need separate controlled
    runs. Variation-dependent vector transport and correction packing
-   remain targeted diagnostic candidates. The finite v1.1.1 scope leaves
+   remain targeted diagnostic candidates. The finite development baseline scope leaves
    these API and runtime choices frozen.
 
 The new full-inventory confirmation was reserved for sustained

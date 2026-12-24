@@ -1,16 +1,15 @@
 # Remote AGC and published implementations
 
-The final local Core v1.1.1 release commit is
+The historical remote run used Core commit
 `423daba36b6ac02c39800c140e787e36ffc2845a`. Its diff against the qualified
 runtime at `25207cd605a59b087b5712db85047b0bb1291c7f` changes five files
 under `docs/`. The older independent AGC results retain their
-[original candidate pin](V111_QUALIFICATION.md). The remote campaign uses a
+[original candidate pin](DEVELOPMENT_VALIDATION.md). The remote campaign uses a
 fresh Core-only CPU SDK built from the final commit. CMake installs the SDK
 and Python binding into one prefix. The loaded binding and ONNX library
 were checked against that prefix. Standard ROOT XRootD access is enabled
 through ROOT 6.40.04. The optional Core XRootD adaptor and the CMS extension
-are outside this measured configuration. The public installation route
-still uses the fetchable v1.1.0 tag.
+are outside this measured configuration. Use the [Core 1.2 build recipe](REPRODUCING.md) for current runs.
 [SDK and worker fingerprints](../evidence/remote/sdk-artifacts.json).
 
 ## Analysis contracts
@@ -54,9 +53,7 @@ here use independently pinned implementations and their own environment.
 
 ## Reproduce the remote checks
 
-Build as described in the [SDK instructions](REPRODUCING.md), with the
-final commit above and `-DAGC_CORE_VERSION=1.1.1` for the standalone
-analysis. Use the candidate prefix on the Python and library paths.
+To reproduce the historical measurements, build the SDK and analysis from their recorded Git revisions. Use the version reported by that SDK for `AGC_CORE_VERSION` and put its Python modules and libraries on the runtime paths.
 Install the [modern worker environment](../requirements-modern-py312.lock).
 For the optional published ROOT CLI use the [scheduler dependencies](../requirements-dask-driver-py312.lock).
 For the calver Dask route install the tested
@@ -190,7 +187,7 @@ were opened at the CERN endpoint. The observed source sizes total
 1,778,478,565,362 bytes. [Remote metadata, endpoints and UUIDs](../evidence/remote/remote-metadata.json). The small final
 Core CMS histogram and integrated BDT checkpoints passed over XRootD. The
 twelve-file ATLAS signed-weight workflow was rerun against the same SDK
-using its pinned local copies. Earlier v1.1.0 and v1.1.1 candidate
+using its pinned local copies. Earlier v1.1.0 and development candidate
 measurements remain separate.
 
 
@@ -440,7 +437,7 @@ with 6,160,377 under the scale shift and 5,858,308 under the resolution
 shift. These counts give the marginal acceptance change. The run did
 not retain a complete event-by-event migration matrix or intermediate
 reconstruction cutflow. The event-identity migration comparison remains
-the [small CMS checkpoint](V111_QUALIFICATION.md#event-level-results).
+the [small CMS checkpoint](DEVELOPMENT_VALIDATION.md#event-level-results).
 
 The merge regenerated 1,342 reconstruction and BDT histogram slices. The
 two-channel model used 11 bins per channel, with the upstream pseudodata

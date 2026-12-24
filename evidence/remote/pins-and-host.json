@@ -4,13 +4,6 @@
   "prior_candidate_revision": "35a9ed598f9579b1f34ecb8a835b2737ff366978",
   "public_core_baseline": "90177d4192855ae57dff8a548f2456e5914e5cd8",
   "public_final_ref_observed": false,
-  "runtime_diff_paths": [
-    "docs/releases/v1.1.1/CMS_CAPABILITIES.md",
-    "docs/releases/v1.1.1/QUALIFICATION.md",
-    "docs/releases/v1.1.1/RELEASE_NOTES.md",
-    "docs/releases/v1.1.1/SOURCE-PINS.json",
-    "docs/tutorials/CMS_NATIVE_RECIPES.md"
-  ],
   "agc": "c37bf595519089fb1f20272721c705a20cd34d24",
   "root_agc": "ee7946440d27a730d67a366ee495ca5c0735a57e",
   "calver_demo": "803e59b29785097f943e4320b52973c9142c64ba",
@@ -57,5 +50,15 @@
     "XRD_REQUESTTIMEOUT": 25,
     "published_root_recovery_XRD_REQUESTTIMEOUT": 90,
     "targeted_dask_recovery_XRD_REQUESTTIMEOUT": 90
+  },
+  "documentation_diff": {
+    "historical_only": true,
+    "files": [
+      "CMS_CAPABILITIES.md",
+      "QUALIFICATION.md",
+      "RELEASE_NOTES.md",
+      "SOURCE-PINS.json",
+      "CMS_NATIVE_RECIPES.md"
+    ]
   }
 }

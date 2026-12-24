@@ -3,7 +3,7 @@
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     cmake_minimum_required(VERSION 3.20)
     project(RDFAnalyzerAGC LANGUAGES CXX)
-    set(AGC_CORE_VERSION "1.1.0" CACHE STRING "Exact RDFAnalyzerCore SDK version")
+    set(AGC_CORE_VERSION "1.2.0" CACHE STRING "Exact RDFAnalyzerCore SDK version")
     find_package(RDFAnalyzerCore ${AGC_CORE_VERSION} EXACT CONFIG REQUIRED)
     set(AGC_CORE_TARGET RDFAnalyzer::Core)
 else()
@@ -66,7 +66,7 @@ target_link_libraries(rdf-agc-hist-stress PRIVATE ${AGC_CORE_TARGET})
 add_subdirectory(systematics_ht)
 
 # Strict graph diagnostic for an SDK with native TH1 variation booking.
-if(NOT DEFINED AGC_CORE_VERSION OR AGC_CORE_VERSION VERSION_GREATER_EQUAL "1.1.1")
+if(NOT DEFINED AGC_CORE_VERSION OR AGC_CORE_VERSION VERSION_GREATER_EQUAL "1.2.0")
     add_executable(rdf-agc-strict-probe EXCLUDE_FROM_ALL tests/strict_booking_probe.cc)
     target_compile_features(rdf-agc-strict-probe PRIVATE cxx_std_17)
     target_link_libraries(rdf-agc-strict-probe PRIVATE ${AGC_CORE_TARGET})

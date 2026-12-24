@@ -4,7 +4,6 @@
     "commit": "90177d4192855ae57dff8a548f2456e5914e5cd8"
   },
   "core_candidate": {
-    "branch": "release/v1.1.1",
     "commit": "35a9ed598f9579b1f34ecb8a835b2737ff366978",
     "public_tag_observed": false
   },
