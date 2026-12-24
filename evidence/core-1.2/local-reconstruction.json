@@ -20,7 +20,6 @@
   "root": "6.40.04",
   "coffea": "2026.9.0",
   "scope": "Warm local copies, one logical CPU, one thread per fresh worker; three trials in alternating backend order; graph construction and output included.",
-  "input_order_sha256": "260db581221f7b1149ec6d57553f5e1ee4e4854d22c86439fcfa51bf42c0991f",
   "executable_sha256": "4fddd88bdbbf4b7dd88ecf5a110716bab54c8b14245063af632759aa8ded99dd",
   "comparison": [
     {
@@ -192,5 +191,6 @@
       "execute_s": 4.221865683794022,
       "sampled_tree_peak_rss_mib": 411.35546875
     }
-  ]
+  ],
+  "input_identity_sha256": "35abce65cadc944039ddb40d00f972a47a24571b53926aafb839e6ff3d084b58"
 }

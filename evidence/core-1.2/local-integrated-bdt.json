@@ -1,0 +1,152 @@
+{
+  "core_version": "1.2.0",
+  "core_commit": "03ff59218234562562dd5d5022ba316410eea196",
+  "events": 1371079,
+  "weighted_slices": 242,
+  "inputs": [
+    {
+      "expected_entries": 1334428,
+      "bytes": 3295266958,
+      "sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2",
+      "origin_url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root"
+    },
+    {
+      "expected_entries": 36651,
+      "bytes": 92732586,
+      "sha256": "395bb1a597ede6fe60221fc709408e0ae1f733378deeaf4575b3330a9f8ab258",
+      "origin_url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root"
+    }
+  ],
+  "normalization": {
+    "cross_section_pb": 729.84,
+    "luminosity_inverse_pb": 3378.0,
+    "denominator_events": 276079127,
+    "nominal_weight": 0.008930046783290502
+  },
+  "systematic_mode": "all",
+  "root": "6.40.04",
+  "coffea": "2026.9.0",
+  "scope": "Identical staged local files and nominal sample normalization, one logical CPU, one thread per fresh worker, three interleaved trials.",
+  "native_booking": "strict graph, histogram bank, packed folded probability scores",
+  "coffea_booking": "matched iterative worker, probability scores",
+  "executable_sha256": "642d5b49989433593e9a1107e507218e0d491624e1da20ecf382d15f20761660",
+  "correction_payload_sha256": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d",
+  "comparison": [
+    {
+      "backend": "core",
+      "repeat": 0,
+      "equal": true,
+      "differences": [],
+      "rtol": 1e-10,
+      "atol": 1e-08
+    },
+    {
+      "backend": "coffea",
+      "repeat": 0,
+      "equal": true,
+      "differences": [],
+      "rtol": 1e-10,
+      "atol": 1e-08
+    },
+    {
+      "backend": "coffea",
+      "repeat": 1,
+      "equal": true,
+      "differences": [],
+      "rtol": 1e-10,
+      "atol": 1e-08
+    },
+    {
+      "backend": "core",
+      "repeat": 1,
+      "equal": true,
+      "differences": [],
+      "rtol": 1e-10,
+      "atol": 1e-08
+    },
+    {
+      "backend": "core",
+      "repeat": 2,
+      "equal": true,
+      "differences": [],
+      "rtol": 1e-10,
+      "atol": 1e-08
+    },
+    {
+      "backend": "coffea",
+      "repeat": 2,
+      "equal": true,
+      "differences": [],
+      "rtol": 1e-10,
+      "atol": 1e-08
+    }
+  ],
+  "trials": [
+    {
+      "backend": "core",
+      "repeat": 0,
+      "wall_s": 19.08922866731882,
+      "aggregate_cpu_s": 17.947899,
+      "execute_s": 17.321498869,
+      "sampled_tree_peak_rss_mib": 617.70703125
+    },
+    {
+      "backend": "coffea",
+      "repeat": 0,
+      "wall_s": 34.07964611425996,
+      "aggregate_cpu_s": 32.060995,
+      "execute_s": 30.399990397505462,
+      "sampled_tree_peak_rss_mib": 891.953125
+    },
+    {
+      "backend": "coffea",
+      "repeat": 1,
+      "wall_s": 33.08065840695053,
+      "aggregate_cpu_s": 32.069736999999996,
+      "execute_s": 30.526866564527154,
+      "sampled_tree_peak_rss_mib": 868.14453125
+    },
+    {
+      "backend": "core",
+      "repeat": 1,
+      "wall_s": 18.084516340866685,
+      "aggregate_cpu_s": 17.584024000000003,
+      "execute_s": 17.148662386,
+      "sampled_tree_peak_rss_mib": 621.46484375
+    },
+    {
+      "backend": "core",
+      "repeat": 2,
+      "wall_s": 18.08461727760732,
+      "aggregate_cpu_s": 17.507699000000002,
+      "execute_s": 17.127267466,
+      "sampled_tree_peak_rss_mib": 623.671875
+    },
+    {
+      "backend": "coffea",
+      "repeat": 2,
+      "wall_s": 34.079869096167386,
+      "aggregate_cpu_s": 32.160613,
+      "execute_s": 30.59777346160263,
+      "sampled_tree_peak_rss_mib": 899.68359375
+    }
+  ],
+  "median_worker_cpu_s": {
+    "core": 17.584024000000003,
+    "coffea": 32.069736999999996
+  },
+  "medians": {
+    "core": {
+      "wall_s": 18.08461727760732,
+      "throughput_khz": 75.8146539101877,
+      "execute_throughput_khz": 79.9525332727604,
+      "sampled_tree_peak_rss_mib": 621.46484375
+    },
+    "coffea": {
+      "wall_s": 34.07964611425996,
+      "throughput_khz": 40.23160907842581,
+      "execute_throughput_khz": 44.91384653258917,
+      "sampled_tree_peak_rss_mib": 891.953125
+    }
+  }
+}

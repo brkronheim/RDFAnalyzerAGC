@@ -23,9 +23,9 @@ input and histogram definitions feed the matched worker comparisons.
 
 ## Benchmarks
 
-The full CMS workload contains 787 files and 940,160,174 events.
-It exercises remote input, reconstruction, systematic histogramming, and
-the merge and fit. A smaller same-input benchmark isolates the cost of the
+Core 1.2 verified all 787 CMS files and 940,160,174 events in the full
+run. It reproduced the 1,342 merged histogram slices and the top-quark-pair
+fit. A smaller same-input benchmark isolates the cost of the
 native C++, Python/Numba, and Coffea workers on one CPU. The
 [benchmark report](docs/CORE_1_2_BENCHMARK.md) records the settings, timings,
 and physics checks for each comparison.

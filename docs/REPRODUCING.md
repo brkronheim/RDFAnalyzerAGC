@@ -188,10 +188,11 @@ by sample and variation and keeps the full sample normalization denominator
 for every shard. It builds the nominal and systematic templates, verifies
 source coverage, and merges only complete shard outputs.
 
-First prepare the [pinned AGC source and BDT model files](#small-public-cms-checkpoint).
-Use the locally built Core SDK and the `rdf-agc-integrated` target above. The
-following example uses two available CPUs on different physical cores. Set
-`AGC_CPUS` to a small list appropriate for your host and link.
+Clone the [pinned AGC reference](#small-public-cms-checkpoint) and
+[export its BDT model folds](#integrated-reconstruction-and-ml). Use the
+Core SDK and the `rdf-agc-integrated` target built above. The example uses
+two CPUs on different physical cores. Keep the remote worker count low
+enough to leave bandwidth for other users on a shared link.
 
 ```bash
 AGC_CPUS=(2 4) # replace with two available CPUs
