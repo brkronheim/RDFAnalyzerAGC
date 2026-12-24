@@ -20,6 +20,7 @@ ANALYSIS = HERE.parent
 REPO = ANALYSIS.parents[1]
 sys.path.insert(0, str(HERE))
 from benchmark_inputs import load_inputs, inspect_inputs, uproot_options, core_options
+from worker_config import write_config
 from benchmark_metrics import rates, enrich
 from process_metrics import run_monitored
 
@@ -97,6 +98,9 @@ def coffea_worker(args):
                                   for d in ("up", "down")], name="variation").Weight())
             result = {"hist": histogram, "counts": {"input": len(events)},
                       "chunk_entries": {str(len(events)): 1}}
+            audit_events = getattr(args, "audit_events", False)
+            if audit_events:
+                result["event_rows"] = []
             electrons, muons = events.Electron, events.Muon
             electron_reqs = ((electrons.pt > 30) & (np.abs(electrons.eta) < np.float32(2.1)) &
                              (electrons.cutBased == 4) & (electrons.sip3d < 4))
@@ -130,6 +134,17 @@ def coffea_worker(args):
                         p4 = candidates.a + candidates.b + candidates.c
                         observable = ak.flatten(p4[ak.argmax(p4.pt, axis=1, keepdims=True)].mass)
                     observable = ak.to_numpy(observable)
+                    if audit_events:
+                        region_idx = 0 if region == "4j1b" else 1
+                        entries = events[accepted][tags == 1 if region_idx == 0 else tags >= 2]
+                        pts = ak.to_numpy(local.pt[:, :4])
+                        factors = np.stack([1. + sign * .075 * pts[:, i] / 50.
+                                            for i in range(4) for sign in (1, -1)], axis=-1)
+                        for index, (run, lumi, event) in enumerate(zip(entries.run, entries.luminosityBlock, entries.event)):
+                            row = [label, int(run), int(lumi), int(event), region_idx, float(observable[index])]
+                            if label == "nominal":
+                                row.extend(factors[index].tolist())
+                            result["event_rows"].append(row)
                     histogram.fill(observable=observable, region=region,
                                    variation=label, weight=np.ones(len(observable)))
                     if label != "nominal":
@@ -175,6 +190,8 @@ def coffea_worker(args):
             output["histograms"][f"{region}/{variation}"] = {
                 "sumw": item.values(flow=True).tolist(),
                 "sumw2": item.variances(flow=True).tolist()}
+    if getattr(args, "audit_events", False):
+        output["event_rows"] = result["event_rows"]
     args.output.write_text(json.dumps(output, indent=2, sort_keys=True))
 
 
@@ -196,6 +213,10 @@ def compare(reference, candidate):
 
 
 def suite(args, validated=None):
+    core_source = Path(getattr(args, "core_source", REPO)).resolve()
+    if not (core_source / "core/python/native_config_io.py").is_file():
+        raise ValueError("pass --core-source pointing at the Core checkout used for this build")
+    sys.path.insert(0, str(core_source / "core/python"))
     if args.output.exists():
         raise ValueError("output directory already exists; choose a fresh directory")
     args.output.mkdir(parents=True)
@@ -206,6 +227,9 @@ def suite(args, validated=None):
         items = load_inputs(source)
     else:
         items = load_inputs(args.input, args.input_list)
+    audit_events = getattr(args, "audit_events", False)
+    if audit_events and (synthetic or len(items) != 1 or args.threads != 1):
+        raise ValueError("event audit expects one supplied file and one thread")
     validated = validated or inspect_inputs(items, BRANCHES, checksums=args.remote_checksums)
     input_list = args.output.resolve() / "inputs.json"
     input_list.write_text(json.dumps({"files": items}, indent=2))
@@ -218,12 +242,25 @@ def suite(args, validated=None):
             "sources": {name: digest(ANALYSIS / name) for name in
                         ("src/analysis.cc", "src/AgcWorkload.h", "python/analysis.py", "python/kernels.py",
                          "benchmarks/agc_compare.py", "benchmarks/benchmark_inputs.py")},
-            "framework_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
-            "framework_diff_sha256": hashlib.sha256(subprocess.check_output(["git", "diff"], cwd=REPO)).hexdigest(),
-            "host": platform.platform(), "cpu": platform.processor(),
+            "framework_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=core_source, text=True).strip(),
+            "framework_diff_sha256": hashlib.sha256(subprocess.check_output(["git", "diff"], cwd=core_source)).hexdigest(),
+            "host": platform.platform(),
+            "cpu": next((line.split(":", 1)[1].strip()
+                         for line in Path("/proc/cpuinfo").read_text().splitlines()
+                         if line.startswith("model name")), platform.processor()),
+            "memory_kib": int(Path("/proc/meminfo").read_text().splitlines()[0].split()[1]),
+            "cpu_affinity": args.cpu or sorted(os.sched_getaffinity(0)),
+            "thread_environment": dict(OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=1),
+            "input_cache": "uncontrolled; input metadata and local SHA-256 read during preflight",
+            "coffea_nanoevents_mode": "virtual",
+            "build_manifest": json.loads(args.build_manifest.read_text())
+                if getattr(args, "build_manifest", None) else None,
             "threads": args.threads, "chunksize": args.chunksize, "runs": []}
     options = core_options(args.core_option)
     info["core_reader_options"] = options
+    if getattr(args, "baseline_core_source", None):
+        info["baseline_framework_commit"] = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=args.baseline_core_source, text=True).strip()
     if args.baseline_executable:
         info["baseline_executable"] = {"path": str(args.baseline_executable.resolve()),
                                        "sha256": digest(args.baseline_executable)}
@@ -231,8 +268,8 @@ def suite(args, validated=None):
                      "core/interface/analyzer.h", "core/interface/api/IDataFrameProvider.h",
                      "core/src/analyzer.cc", "core/src/DataManager.cc", "core/src/InputCache.cc",
                      "core/python/rdfanalysis.py", "core/python/bindings/python_bindings.cpp"):
-        info["sources"][relative] = digest(REPO / relative)
-    module_source = Path(getattr(args, "module_dir", REPO / "build/python"))
+        info["sources"][relative] = digest(core_source / relative)
+    module_source = Path(getattr(args, "module_dir", None) or core_source / "build/python")
     info["python_native_modules"] = {str(path): digest(path) for path in
                                      sorted(module_source.glob("rdfanalyzer*.so"))}
     # Freeze native artifacts before workers start; other work may rebuild this checkout.
@@ -265,29 +302,44 @@ def suite(args, validated=None):
                            "--input-list", str(input_list), "--output", str(output), "--chunksize", str(args.chunksize),
                            "--executor", ("futures" if args.threads > 1 else getattr(args, "coffea_executor", "iterative")),
                            "--workers", str(args.threads)]
-            elif backend == "python":
+                if audit_events:
+                    command.append("--audit-events")
+            elif backend in ("python", "python-strict"):
                 command = [str(args.rdf_python), str(ANALYSIS / "python/analysis.py"),
                            "--input-list", str(input_list), "--output", str(output), "--threads", str(args.threads)]
+                if audit_events:
+                    command.append("--audit-events")
+                if backend == "python-strict":
+                    command.append("--strict")
                 for key, value in options.items():
                     command.extend(["--core-option", f"{key}={value}"])
             else:
-                config = directory / "analysis.txt"
-                config.write_text(f"fileList={','.join(files)}\nthreads={args.threads}\nenableSkim=false\n"
-                                  f"saveFile={directory / 'unused.root'}\nmetaFile={directory / 'metadata.root'}\n"
-                                  "enableSystematics=true\nenableCounters=true\nbatch=true\n" +
-                                  "".join(f"{key}={value}\n" for key, value in options.items()))
+                config = directory / "analysis.yaml"
+                settings = dict(fileList=files, threads=args.threads, enableSkim=False,
+                                  saveFile=str(directory / "unused.root"), metaFile=str(directory / "metadata.root"),
+                                  enableSystematics=True, enableCounters=True, batch=True)
+                if audit_events:
+                    settings["agcAuditEvents"] = True
+                if backend == "core-strict":
+                    settings["strictSystematics"] = True
+                write_config({**settings, **options}, config)
                 binary = binaries.get("baseline" if backend.endswith("-baseline") else "current")
                 if binary is None:
                     raise ValueError("baseline backend requires --baseline-executable")
-                command = [str(binary.resolve()), backend.removesuffix("-baseline"), str(config), str(output)]
+                command = [str(binary.resolve()), backend.removesuffix("-baseline").removesuffix("-strict"), str(config), str(output)]
             if args.cpu is not None:
                 command = ["taskset", "-c", args.cpu, *command]
             env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
             env["RDF_AGC_PYTHON_MODULE_DIR"] = str(module_dir)
+            if backend in ("python", "python-strict"):
+                frontend = module_source if (module_source / "rdfanalysis.py").is_file() else core_source / "core/python"
+                env["RDF_AGC_CORE_PYTHON_DIR"] = str(frontend)
+                env["PYTHONPATH"] = os.pathsep.join(
+                    part for part in (str(frontend), env.get("PYTHONPATH")) if part)
             if backend != "coffea" and args.phase_hooks:
                 env["LD_PRELOAD"] = str(args.phase_hooks.resolve()) + (
                     ":" + env["LD_PRELOAD"] if env.get("LD_PRELOAD") else "")
-            measured = run_monitored(command, directory, env, args.timeout)
+            measured = run_monitored(command, directory, env, args.timeout, cpu_list=args.cpu)
             payload = json.loads(output.read_text())
             payload["root_phases"] = [{"phase": phase, "wall_s": float(wall), "cpu_s": float(cpu)}
                                       for phase, wall, cpu in re.findall(
@@ -323,13 +375,19 @@ def main():
     run.add_argument("--remote-checksums", action="store_true", help="query server Adler32 before timing")
     run.add_argument("--core-option", action="append", default=[], metavar="KEY=VALUE",
                      help="reader setting for core and Python; bare RDF keeps its stock policy")
+    run.add_argument("--audit-events", action="store_true")
     run.add_argument("--input-origin", help="record the input's original public URL or dataset identifier")
     run.add_argument("--synthetic-events", type=int, default=100000)
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--executable", type=Path, default=REPO / "build/analyses/AGC/rdf-agc-benchmark")
     run.add_argument("--baseline-executable", type=Path)
+    run.add_argument("--baseline-core-source", type=Path)
+    run.add_argument("--core-source", type=Path, default=REPO,
+                     help="Core source checkout used for provenance and Python helpers")
+    run.add_argument("--module-dir", type=Path, help="directory containing the matching rdfanalyzer native module")
+    run.add_argument("--build-manifest", type=Path, help="JSON with compiler, flags, allocator and build configuration")
     run.add_argument("--backends", nargs="+", default=["bare", "core", "python", "coffea"],
-                     choices=["bare", "core", "python", "coffea", "core-baseline", "bare-baseline"])
+                     choices=["bare", "core", "python", "coffea", "core-baseline", "bare-baseline", "core-strict", "python-strict"])
     run.add_argument("--coffea-python", type=Path, required=True)
     run.add_argument("--rdf-python", type=Path, default=Path(sys.executable))
     run.add_argument("--repeats", type=int, default=3)
@@ -345,6 +403,7 @@ def main():
     worker_inputs = worker.add_mutually_exclusive_group(required=True)
     worker_inputs.add_argument("--input")
     worker_inputs.add_argument("--input-list", type=Path)
+    worker.add_argument("--audit-events", action="store_true")
     worker.add_argument("--output", type=Path, required=True)
     worker.add_argument("--chunksize", type=int, default=DEFAULT_CHUNKSIZE)
     worker.add_argument("--executor", choices=("iterative", "futures"), default="iterative")

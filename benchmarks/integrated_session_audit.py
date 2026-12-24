@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import shutil
+import time
+import resource
 import sys
 
 from agc_compare import REPO,compare,digest
@@ -48,7 +50,7 @@ def main():
     jobs=[{'id':index,'start':total*index//args.partitions,'stop':total*(index+1)//args.partitions}
           for index in range(args.partitions)]
     if any(job['start']==job['stop'] for job in jobs):raise ValueError('empty diagnostic partition')
-    python_run=next(run for run in reference['runs'] if run['backend']=='python')
+    python_run=next(run for run in reference['runs'] if run['backend'] in ('python','python-batch'))
     configuration=Path(python_run['command'][python_run['command'].index('--config')+1])
     settings=json.loads(configuration.read_text());options=dict(settings['options']);options.pop('metaFile',None)
     first=reference['contract']['feature_names'][0];results=[]
@@ -56,8 +58,11 @@ def main():
         for job in jobs:
             destination=args.output/f'part{job["id"]}';destination.mkdir()
             config=AnalysisConfig(files=files,output=str(destination/'unused.root'),skim=False,systematics=settings['systematics'],
+                strict_systematics=settings.get('strict_systematics',False),
                 options={**options,'firstEntry':str(job['start']),'lastEntry':str(job['stop']),'entryRangeMode':'source'})
+            start=time.monotonic()
             result=session.run(config,build).as_dict()
+            job_wall=time.monotonic()-start
             counts={key:result['counts'][key] for key in ('input','selected')}
             counts['permutation_rows']=int(result['sums']['permutation_rows'])
             if settings['systematics']:
@@ -66,14 +71,16 @@ def main():
                     if key.startswith('selected/'):
                         label=key.split('/',1)[1];counts[key]=result['counts'][first if label=='Nominal' else label+'/'+first]
             results.append({'job':job,'result':{'counts':counts,'histograms':result['histograms'],
-                'compilation':result['compilation'],'event_loops':result['event_loops']}})
+                'compilation':result['compilation'],'event_loops':result['event_loops'],
+                'wall_s':job_wall,'process_peak_rss_mib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024}})
         cache=session.cache_info
     combined=reduce_results(results,jobs);check=compare(oracle,combined)
     compilations=[item['result']['compilation']['numba_kernels_compiled'] for item in results]
     if not check['equal'] or any(compilations[1:]) or any(item['result']['event_loops']!=1 for item in results):
         raise ValueError('complete graph range/cache audit failed: '+str(check)+str(compilations))
     (args.output/'results.json').write_text(json.dumps({'complete':True,'scope':'untimed full-graph disjoint-range correctness and process-local cache reuse; no fresh/persistent speedup claim',
-        'comparison':check,'compilations':compilations,'cache':cache,'jobs':results},indent=2))
+        'comparison':check,'strict_systematics':settings.get('strict_systematics',False),
+        'compilations':compilations,'cache':cache,'jobs':results},indent=2))
 
 
 if __name__=='__main__':main()

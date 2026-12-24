@@ -101,6 +101,8 @@ def run(config,output):
             'event_loops':analysis.native.event_loops,'compilation':analysis.compilation_stats,
             'cpu_s':time.process_time(),'peak_rss_mib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,
             'root_version':ROOT.gROOT.GetVersion(),
+            'root_io':{'bytes_read':int(ROOT.TFile.GetFileBytesRead()),
+                       'read_calls':int(ROOT.TFile.GetFileReadCalls())},
             'histogram_booking':analysis.config.options.get('agcHistogramBooking','single'),
             'correction_booking':analysis.config.options.get('agcCorrectionBooking','single'),
             'binding_module':sys.modules['rdfanalyzer'].__file__}

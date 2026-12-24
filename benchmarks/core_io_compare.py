@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 from framework_compare import THREAD_ENV, host_metadata, snapshot_hashes, validate_payload, oracle_from
 from parallel_compare import input_identities, save
 from process_metrics import run_monitored
+from worker_config import write_config
 from replay_inputs import create_replay_inputs, scale_payload
 from benchmark_inputs import load_inputs
 from runtime_artifacts import rdf_runtime_environment
@@ -154,7 +155,7 @@ def main(argv=None):
                             'metaFile': str(directory/'metadata.root'), 'saveTree': 'Events', 'treeList': 'Events',
                             'threads': '1', 'enableSkim': 'false', 'enableSystematics': 'false',
                             'enableCounters': 'true', 'batch': 'true', **cache_settings(profile)}
-                config = directory/'analysis.txt';config.write_text(''.join(f'{k}={v}\n' for k,v in settings.items()))
+                config = directory/'analysis.yaml';write_config(settings, config)
                 state['active'] = {'repeat': repeat, 'profile': profile, 'started': datetime.now(ZoneInfo('Europe/Zurich')).isoformat()}
                 publish(output, state)
                 env = rdf_runtime_environment(runtime, dict(os.environ, **THREAD_ENV))

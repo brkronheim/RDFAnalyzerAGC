@@ -1,0 +1,2385 @@
+{
+  "rtol": 1e-10,
+  "atol": 1e-08,
+  "deterministic_pass": 98,
+  "deterministic_expected": 114,
+  "strict_equal": false,
+  "missing": [],
+  "extra": [],
+  "templates": {
+    "4j1b_pseudodata": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7280399333685637e-11,
+          "integral_residual": 1.1596057447604835e-11
+        }
+      }
+    },
+    "4j1b_single_top_s_chan": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.3322676295501878e-15,
+          "integral_residual": -8.74734312761305e-16
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1102230246251565e-16,
+          "integral_residual": -5.277896175659436e-16
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -1.1527237497865883e-15
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.6653345369377348e-16,
+          "integral_residual": -3.196228004487267e-16
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -8.881784197001252e-16
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1102230246251565e-16,
+          "integral_residual": -9.857566152238206e-16
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -1.4988010832439613e-15
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -8.74734312761305e-16
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -1.1249681741709594e-15
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            -0.007762616546671514,
+            0.027169157913350228,
+            -0.05433831582670051,
+            -0.038813082733357374,
+            0.023287849640014513,
+            0.023287849640014513,
+            0.038813082733357596,
+            0.007762616546671597,
+            0.015525233093343027,
+            0.027169157913350395,
+            -0.07374485719337931,
+            -0.015525233093343083,
+            0.015525233093343027,
+            0.03881308273335757,
+            -0.019406541366678687,
+            0.003881308273335715,
+            -0.0038813082733357984,
+            0.003881308273335743,
+            -0.0038813082733357984,
+            0.05433831582670057,
+            -0.046575699280030136
+          ],
+          "max_abs": 0.07374485719337931,
+          "integral_residual": 0.01552523309334225
+        }
+      }
+    },
+    "4j1b_single_top_s_chan_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1102230246251565e-15,
+          "integral_residual": -1.0547118733938987e-15
+        }
+      }
+    },
+    "4j1b_single_top_tW": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 7.105427357601002e-13,
+          "integral_residual": 3.526068326209497e-12
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": -2.1671553440683056e-13
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": 3.552713678800501e-14
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": -1.3145040611561853e-13
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -1.3500311979441904e-13
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 8.526512829121202e-14,
+          "integral_residual": 2.1316282072803006e-13
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": 1.4566126083082054e-13
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 8.526512829121202e-14,
+          "integral_residual": 2.2382096176443156e-13
+        }
+      }
+    },
+    "4j1b_single_top_tW_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": 7.815970093361102e-14
+        }
+      }
+    },
+    "4j1b_single_top_tW_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            -1.793898101430429,
+            0.5125423146943575,
+            -2.9471183094926374,
+            3.459660624187819,
+            0.5125423146949686,
+            -3.0752538881658893,
+            0.5125423146950823,
+            4.869151989597498,
+            4.484745253576648,
+            3.7159317815347634,
+            -1.9220336801038371,
+            1.5376269440833283,
+            0.12813557867360714,
+            -1.4094913654096644,
+            -1.5376269440832715,
+            0.8969490507151505,
+            0.6406778933679647,
+            -2.0501692587776716,
+            0.12813557867356806,
+            7.688134720416109,
+            -2.9471183094928577,
+            -4.484745253576705
+          ],
+          "max_abs": 7.688134720416109,
+          "integral_residual": 6.919321248377901
+        }
+      }
+    },
+    "4j1b_single_top_tW_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.2221335055073723e-12,
+          "integral_residual": 3.113953539468639e-12
+        }
+      }
+    },
+    "4j1b_single_top_t_chan": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -2.842170943040401e-14
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": 8.465450562766819e-15
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": 1.1518563880485999e-14
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 7.105427357601002e-15,
+          "integral_residual": 1.3322676295501878e-14
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": -3.552713678800501e-15
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 7.105427357601002e-15,
+          "integral_residual": 3.094746681142624e-15
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.0658141036401503e-14,
+          "integral_residual": 1.4210854715202004e-14
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": -9.769962616701378e-15
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": 3.094746681142624e-15
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            0.19591424306805916,
+            0.253962907680819,
+            -0.2176824922978362,
+            -0.35554807075314443,
+            0.899754301497758,
+            -0.6820718091999112,
+            0.5224379815148126,
+            0.07981691384252798,
+            -0.18865815999146207,
+            0.5587183968978096,
+            -0.34103590459995914,
+            -0.021768249229786818,
+            0.07981691384253864,
+            -0.34829198767655,
+            0.6603035599701279,
+            0.021768249229783265,
+            -0.8271934707318085,
+            -0.17414599383827678,
+            0.3700602369063333,
+            -0.1160973292255143,
+            0.44987715074887547,
+            -0.3700602369063475
+          ],
+          "max_abs": 0.899754301497758,
+          "integral_residual": 0.44987715074884793
+        }
+      }
+    },
+    "4j1b_single_top_t_chan_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.263256414560601e-14,
+          "integral_residual": -5.728750807065808e-14
+        }
+      }
+    },
+    "4j1b_ttbar": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.7284841053187847e-12,
+          "integral_residual": -3.473854537361376e-11
+        }
+      }
+    },
+    "4j1b_ttbar_ME_var": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 3.092281986027956e-11,
+          "integral_residual": 6.765776827677428e-11
+        }
+      }
+    },
+    "4j1b_ttbar_PS_var": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 3.637978807091713e-12,
+          "integral_residual": -4.3200776289609166e-11
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.547473508864641e-13,
+          "integral_residual": -8.537615059367454e-14
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 9.094947017729282e-13,
+          "integral_residual": 4.334532732741536e-12
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 6.821210263296962e-13,
+          "integral_residual": 3.551603455775876e-13
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 9.094947017729282e-13,
+          "integral_residual": 8.386624728018433e-13
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.2737367544323206e-13,
+          "integral_residual": -9.308109838457312e-13
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 6.821210263296962e-13,
+          "integral_residual": -1.2363443602225743e-12
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 9.094947017729282e-13,
+          "integral_residual": 1.2575496199929148e-12
+        }
+      }
+    },
+    "4j1b_ttbar_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 6.821210263296962e-13,
+          "integral_residual": -1.6913137557139635e-12
+        }
+      }
+    },
+    "4j1b_ttbar_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            0.19646102923239062,
+            -0.8304943508460099,
+            0.1875309824487772,
+            0.6965436490944512,
+            3.1701666080659834,
+            7.563749625444416,
+            -3.82206002325006,
+            -12.359184748076132,
+            3.500578339048161,
+            1.0537455204262187,
+            -0.678683555532416,
+            3.4469980583478446,
+            0.8126342572770682,
+            -6.099221952989524,
+            0.035720187131232706,
+            2.1878614619041628,
+            -1.9020999648425914,
+            0.3661319181134104,
+            -2.759384456037651,
+            0.33934177776444585,
+            0.5090126666472088,
+            0.9465849590287121,
+            0.8394243976272264
+          ],
+          "max_abs": 12.359184748076132,
+          "integral_residual": -2.5986436139726745
+        }
+      }
+    },
+    "4j1b_ttbar_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.7284841053187847e-12,
+          "integral_residual": -3.5463409986391525e-11
+        }
+      }
+    },
+    "4j1b_ttbar_scaledown": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.5006662579253316e-11,
+          "integral_residual": 1.5120127372370007e-11
+        }
+      }
+    },
+    "4j1b_ttbar_scaleup": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.547473508864641e-13,
+          "integral_residual": -1.0587086762825493e-12
+        }
+      }
+    },
+    "4j1b_wjets": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7053025658242404e-13,
+          "integral_residual": 6.963318810448982e-13
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": 8.526512829121202e-14
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.2737367544323206e-13,
+          "integral_residual": -2.2026824808563106e-13
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": 0.0
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -1.7763568394002505e-13
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.2737367544323206e-13,
+          "integral_residual": -9.969802761133906e-14
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.2737367544323206e-13,
+          "integral_residual": 1.9206858326015208e-13
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7053025658242404e-13,
+          "integral_residual": 7.105427357601002e-15
+        }
+      }
+    },
+    "4j1b_wjets_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -2.864375403532904e-14
+        }
+      }
+    },
+    "4j1b_wjets_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            0.36186305915018013,
+            2.653662433767991,
+            -3.9804936506519937,
+            8.56409239988767,
+            -4.221735690085438,
+            1.206210197167195,
+            2.894904473201507,
+            1.2062101971671382,
+            -9.408439537904655,
+            10.494028715355284,
+            2.7742834534847702,
+            -6.031050985836373,
+            -5.548566906969398,
+            7.357882202720333,
+            -12.182722991389454,
+            4.101114670368702,
+            -3.256767532351631,
+            3.015525492918158,
+            -2.653662433767977,
+            3.980493650651951,
+            1.0855891774505295,
+            1.8093152957508778,
+            -11.45899687308895
+          ],
+          "max_abs": 12.182722991389454,
+          "integral_residual": -7.237261183003584
+        }
+      }
+    },
+    "4j1b_wjets_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7053025658242404e-13,
+          "integral_residual": 4.118927421359331e-13
+        }
+      }
+    },
+    "4j1b_wjets_scale_var_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7053025658242404e-13,
+          "integral_residual": -9.947598300641403e-14
+        }
+      }
+    },
+    "4j1b_wjets_scale_var_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -1.8474111129762605e-13
+        }
+      }
+    },
+    "4j2b_pseudodata": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            5,
+            6,
+            10,
+            11
+          ],
+          "signed_residuals": [
+            -0.06454527308778779,
+            0.06454527297319146,
+            0.0007972418025019579,
+            -0.0007972417934070108
+          ],
+          "max_abs": 0.06454527308778779,
+          "integral_residual": -2.3868373943969345e-10
+        }
+      }
+    },
+    "4j2b_single_top_s_chan": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.9984014443252818e-15,
+          "integral_residual": -1.0130785099704553e-14
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -2.0435042547006788e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 6.661338147750939e-16,
+          "integral_residual": -2.9906632725840154e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.440892098500626e-16,
+          "integral_residual": -2.0261570199409107e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.440892098500626e-16,
+          "integral_residual": -3.0635216585750413e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -1.8388068845354155e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.440892098500626e-16,
+          "integral_residual": -2.9073965457371287e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.220446049250313e-16,
+          "integral_residual": -1.807581861967833e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.440892098500626e-16,
+          "integral_residual": -2.8345381597461028e-15
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            0.0038813082733357533,
+            -0.0077626165466715275,
+            0.05045700755336491,
+            0.062100932373371776,
+            -0.06986354892004476,
+            0.04657569928002814,
+            -0.08538878201338806,
+            -0.027169157913351727,
+            0.01164392482000598,
+            -0.07762616546671608,
+            -0.027169157913351283,
+            0.015525233093342306,
+            0.07762616546671453,
+            0.0038813082733353266,
+            0.02716915791335006,
+            0.0038813082733357707,
+            -0.01940654136667863,
+            0.019406541366678798,
+            0.038813082733357596,
+            -0.07762616546671502,
+            0.0698635489200436,
+            -0.03105046618668611,
+            0.011643924820007312,
+            -0.003881308273335826,
+            0.08538878201338657,
+            -0.05433831582670057,
+            -0.05433831582670212
+          ],
+          "max_abs": 0.08538878201338806,
+          "integral_residual": -0.00776261654668331
+        }
+      }
+    },
+    "4j2b_single_top_s_chan_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7763568394002505e-15,
+          "integral_residual": -1.3159612288760059e-14
+        }
+      }
+    },
+    "4j2b_single_top_tW": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.3642420526593924e-12,
+          "integral_residual": -5.665468094662174e-13
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": -2.220446049250313e-14
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -3.232969447708456e-13
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": -2.0317081350640365e-14
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": 1.432187701766452e-14
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-13,
+          "integral_residual": 1.0658141036401503e-13
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.9895196601282805e-13,
+          "integral_residual": -2.077227279073668e-13
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 8.526512829121202e-14,
+          "integral_residual": -1.1468603844377867e-13
+        }
+      }
+    },
+    "4j2b_single_top_tW_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -1.787459069646502e-14
+        }
+      }
+    },
+    "4j2b_single_top_tW_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            0.12813557867360215,
+            1.025084629388818,
+            2.0501692587775864,
+            -1.5376269440830868,
+            -4.100338517554647,
+            4.7410164109232085,
+            0.6406778933666999,
+            -1.0250846293901077,
+            4.997287568270565,
+            -2.818982730818732,
+            4.612880832250212,
+            -2.1783048374507246,
+            1.7938981014307416,
+            1.4094913654098207,
+            4.100338517555343,
+            -3.9722029388816793,
+            -2.306440416124879,
+            1.6657625227567792,
+            -5.253558725617722,
+            4.356609674902423,
+            0.5125423146943717,
+            -0.6406778933680357,
+            -0.38440673602084274,
+            1.0250846293888074,
+            -1.0250846293888323,
+            1.665762522756829,
+            -0.6406778933686041
+          ],
+          "max_abs": 5.253558725617722,
+          "integral_residual": 8.841354928477914
+        }
+      }
+    },
+    "4j2b_single_top_tW_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.7905676941154525e-12,
+          "integral_residual": -1.6999734953060397e-12
+        }
+      }
+    },
+    "4j2b_single_top_t_chan": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.2737367544323206e-13,
+          "integral_residual": -3.019251515468113e-13
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": 1.7763568394002505e-15
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -3.552713678800501e-14
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": 8.881784197001252e-16
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -8.615330671091215e-14
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": -1.1546319456101628e-14
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -1.0602629885170245e-14
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.4210854715202004e-14,
+          "integral_residual": 1.149080830487037e-14
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -7.099876242477876e-14
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            -0.043536498459568806,
+            -0.23219465845103304,
+            0.16688991076168236,
+            -0.48615756613185823,
+            0.24670682460422455,
+            0.6530474768935406,
+            -1.2625584553275004,
+            0.181402076914857,
+            0.03628041538296145,
+            0.32652373844676674,
+            0.37006023690632617,
+            -0.5369501476680227,
+            0.35554807075314443,
+            -0.2902433230637911,
+            0.7401204738126665,
+            -0.5587183968978024,
+            0.03628041538296145,
+            -1.008595547646678,
+            0.355548070753148,
+            0.02902433230638124,
+            0.689327892276502,
+            0.5514623138212045,
+            -0.5587183968977953,
+            0.3265237384467632,
+            0.07256083076594777,
+            -0.2539629076808172,
+            -0.1668899107618813
+          ],
+          "max_abs": 1.2625584553275004,
+          "integral_residual": -0.2612189907576705
+        }
+      }
+    },
+    "4j2b_single_top_t_chan_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            24,
+            25
+          ],
+          "signed_residuals": [
+            0.007256083076594422,
+            -0.007256083076594422
+          ],
+          "max_abs": 0.007256083076594422,
+          "integral_residual": -4.236055950457285e-13
+        }
+      }
+    },
+    "4j2b_ttbar": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.008930046785394552,
+            0.008930046780960765,
+            0.00893004701447353,
+            -0.008930046537898306,
+            0.008930046793466317,
+            -0.008930046784826118,
+            0.008930046781188139,
+            -0.00893004678619036,
+            -0.008930046785053491,
+            0.01786009356442264,
+            -0.008930046785735613,
+            -0.008930046785394552,
+            0.0089300467815292,
+            0.008930046782836598,
+            -0.008930046783632406
+          ],
+          "max_abs": 0.01786009356442264,
+          "integral_residual": 4.787077401147144e-10
+        }
+      }
+    },
+    "4j2b_ttbar_ME_var": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            5,
+            6,
+            10,
+            11
+          ],
+          "signed_residuals": [
+            -0.12909054617557558,
+            0.1290905459472924,
+            0.12909054609235682,
+            -0.1290905460673457
+          ],
+          "max_abs": 0.12909054617557558,
+          "integral_residual": -4.3508041613904425e-10
+        }
+      }
+    },
+    "4j2b_ttbar_PS_var": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            10,
+            11
+          ],
+          "signed_residuals": [
+            -0.1274960624873529,
+            0.1274960624805317
+          ],
+          "max_abs": 0.1274960624873529,
+          "integral_residual": -4.1323389154968027e-11
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.008088250341984349,
+            0.008088250342098036,
+            0.0071644090976406005,
+            -0.007164409094912116,
+            0.00603168847374036,
+            -0.0060316884746498545,
+            0.006827020765285852,
+            -0.00040185210514209757,
+            -0.006425168661053249,
+            -0.005880993934852086,
+            0.010645173893408355,
+            -0.00476417995889733,
+            -0.007511843728480017,
+            0.00751184372853686,
+            0.004888084358015021,
+            -0.004888084358015021
+          ],
+          "max_abs": 0.010645173893408355,
+          "integral_residual": 8.79296635503124e-13
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.009771843224598342,
+            0.009771843224143595,
+            0.010695684470192646,
+            -0.010695684472011635,
+            0.011828405093183392,
+            -0.011828405092273897,
+            0.0110330728016379,
+            0.0004018521058242186,
+            -0.011434924906097876,
+            -0.011979099632526413,
+            0.025075013239529653,
+            -0.013095913608140108,
+            -0.010348249837988988,
+            0.0103482498378753,
+            0.012972009208624513,
+            -0.012972009208453983
+          ],
+          "max_abs": 0.025075013239529653,
+          "integral_residual": -1.163513729807164e-12
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.008097040856910098,
+            0.008097040856682725,
+            0.008223456829909992,
+            -0.008223456832638476,
+            0.007693514368838805,
+            -0.0076935143679293105,
+            0.007076503947700985,
+            0.00012223001613165252,
+            -0.0071987339631505165,
+            -0.00629958987747159,
+            0.012455182750727545,
+            -0.006155592873028581,
+            -0.007768861637714508,
+            0.007768861637373448,
+            0.006883949814096013,
+            -0.006883949814096013
+          ],
+          "max_abs": 0.012455182750727545,
+          "integral_residual": -1.5916157281026244e-12
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.009763052709672593,
+            0.009763052709558906,
+            0.009636636736104265,
+            -0.009636636736104265,
+            0.010166579198084946,
+            -0.010166579198539694,
+            0.010783589619677514,
+            -0.00012223001522215782,
+            -0.010661359603091114,
+            -0.011560503688997414,
+            0.02326500438266521,
+            -0.011704500692985675,
+            -0.010091231928868183,
+            0.01009123192898187,
+            0.010976143752543521,
+            -0.010976143752543521
+          ],
+          "max_abs": 0.02326500438266521,
+          "integral_residual": 7.958078640513122e-13
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.00820587580199117,
+            0.008205875802104856,
+            0.007968113306560554,
+            -0.007968113306560554,
+            0.008223875427574967,
+            -0.008223875428939209,
+            0.008073180888004572,
+            -0.00034534165297372965,
+            -0.007727839235030842,
+            -0.0076893284081052116,
+            0.014678764400287037,
+            -0.006989435991727078,
+            -0.008098715240521415,
+            0.008098715240748788,
+            0.007987368719739152,
+            -0.007987368719795995
+          ],
+          "max_abs": 0.014678764400287037,
+          "integral_residual": -8.819611707622244e-13
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.009654217764705209,
+            0.009654217764818895,
+            0.009891980262182187,
+            -0.009891980258544208,
+            0.009636218137529795,
+            -0.009636218137984542,
+            0.009786912678009685,
+            0.00034534165206423495,
+            -0.010132254331438162,
+            -0.010170765157909045,
+            0.02104142273310572,
+            -0.0108706575749693,
+            -0.009761378326174963,
+            0.009761378326174963,
+            0.009872724846843539,
+            -0.009872724846843539
+          ],
+          "max_abs": 0.02104142273310572,
+          "integral_residual": 2.360778239562933e-12
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.008238526285595071,
+            0.008238526285367698,
+            0.008253177143160428,
+            -0.008253177142250934,
+            0.008482149125484284,
+            -0.008482149124120042,
+            0.008095785068235273,
+            -6.153360391181195e-05,
+            -0.008034251465005582,
+            -0.007945509125192984,
+            0.016219197469808933,
+            -0.008273688344615948,
+            -0.008481730528274056,
+            0.00848173052816037,
+            0.008308013211944854,
+            -0.008308013212115384
+          ],
+          "max_abs": 0.016219197469808933,
+          "integral_residual": 1.1368683772161603e-13
+        }
+      }
+    },
+    "4j2b_ttbar_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            23,
+            24
+          ],
+          "signed_residuals": [
+            -0.009621567281101306,
+            0.009621567281101306,
+            0.009606916423763323,
+            -0.009606916421944334,
+            0.009377944442348962,
+            -0.00937794444280371,
+            0.009764308497778984,
+            6.15336034570646e-05,
+            -0.009825842101236049,
+            -0.009914584441048646,
+            0.019500989662901702,
+            -0.009586405222307803,
+            -0.009378363038194948,
+            0.009378363038081261,
+            0.00955208035452415,
+            -0.009552080354580994
+          ],
+          "max_abs": 0.019500989662901702,
+          "integral_residual": 1.9895196601282805e-12
+        }
+      }
+    },
+    "4j2b_ttbar_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            0.5000826198642683,
+            0.3482718245483625,
+            3.4023478244317857,
+            0.5536629005619034,
+            7.96560173069247,
+            -8.40317402304845,
+            4.116751567323263,
+            -13.725481905685228,
+            13.100378631101194,
+            -1.7145689823919383,
+            -2.5986436139396574,
+            2.3932525379200342,
+            3.277327169465707,
+            -2.473622958973465,
+            1.303786830358149,
+            -1.9199600584092877,
+            0.017860093564308954,
+            -4.152471754231783,
+            2.036050666588494,
+            -1.4377375321114414,
+            -0.5447328537821932,
+            -0.42864224559900777,
+            1.071605613994052,
+            0.03572018713265379,
+            0.9287248654620157,
+            1.2055563157441611,
+            0.26790140349703506
+          ],
+          "max_abs": 13.725481905685228,
+          "integral_residual": 5.125846854077405
+        }
+      }
+    },
+    "4j2b_ttbar_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            6,
+            7,
+            9,
+            10,
+            12,
+            13,
+            15,
+            18,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            -0.008930046580644557,
+            0.008930047079047654,
+            -0.008930046785735613,
+            0.008930046781188139,
+            0.008930046781415513,
+            -0.008930046785735613,
+            -0.008930046785508239,
+            0.008930046781301826,
+            0.008930046783177659,
+            -0.00893004678437137
+          ],
+          "max_abs": 0.008930047079047654,
+          "integral_residual": 5.505551570195166e-10
+        }
+      }
+    },
+    "4j2b_ttbar_scaledown": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            8,
+            10,
+            17,
+            18
+          ],
+          "signed_residuals": [
+            0.06268549825790615,
+            -0.06268549820106273,
+            0.0626854982211853,
+            -0.06268549821902525
+          ],
+          "max_abs": 0.06268549825790615,
+          "integral_residual": 2.609947813425606e-10
+        }
+      }
+    },
+    "4j2b_ttbar_scaleup": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            6,
+            7
+          ],
+          "signed_residuals": [
+            -0.06416223079941119,
+            0.06416223079941119
+          ],
+          "max_abs": 0.06416223079941119,
+          "integral_residual": -3.951505789245857e-12
+        }
+      }
+    },
+    "4j2b_wjets": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": 8.859579736508749e-14
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_0_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -7.815970093361102e-14
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_0_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 1.1368683772161603e-13,
+          "integral_residual": -3.530509218307998e-14
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_1_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.263256414560601e-14,
+          "integral_residual": 1.0436096431476471e-14
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_1_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": -1.354472090042691e-13
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_2_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 2.842170943040401e-14,
+          "integral_residual": -1.7763568394002505e-14
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_2_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": -7.815970093361102e-14
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_3_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": 1.170175067954915e-13
+        }
+      }
+    },
+    "4j2b_wjets_btag_var_3_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 5.684341886080802e-14,
+          "integral_residual": 8.859579736508749e-14
+        }
+      }
+    },
+    "4j2b_wjets_pt_res_up": {
+      "resolution": true,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "signed_residuals": [
+            -0.2412420394334538,
+            0.6031050985836437,
+            3.7392516112185277,
+            -3.8598726309352713,
+            2.1711783549011017,
+            -0.2412420394334447,
+            1.5680732563174473,
+            -1.8093152957509062,
+            -4.704219768952328,
+            5.066082828102523,
+            4.342356709802189,
+            0.9649681577338214,
+            -3.1361465126348804,
+            -3.498009571785076,
+            3.3773885520683677,
+            -0.6031050985836259,
+            1.0855891774505437,
+            -2.2917993746177956,
+            -0.12062101971672234,
+            1.688694276034191,
+            2.050557335184358,
+            -1.206210197167259,
+            2.4124203943345393,
+            -1.6886942760341626,
+            -3.9804936506519724,
+            1.0855891774505508,
+            -0.12062101971673655
+          ],
+          "max_abs": 5.066082828102523,
+          "integral_residual": 2.6536624337681705
+        }
+      }
+    },
+    "4j2b_wjets_pt_scale_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 7.105427357601002e-14,
+          "integral_residual": -2.886579864025407e-14
+        }
+      }
+    },
+    "4j2b_wjets_scale_var_down": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 4.263256414560601e-14,
+          "integral_residual": 4.9960036108132044e-14
+        }
+      }
+    },
+    "4j2b_wjets_scale_var_up": {
+      "resolution": false,
+      "differences": {
+        "sumw": {
+          "incl_flow_bins": 27,
+          "mismatched_bins": [],
+          "signed_residuals": [],
+          "max_abs": 8.526512829121202e-14,
+          "integral_residual": -1.1368683772161603e-13
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "scope": "untimed full-graph disjoint-range correctness and process-local cache reuse; no fresh/persistent speedup claim",
+  "comparison": {
+    "equal": true,
+    "differences": [],
+    "rtol": 1e-10,
+    "atol": 1e-08
+  },
+  "compilations": [
+    10,
+    0
+  ],
+  "strict_systematics": true,
+  "cache": {
+    "registered_signatures": 10,
+    "compilation_attempts": 10,
+    "jobs_started": 2,
+    "max_jobs": 2,
+    "max_numba_signatures": 64
+  },
+  "jobs": [
+    {
+      "job": {
+        "id": 0,
+        "start": 0,
+        "stop": 667214
+      },
+      "counts": {
+        "input": 667214,
+        "selected": 14336,
+        "permutation_rows": 797808,
+        "selected/Nominal": 14336,
+        "selected/btag_var_0_up": 14336,
+        "selected/btag_var_0_down": 14336,
+        "selected/btag_var_1_up": 14336,
+        "selected/btag_var_1_down": 14336,
+        "selected/btag_var_2_up": 14336,
+        "selected/btag_var_2_down": 14336,
+        "selected/btag_var_3_up": 14336,
+        "selected/btag_var_3_down": 14336,
+        "selected/pt_scale_up": 15016,
+        "selected/pt_res_up": 14267
+      },
+      "compilation": {
+        "numba_compile_s": 24.287005625665188,
+        "numba_kernels_compiled": 10,
+        "numba_cache_hits": 0
+      },
+      "wall_s": 46.603745207190514,
+      "event_loops": 1,
+      "process_peak_rss_mib": 1061.51171875
+    },
+    {
+      "job": {
+        "id": 1,
+        "start": 667214,
+        "stop": 1334428
+      },
+      "counts": {
+        "input": 667214,
+        "selected": 14280,
+        "permutation_rows": 798912,
+        "selected/Nominal": 14280,
+        "selected/btag_var_0_up": 14280,
+        "selected/btag_var_0_down": 14280,
+        "selected/btag_var_1_up": 14280,
+        "selected/btag_var_1_down": 14280,
+        "selected/btag_var_2_up": 14280,
+        "selected/btag_var_2_down": 14280,
+        "selected/btag_var_3_up": 14280,
+        "selected/btag_var_3_down": 14280,
+        "selected/pt_scale_up": 14968,
+        "selected/pt_res_up": 14216
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 10
+      },
+      "wall_s": 23.631588781252503,
+      "event_loops": 1,
+      "process_peak_rss_mib": 1086.77734375
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "sha256": "395bb1a597ede6fe60221fc709408e0ae1f733378deeaf4575b3330a9f8ab258",
+      "bytes": 92732586,
+      "entries": 36651,
+      "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+      "alternate_url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+      "expected_entries": 36651,
+      "process": "ttbar",
+      "variation": "nominal"
+    }
+  ]
+}

@@ -9,20 +9,15 @@ AGC = HERE.parent
 REPO = AGC.parents[1]
 sys.path.insert(0, str(AGC / "benchmarks"))
 from agc_compare import compare
+from worker_config import read_config
 
 LABELS = ("nominal", "scaleFactorUP", "scaleFactorDOWN", "m4lUP", "m4lDOWN")
 BRANCHES = ("lep_n", "lep_charge", "lep_type", "lep_pt", "lep_eta", "lep_phi", "lep_E",
             "mcWeight", "scaleFactor_ELE", "scaleFactor_MUON", "scaleFactor_LepTRIGGER", "scaleFactor_PILEUP")
 
 
-def constants(path=HERE / "config/selection.txt"):
-    result = {}
-    for line in Path(path).read_text().splitlines():
-        line = line.split("#", 1)[0].strip()
-        if line:
-            key, value = line.split("=", 1)
-            result[key] = int(value)
-    return result
+def constants(path=HERE / "config/selection.yaml"):
+    return {key: int(value) for key, value in read_config(path).items()}
 
 
 def samples(manifest):

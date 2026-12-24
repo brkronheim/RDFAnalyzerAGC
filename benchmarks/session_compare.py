@@ -47,6 +47,7 @@ def worker(args):
             output=directory/'result.json'
             command=[sys.executable,str(Path(__file__).resolve()),'worker','--input-list',str(manifest),
                      '--output',str(output),'--partitions','1','--runtime',str(args.runtime),'--mode','session']
+            if args.strict:command.append('--strict')
             with (directory/'stdout.log').open('w') as out,(directory/'stderr.log').open('w') as err:
                 subprocess.run(command,stdout=out,stderr=err,check=True)
             results.extend(json.loads(output.read_text())['jobs'])
@@ -63,7 +64,7 @@ def worker(args):
         for index,group in enumerate(groups):
             output=args.output.parent/f'partition{index}.root'
             config=AnalysisConfig(files=[i['url'] for i in group],output=str(output),skim=False,
-                options={'batch':'true','enableCounters':'true'})
+                options={'batch':'true','enableCounters':'true'},**({'strict_systematics':True} if args.strict else {}))
             result=session.run(config,build)
             results.append(result.as_dict())
         cache=session.cache_info
@@ -78,6 +79,10 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--reference',type=Path)
     parser.add_argument('--runtime',type=Path)
+    parser.add_argument('--core-source',type=Path,default=REPO)
+    parser.add_argument('--core-build-directory',type=Path)
+    parser.add_argument('--module-dir',type=Path)
+    parser.add_argument('--strict',action='store_true')
     parser.add_argument('--mode',choices=('session','fresh'),default='session',help='internal worker mode')
     parser.add_argument('--modes',nargs='+',choices=('session','fresh'),default=['session','fresh'])
     parser.add_argument('--partitions',type=int,default=3)
@@ -105,8 +110,9 @@ def main():
             if a.get(key)!=b.get(key):raise ValueError('reference input changed: '+key)
     runtime=args.output/'runtime';runtime.mkdir()
     (runtime/'python').mkdir();(runtime/'frontend').mkdir()
-    for p in (REPO/'build/python').glob('rdfanalyzer*.so'):copy_verified(p,runtime/'python'/p.name)
-    freeze_python_frontend(REPO,runtime/'frontend')
+    for p in (args.module_dir or args.core_source/'build/python').glob('rdfanalyzer*.so'):
+        copy_verified(p,runtime/'python'/p.name)
+    freeze_python_frontend(args.core_source,runtime/'frontend')
     # Freeze the analysis package too, preserving normal relative kernel imports.
     package=runtime/'package/analyses/AGC/python';package.mkdir(parents=True)
     for p in (ANALYSIS/'python').glob('*.py'):shutil.copy2(p,package/p.name)
@@ -115,15 +121,16 @@ def main():
     helpers=runtime/'benchmarks';helpers.mkdir()
     for source in Path(__file__).parent.glob('*.py'):shutil.copy2(source,helpers/source.name)
     # A private root namespace takes precedence in worker sys.path.
-    libraries=freeze_project_libraries(runtime,REPO)
+    libraries=freeze_project_libraries(runtime,args.core_source,build_directory=args.core_build_directory)
     info={'complete':False,'input':validated,'partitions':args.partitions,'cpu':args.cpu,'dynamic_runtime':libraries,
-          'scope':'identical disjoint input partitions; one total dataset pass per mode/repetition',
+          'strict_systematics':args.strict,'scope':'identical disjoint input partitions; one total dataset pass per mode/repetition',
           'source_sha256':digest(Path(__file__)),'runtime_sha256':{str(p.relative_to(runtime)):digest(p) for p in runtime.rglob('*') if p.is_file()},'runs':[]}
     for repeat in range(args.repeats):
         for mode in args.modes[::1 if repeat%2==0 else -1]:
             directory=args.output/f'r{repeat}-{mode}';directory.mkdir()
             command=['taskset','-c',args.cpu,str(args.python),str(helpers/'session_compare.py'),'worker','--input-list',str(args.input_list.resolve()),
                      '--output',str(directory/'result.json'),'--partitions',str(args.partitions),'--runtime',str(runtime),'--mode',mode]
+            if args.strict:command.append('--strict')
             env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',RDF_AGC_SESSION_PACKAGE=str(runtime/'package'))
             measured=run_monitored(command,directory,rdf_runtime_environment(runtime,env),1800,cpu_list=args.cpu,library_directory=runtime/'lib')
             result={**json.loads((directory/'result.json').read_text()),**measured,'command':command,'mode':mode,'repeat':repeat}

@@ -1,0 +1,1565 @@
+{
+  "samples": [
+    {
+      "process": "ttbar",
+      "variation": "nominal",
+      "files": 243,
+      "normalization_entries": 276079127,
+      "source_files": [
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "tree": "Events",
+          "expected_entries": 1334428,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "alternate_url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "upstream_url": "https://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "uuid": "dfd3e02a-9012-11ed-a0b9-a6ef5d81beef",
+          "bytes": 3295266958,
+          "first_entry": 0,
+          "stop_entry": 1334428
+        },
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "tree": "Events",
+          "expected_entries": 1297266,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+          "alternate_url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+          "upstream_url": "https://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+          "uuid": "7839f154-7b8e-11ed-9a7c-030013acbeef",
+          "bytes": 3202941206,
+          "first_entry": 0,
+          "stop_entry": 1297266
+        },
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "tree": "Events",
+          "expected_entries": 1337402,
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+          "alternate_url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+          "upstream_url": "https://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+          "uuid": "5e9ec21a-7b8e-11ed-aaed-0f0013acbeef",
+          "bytes": 3302902541,
+          "first_entry": 0,
+          "stop_entry": 1337402
+        }
+      ]
+    }
+  ],
+  "entries": 3969096,
+  "input": "remote",
+  "core_revision": "423daba36b6ac02c39800c140e787e36ffc2845a",
+  "artifact_sha256": {
+    "core": "246df8e3406cd1199b71248885c0e166bd3a786a3410d9258f321ba77ec534e6",
+    "core-xrd": "75f7d64e69a906f4de5b2faefe6d671dfb8b1bbdc349d0369d23310c9fc1eeb9",
+    "bare": "b32e3e056b245aa68a03354f45535e7dcc0832699f5ef033d01fb29f2a7f91e5",
+    "reference_corrections": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d"
+  },
+  "topology": "# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,Node\n0,0,0,0\n1,1,1,1\n2,2,0,0\n3,3,1,1\n4,4,0,0\n5,5,1,1\n6,6,0,0\n7,7,1,1\n8,8,0,0\n9,9,1,1\n10,10,0,0\n11,11,1,1\n12,12,0,0\n13,13,1,1\n14,14,0,0\n15,15,1,1\n16,16,0,0\n17,17,1,1\n18,18,0,0\n19,19,1,1\n20,20,0,0\n21,21,1,1\n22,22,0,0\n23,23,1,1\n24,24,0,0\n25,25,1,1\n26,26,0,0\n27,27,1,1\n28,28,0,0\n29,29,1,1\n30,30,0,0\n31,31,1,1\n32,0,0,0\n33,1,1,1\n34,2,0,0\n35,3,1,1\n36,4,0,0\n37,5,1,1\n38,6,0,0\n39,7,1,1\n40,8,0,0\n41,9,1,1\n42,10,0,0\n43,11,1,1\n44,12,0,0\n45,13,1,1\n46,14,0,0\n47,15,1,1\n48,16,0,0\n49,17,1,1\n50,18,0,0\n51,19,1,1\n52,20,0,0\n53,21,1,1\n54,22,0,0\n55,23,1,1\n56,24,0,0\n57,25,1,1\n58,26,0,0\n59,27,1,1\n60,28,0,0\n61,29,1,1\n62,30,0,0\n63,31,1,1\n",
+  "kernel": "5.14.0-611.5.1.el9_7.x86_64",
+  "cpu_governor": {
+    "48": "schedutil"
+  },
+  "environment": {
+    "LD_PRELOAD": null,
+    "GLIBC_TUNABLES": null,
+    "MALLOC_CONF": null,
+    "XRD_CONNECTIONWINDOW": "8",
+    "XRD_CONNECTIONRETRY": "1",
+    "XRD_REQUESTTIMEOUT": "25"
+  },
+  "medians": {
+    "root-cache-8MiB": {
+      "elapsed_s": 51.383724167943,
+      "worker_cpu_s": 18.369063,
+      "events_per_s": 77416.74379304897,
+      "events_per_actual_cpu_s": 216080.2333880956,
+      "events_per_allocated_cpu_s": 77416.74379304897
+    },
+    "root-cache-32MiB": {
+      "elapsed_s": 39.229030271060765,
+      "worker_cpu_s": 18.1759085,
+      "events_per_s": 101301.72739518096,
+      "events_per_actual_cpu_s": 218371.89156815322,
+      "events_per_allocated_cpu_s": 101301.72739518096
+    },
+    "root-cache-64MiB": {
+      "elapsed_s": 46.137900163419545,
+      "worker_cpu_s": 18.228526000000002,
+      "events_per_s": 86047.33246362014,
+      "events_per_actual_cpu_s": 217768.08186358516,
+      "events_per_allocated_cpu_s": 86047.33246362014
+    },
+    "root-cache-128MiB": {
+      "elapsed_s": 46.798446216620505,
+      "worker_cpu_s": 18.2944755,
+      "events_per_s": 84917.82969444958,
+      "events_per_actual_cpu_s": 216960.52409923915,
+      "events_per_allocated_cpu_s": 84917.82969444958
+    }
+  },
+  "timing_boundary": "launch through merge and bin, count and weight checks",
+  "trials": [
+    {
+      "recipe": {
+        "name": "root-cache-8MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 8,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 53.20346290059388,
+      "merge_s": 0.5999595914036036,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.005934895947575569,
+      "elapsed_s": 53.809357387945056,
+      "accepted_worker_wall_s": 53.07206240482628,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.278998,
+      "events_per_s": 73762.18919293764,
+      "events_per_allocated_cpu_s": 73762.18919293764,
+      "events_per_actual_cpu_s": 217139.69223039466,
+      "largest_sampled_single_worker_rss_mib": 599.9765625,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 53.809357387945056,
+        "logical_cpu_seconds_with_assigned_worker": 53.07206240482628,
+        "logical_cpu_seconds_without_assigned_worker": 0.7372949831187725,
+        "tail_after_last_worker_s": 0.6445552352815866,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.09273974783718586,
+        "accepted_worker_cpu_s": 18.278998,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 217139.69223039466
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.09273974783718586,
+              "end_s": 53.16480215266347,
+              "cpu_s": 18.278998
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 2.883851176,
+            "booking_s": 0.016676156,
+            "setup_s": 2.900527332,
+            "execute_s": 49.894167973,
+            "run_s": 49.894161088,
+            "materialization_s": 6.885e-06,
+            "wall_s": 53.07079418562353,
+            "aggregate_cpu_s": 18.278998,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 599.9765625,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 563296784,
+              "read_calls": 291
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 84.42097321765371,
+                "48": 42.03364203364203
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.284886364,
+            "peak_rss_mib": 600.67578125
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.518348 read_calls_per_wall_s=7.71682 read_MiB_per_wall_s=3.70779 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.51827 prefetch_wait_since_report_s=0.51827 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=214 buffer_payload_bytes=7944632",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=188985934 file_read_calls=68 file_readahead_extra_bytes=0 observed_file_wall_s=15.5131 read_calls_per_wall_s=4.38339 read_MiB_per_wall_s=11.618 average_read_bytes=2.7792e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=122858312 cached_read_calls=16 uncached_bytes=1820441 uncached_read_calls=39 readahead_extra_bytes=0 efficiency=0.992243 relative_efficiency=0.984412 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=4.32858 prefetch_wait_since_report_s=3.81031 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=33 buffer_payload_bytes=637036",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=182864845 file_read_calls=52 file_readahead_extra_bytes=0 observed_file_wall_s=12.565 read_calls_per_wall_s=4.13849 read_MiB_per_wall_s=13.8793 average_read_bytes=3.51663e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=267140669 cached_read_calls=34 uncached_bytes=2848117 uncached_read_calls=64 readahead_extra_bytes=0 efficiency=0.993557 relative_efficiency=0.986999 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=8.96729 prefetch_wait_since_report_s=4.63871 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=222 buffer_payload_bytes=8388464",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=191400327 file_read_calls=94 file_readahead_extra_bytes=0 observed_file_wall_s=17.6956 read_calls_per_wall_s=5.31206 read_MiB_per_wall_s=10.3152 average_read_bytes=2.03617e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=322018348 cached_read_calls=41 uncached_bytes=6743606 uncached_read_calls=131 readahead_extra_bytes=0 efficiency=0.991255 relative_efficiency=0.982467 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=10.7726 prefetch_wait_since_report_s=1.80531 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=152 buffer_payload_bytes=5172823"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-32MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 32,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 40.597432708367705,
+      "merge_s": 0.0006995853036642075,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.004537075757980347,
+      "elapsed_s": 40.60266936942935,
+      "accepted_worker_wall_s": 40.4890452940017,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.144943,
+      "events_per_s": 97754.55805347666,
+      "events_per_allocated_cpu_s": 97754.55805347666,
+      "events_per_actual_cpu_s": 218743.92220466054,
+      "largest_sampled_single_worker_rss_mib": 676.1875,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 40.60266936942935,
+        "logical_cpu_seconds_with_assigned_worker": 40.4890452940017,
+        "logical_cpu_seconds_without_assigned_worker": 0.1136240754276514,
+        "tail_after_last_worker_s": 0.026607831940054893,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.08701624348759651,
+        "accepted_worker_cpu_s": 18.144943,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 218743.92220466054
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.08701624348759651,
+              "end_s": 40.576061537489295,
+              "cpu_s": 18.144943
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 2.885807487,
+            "booking_s": 0.023724613,
+            "setup_s": 2.9095321,
+            "execute_s": 37.230701731,
+            "run_s": 37.230699782,
+            "materialization_s": 1.949e-06,
+            "wall_s": 40.48788573220372,
+            "aggregate_cpu_s": 18.144943,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 676.1875,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 556553191,
+              "read_calls": 107
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 85.21266073194856,
+                "48": 54.845105328376704
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.205938752,
+            "peak_rss_mib": 675.9296875
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.348721 read_calls_per_wall_s=11.4705 read_MiB_per_wall_s=5.51136 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.348646 prefetch_wait_since_report_s=0.348646 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=893 buffer_payload_bytes=32760008",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=12.4832 read_calls_per_wall_s=0.801076 read_MiB_per_wall_s=14.2988 average_read_bytes=1.87165e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=185150208 cached_read_calls=6 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=7.02743 prefetch_wait_since_report_s=6.67878 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=867 buffer_payload_bytes=32335891",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=181837169 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=10.4998 read_calls_per_wall_s=0.952401 read_MiB_per_wall_s=16.5159 average_read_bytes=1.81837e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=365075201 cached_read_calls=12 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999799 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=11.6344 prefetch_wait_since_report_s=4.60699 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=869 buffer_payload_bytes=31781538",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=187504838 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=10.7347 read_calls_per_wall_s=0.931562 read_MiB_per_wall_s=16.6581 average_read_bytes=1.87505e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=550616640 cached_read_calls=18 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.9998 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=16.9424 prefetch_wait_since_report_s=5.308 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=872 buffer_payload_bytes=32241460"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-64MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 64,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 45.41997856087983,
+      "merge_s": 0.0007127150893211365,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.004538081586360931,
+      "elapsed_s": 45.42522935755551,
+      "accepted_worker_wall_s": 45.27383103966713,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.024942,
+      "events_per_s": 87376.46581282096,
+      "events_per_allocated_cpu_s": 87376.46581282096,
+      "events_per_actual_cpu_s": 220200.20924339176,
+      "largest_sampled_single_worker_rss_mib": 715.83984375,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 45.42522935755551,
+        "logical_cpu_seconds_with_assigned_worker": 45.27383103966713,
+        "logical_cpu_seconds_without_assigned_worker": 0.1513983178883791,
+        "tail_after_last_worker_s": 0.047066064551472664,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.10433225333690643,
+        "accepted_worker_cpu_s": 18.024942,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 220200.20924339176
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.10433225333690643,
+              "end_s": 45.378163293004036,
+              "cpu_s": 18.024942
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 3.489358628,
+            "booking_s": 0.010434504,
+            "setup_s": 3.499793132,
+            "execute_s": 41.448566701,
+            "run_s": 41.448558947,
+            "materialization_s": 7.754e-06,
+            "wall_s": 45.27267847582698,
+            "aggregate_cpu_s": 18.024942,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 715.83984375,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 556553191,
+              "read_calls": 98
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 88.19106590004422,
+                "48": 48.95925597874225
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.226891862,
+            "peak_rss_mib": 715.7578125
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.515105 read_calls_per_wall_s=7.7654 read_MiB_per_wall_s=3.73113 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.51502 prefetch_wait_since_report_s=0.51502 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1759 buffer_payload_bytes=64559574",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=7 file_readahead_extra_bytes=0 observed_file_wall_s=13.9862 read_calls_per_wall_s=0.500494 read_MiB_per_wall_s=12.7622 average_read_bytes=2.67379e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=185150208 cached_read_calls=3 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=8.05218 prefetch_wait_since_report_s=7.53716 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1519 buffer_payload_bytes=55698862",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=181837169 file_read_calls=7 file_readahead_extra_bytes=0 observed_file_wall_s=11.2362 read_calls_per_wall_s=0.622984 read_MiB_per_wall_s=15.4334 average_read_bytes=2.59767e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=365075201 cached_read_calls=6 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999799 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=14.7963 prefetch_wait_since_report_s=6.74409 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1747 buffer_payload_bytes=64327903",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=187504838 file_read_calls=7 file_readahead_extra_bytes=0 observed_file_wall_s=12.1086 read_calls_per_wall_s=0.578101 read_MiB_per_wall_s=14.7679 average_read_bytes=2.67864e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=550616640 cached_read_calls=9 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.9998 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=20.8677 prefetch_wait_since_report_s=6.07143 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1532 buffer_payload_bytes=56228061"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-128MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 128,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 45.145567800849676,
+      "merge_s": 0.0007714312523603439,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.004381377249956131,
+      "elapsed_s": 45.15072060935199,
+      "accepted_worker_wall_s": 44.99657942727208,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.37813,
+      "events_per_s": 87907.69995325142,
+      "events_per_allocated_cpu_s": 87907.69995325142,
+      "events_per_actual_cpu_s": 215968.43639695662,
+      "largest_sampled_single_worker_rss_mib": 765.359375,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 45.15072060935199,
+        "logical_cpu_seconds_with_assigned_worker": 44.99657942727208,
+        "logical_cpu_seconds_without_assigned_worker": 0.15414118207991123,
+        "tail_after_last_worker_s": 0.04420551657676697,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.10993566550314426,
+        "accepted_worker_cpu_s": 18.37813,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 215968.43639695662
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.10993566550314426,
+              "end_s": 45.106515092775226,
+              "cpu_s": 18.37813
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 2.936434267,
+            "booking_s": 0.016516693,
+            "setup_s": 2.95295096,
+            "execute_s": 41.704466327,
+            "run_s": 41.704461412,
+            "materialization_s": 4.915e-06,
+            "wall_s": 44.995415449142456,
+            "aggregate_cpu_s": 18.37813,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 765.359375,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 556553204,
+              "read_calls": 95
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 86.78237650200268,
+                "48": 52.17877094972067
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.21467997300000002,
+            "peak_rss_mib": 765.25390625
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.516484 read_calls_per_wall_s=7.74467 read_MiB_per_wall_s=3.72117 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.516403 prefetch_wait_since_report_s=0.516403 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3509 buffer_payload_bytes=129451346",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=6 file_readahead_extra_bytes=0 observed_file_wall_s=15.4817 read_calls_per_wall_s=0.387554 read_MiB_per_wall_s=11.5294 average_read_bytes=3.11942e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=185150208 cached_read_calls=2 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=10.096 prefetch_wait_since_report_s=9.57958 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3509 buffer_payload_bytes=129451346",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=181837169 file_read_calls=6 file_readahead_extra_bytes=0 observed_file_wall_s=12.374 read_calls_per_wall_s=0.484888 read_MiB_per_wall_s=14.0143 average_read_bytes=3.03062e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=314573042 cached_read_calls=3 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999799 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=17.1786 prefetch_wait_since_report_s=7.08265 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3521 buffer_payload_bytes=129422834",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=187504838 file_read_calls=6 file_readahead_extra_bytes=0 observed_file_wall_s=9.65483 read_calls_per_wall_s=0.621451 read_MiB_per_wall_s=18.5211 average_read_bytes=3.12508e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=443886420 cached_read_calls=4 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.9998 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=20.7523 prefetch_wait_since_report_s=3.57363 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3515 buffer_payload_bytes=129313378"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-128MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 128,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 48.44238420948386,
+      "merge_s": 0.0004899594932794571,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.003297654911875725,
+      "elapsed_s": 48.44617182388902,
+      "accepted_worker_wall_s": 48.28724003769457,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.210821000000003,
+      "events_per_s": 81927.95943564775,
+      "events_per_allocated_cpu_s": 81927.95943564775,
+      "events_per_actual_cpu_s": 217952.6118015217,
+      "largest_sampled_single_worker_rss_mib": 775.68359375,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 48.44617182388902,
+        "logical_cpu_seconds_with_assigned_worker": 48.28724003769457,
+        "logical_cpu_seconds_without_assigned_worker": 0.1589317861944437,
+        "tail_after_last_worker_s": 0.08702193573117256,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.07190985046327114,
+        "accepted_worker_cpu_s": 18.210821000000003,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 217952.6118015217
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.07190985046327114,
+              "end_s": 48.359149888157845,
+              "cpu_s": 18.210821000000003
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 2.721457947,
+            "booking_s": 0.009469913,
+            "setup_s": 2.73092786,
+            "execute_s": 45.166136873,
+            "run_s": 45.16612991,
+            "materialization_s": 6.963e-06,
+            "wall_s": 48.28604845702648,
+            "aggregate_cpu_s": 18.210821000000003,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 775.68359375,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 556553204,
+              "read_calls": 95
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 84.366576819407,
+                "48": 46.09002281684298
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.241537525,
+            "peak_rss_mib": 775.390625
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.492469 read_calls_per_wall_s=8.12234 read_MiB_per_wall_s=3.90263 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.492384 prefetch_wait_since_report_s=0.492384 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3509 buffer_payload_bytes=129451346",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=6 file_readahead_extra_bytes=0 observed_file_wall_s=14.7315 read_calls_per_wall_s=0.407291 read_MiB_per_wall_s=12.1166 average_read_bytes=3.11942e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=185150208 cached_read_calls=2 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=9.95516 prefetch_wait_since_report_s=9.46278 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3509 buffer_payload_bytes=129451346",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=181837169 file_read_calls=6 file_readahead_extra_bytes=0 observed_file_wall_s=13.033 read_calls_per_wall_s=0.460371 read_MiB_per_wall_s=13.3057 average_read_bytes=3.03062e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=314573042 cached_read_calls=3 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999799 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=17.0972 prefetch_wait_since_report_s=7.14199 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3521 buffer_payload_bytes=129422834",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=187504838 file_read_calls=6 file_readahead_extra_bytes=0 observed_file_wall_s=13.0664 read_calls_per_wall_s=0.459194 read_MiB_per_wall_s=13.6854 average_read_bytes=3.12508e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=443886420 cached_read_calls=4 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.9998 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=24.0762 prefetch_wait_since_report_s=6.97907 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=3515 buffer_payload_bytes=129313378"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-64MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 64,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 46.839662393555045,
+      "merge_s": 0.0015226341784000397,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.009385941550135612,
+      "elapsed_s": 46.85057096928358,
+      "accepted_worker_wall_s": 46.55661064758897,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.43211,
+      "events_per_s": 84718.19911441933,
+      "events_per_allocated_cpu_s": 84718.19911441933,
+      "events_per_actual_cpu_s": 215335.95448377857,
+      "largest_sampled_single_worker_rss_mib": 726.578125,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 46.85057096928358,
+        "logical_cpu_seconds_with_assigned_worker": 46.55661064758897,
+        "logical_cpu_seconds_without_assigned_worker": 0.2939603216946125,
+        "tail_after_last_worker_s": 0.03241594880819321,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.2615443728864193,
+        "accepted_worker_cpu_s": 18.43211,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 215335.95448377857
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.2615443728864193,
+              "end_s": 46.81815502047539,
+              "cpu_s": 18.43211
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 3.712866435,
+            "booking_s": 0.018388005,
+            "setup_s": 3.73125444,
+            "execute_s": 42.329823055,
+            "run_s": 42.329816787,
+            "materialization_s": 6.268e-06,
+            "wall_s": 46.55541345849633,
+            "aggregate_cpu_s": 18.43211,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 726.578125,
+            "sampled_max_processes": 4,
+            "root_io": {
+              "bytes_read": 556553191,
+              "read_calls": 98
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 88.30861809585214,
+                "48": 47.950819672131146
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.244939399,
+            "peak_rss_mib": 726.34765625
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.499959 read_calls_per_wall_s=8.00065 read_MiB_per_wall_s=3.84416 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.49988 prefetch_wait_since_report_s=0.49988 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1759 buffer_payload_bytes=64559574",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=7 file_readahead_extra_bytes=0 observed_file_wall_s=14.523 read_calls_per_wall_s=0.481993 read_MiB_per_wall_s=12.2905 average_read_bytes=2.67379e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=185150208 cached_read_calls=3 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=9.16655 prefetch_wait_since_report_s=8.66667 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1519 buffer_payload_bytes=55698862",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=181837169 file_read_calls=7 file_readahead_extra_bytes=0 observed_file_wall_s=11.5952 read_calls_per_wall_s=0.603698 read_MiB_per_wall_s=14.9556 average_read_bytes=2.59767e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=365075201 cached_read_calls=6 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999799 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=15.203 prefetch_wait_since_report_s=6.03645 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1747 buffer_payload_bytes=64327903",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=187504838 file_read_calls=7 file_readahead_extra_bytes=0 observed_file_wall_s=11.9535 read_calls_per_wall_s=0.585601 read_MiB_per_wall_s=14.9595 average_read_bytes=2.67864e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=550616640 cached_read_calls=9 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.9998 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=21.1901 prefetch_wait_since_report_s=5.98705 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=1532 buffer_payload_bytes=56228061"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-32MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 32,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 37.84996044076979,
+      "merge_s": 0.0007723327726125717,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.004658399149775505,
+      "elapsed_s": 37.85539117269218,
+      "accepted_worker_wall_s": 37.72583892568946,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.206874,
+      "events_per_s": 104848.89673688526,
+      "events_per_allocated_cpu_s": 104848.89673688526,
+      "events_per_actual_cpu_s": 217999.86093164593,
+      "largest_sampled_single_worker_rss_mib": 684.84375,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 37.85539117269218,
+        "logical_cpu_seconds_with_assigned_worker": 37.72583892568946,
+        "logical_cpu_seconds_without_assigned_worker": 0.12955224700272083,
+        "tail_after_last_worker_s": 0.05310196615755558,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.07645028084516525,
+        "accepted_worker_cpu_s": 18.206874,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 217999.86093164593
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.07645028084516525,
+              "end_s": 37.802289206534624,
+              "cpu_s": 18.206874
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 2.978337091,
+            "booking_s": 0.015138678,
+            "setup_s": 2.993475769,
+            "execute_s": 34.256548779,
+            "run_s": 34.256544901,
+            "materialization_s": 3.878e-06,
+            "wall_s": 37.724651804193854,
+            "aggregate_cpu_s": 18.206874,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 684.84375,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 556553191,
+              "read_calls": 107
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 86.67728237791933,
+                "48": 53.305017255110165
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.192940585,
+            "peak_rss_mib": 684.74609375
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.522551 read_calls_per_wall_s=7.65476 read_MiB_per_wall_s=3.67797 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.522456 prefetch_wait_since_report_s=0.522456 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=893 buffer_payload_bytes=32760008",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=12.8158 read_calls_per_wall_s=0.780289 read_MiB_per_wall_s=13.9278 average_read_bytes=1.87165e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=185150208 cached_read_calls=6 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=6.72097 prefetch_wait_since_report_s=6.19852 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=867 buffer_payload_bytes=32335891",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=181837169 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=10.4115 read_calls_per_wall_s=0.960473 read_MiB_per_wall_s=16.6559 average_read_bytes=1.81837e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=365075201 cached_read_calls=12 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999799 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=11.263 prefetch_wait_since_report_s=4.54205 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=869 buffer_payload_bytes=31781538",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=187504838 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=6.32762 read_calls_per_wall_s=1.58037 read_MiB_per_wall_s=28.26 average_read_bytes=1.87505e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=526630039 cached_read_calls=17 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.9998 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=12.8132 prefetch_wait_since_report_s=1.55013 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=872 buffer_payload_bytes=32241460"
+          ]
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "root-cache-8MiB",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 3,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "root",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 8,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 0,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 0,
+          "treeCacheAsyncPrefetch": 1
+        }
+      },
+      "cpus": [
+        48
+      ],
+      "input_s": 48.95307833328843,
+      "merge_s": 0.0007787290960550308,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.004233885556459427,
+      "elapsed_s": 48.958090947940946,
+      "accepted_worker_wall_s": 48.809600902721286,
+      "failed_worker_wall_s": 0,
+      "worker_cpu_s": 18.459128,
+      "events_per_s": 81071.2983931603,
+      "events_per_allocated_cpu_s": 81071.2983931603,
+      "events_per_actual_cpu_s": 215020.77454579654,
+      "largest_sampled_single_worker_rss_mib": 608.32421875,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 48.958090947940946,
+        "logical_cpu_seconds_with_assigned_worker": 48.809600902721286,
+        "logical_cpu_seconds_without_assigned_worker": 0.1484900452196598,
+        "tail_after_last_worker_s": 0.05196305178105831,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.0965269934386015,
+        "accepted_worker_cpu_s": 18.459128,
+        "failed_worker_cpu_s": 0,
+        "events_per_actual_cpu_second_including_failures": 215020.77454579654
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            48
+          ],
+          "attempts": [
+            {
+              "state": "accepted",
+              "start_s": 0.0965269934386015,
+              "end_s": 48.90612789615989,
+              "cpu_s": 18.459128
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+              0,
+              1297266
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+              0,
+              1337402
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 3969096,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 3969096,
+              "genweight_sign_sum": 3969096
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 37820,
+              "btag_var_0_down/reco/4j1b": 37820,
+              "btag_var_0_up/reco/4j1b": 37820,
+              "btag_var_1_down/reco/4j1b": 37820,
+              "btag_var_1_up/reco/4j1b": 37820,
+              "btag_var_2_down/reco/4j1b": 37820,
+              "btag_var_2_up/reco/4j1b": 37820,
+              "btag_var_3_down/reco/4j1b": 37820,
+              "btag_var_3_up/reco/4j1b": 37820,
+              "pt_res_up/reco/4j1b": 37760,
+              "pt_scale_up/reco/4j1b": 39380,
+              "reco/4j2b": 84109,
+              "btag_var_0_down/reco/4j2b": 84109,
+              "btag_var_0_up/reco/4j2b": 84109,
+              "btag_var_1_down/reco/4j2b": 84109,
+              "btag_var_1_up/reco/4j2b": 84109,
+              "btag_var_2_down/reco/4j2b": 84109,
+              "btag_var_2_up/reco/4j2b": 84109,
+              "btag_var_3_down/reco/4j2b": 84109,
+              "btag_var_3_up/reco/4j2b": 84109,
+              "pt_res_up/reco/4j2b": 83822,
+              "pt_scale_up/reco/4j2b": 88194
+            },
+            "initialization_s": 2.870753384,
+            "booking_s": 0.023139328,
+            "setup_s": 2.893892712,
+            "execute_s": 45.451936853,
+            "run_s": 45.451932466,
+            "materialization_s": 4.387e-06,
+            "wall_s": 48.808238768950105,
+            "aggregate_cpu_s": 18.459128,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 608.32421875,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 563296784,
+              "read_calls": 291
+            },
+            "host_cpu_observation": {
+              "requested": [
+                48
+              ],
+              "smt_siblings": {
+                "48": [
+                  16
+                ]
+              },
+              "busy_percent": {
+                "16": 90.71340713407135,
+                "48": 41.68036154478225
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.24912950700000003,
+            "peak_rss_mib": 608.8203125
+          },
+          "io_diagnostics": [
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.527742 read_calls_per_wall_s=7.57946 read_MiB_per_wall_s=3.64179 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.527667 prefetch_wait_since_report_s=0.527667 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=214 buffer_payload_bytes=7944632",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=TNetXNGFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=188985934 file_read_calls=68 file_readahead_extra_bytes=0 observed_file_wall_s=11.2439 read_calls_per_wall_s=6.04771 read_MiB_per_wall_s=16.0292 average_read_bytes=2.7792e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=114908763 cached_read_calls=15 uncached_bytes=1820441 uncached_read_calls=39 readahead_extra_bytes=0 efficiency=0.992243 relative_efficiency=0.984412 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=1.33845 prefetch_wait_since_report_s=0.810784 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=33 buffer_payload_bytes=637036",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root backend=TNetXNGFile tree_entries=1297266 last_loaded_entry=1297265",
+            "[InputCache] file_bytes_read=182864845 file_read_calls=52 file_readahead_extra_bytes=0 observed_file_wall_s=12.659 read_calls_per_wall_s=4.10776 read_MiB_per_wall_s=13.7763 average_read_bytes=3.51663e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=259191120 cached_read_calls=33 uncached_bytes=2848117 uncached_read_calls=64 readahead_extra_bytes=0 efficiency=0.993557 relative_efficiency=0.986999 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=5.62296 prefetch_wait_since_report_s=4.28451 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=222 buffer_payload_bytes=8388464",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=2 file=root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root backend=TNetXNGFile tree_entries=1337402 last_loaded_entry=1337401",
+            "[InputCache] file_bytes_read=191400327 file_read_calls=94 file_readahead_extra_bytes=0 observed_file_wall_s=17.4199 read_calls_per_wall_s=5.39612 read_MiB_per_wall_s=10.4784 average_read_bytes=2.03617e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=314068799 cached_read_calls=40 uncached_bytes=6743606 uncached_read_calls=131 readahead_extra_bytes=0 efficiency=0.991255 relative_efficiency=0.982467 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=7.54207 prefetch_wait_since_report_s=1.91911 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=152 buffer_payload_bytes=5172823"
+          ]
+        }
+      ]
+    }
+  ]
+}

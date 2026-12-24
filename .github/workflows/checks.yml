@@ -1,0 +1,52 @@
+name: AGC correctness checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: brkronheim/RDFAnalyzerCore
+          ref: 90177d4192855ae57dff8a548f2456e5914e5cd8
+          path: core-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.11'
+          cache: pip
+          cache-dependency-path: requirements-modern-py312.lock
+      - name: Install the pinned Python environment
+        run: |
+          python -m pip install -r requirements-modern-py312.lock
+          python -m pip check
+      - name: Check analysis contracts
+        env:
+          RDF_AGC_REPO_ROOT: ${{ github.workspace }}/core-source
+          PYTHONPATH: ${{ github.workspace }}/core-source/core/python
+        run: python -m unittest discover -s tests
+      - name: Run the modern Coffea fixture
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -c 'import sys; from pathlib import Path; sys.path.insert(0, "benchmarks"); from agc_compare import generate; generate(Path(sys.argv[1]), 1200)' "$RUNNER_TEMP/agc.root"
+          python benchmarks/agc_compare.py coffea-worker --input "$RUNNER_TEMP/agc.root" --output "$RUNNER_TEMP/agc.json"
+          python - "$RUNNER_TEMP/agc.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          payload = json.loads(Path(sys.argv[1]).read_text())
+          assert payload["counts"] == {"input": 1200, "4j1b/nominal": 8, "4j1b/pt_scale_up": 8,
+                                       "4j2b/nominal": 18, "4j2b/pt_scale_up": 18}
+          assert len(payload["histograms"]) == 20
+          assert all(len(histogram[field]) == 27 for histogram in payload["histograms"].values()
+                     for field in ("sumw", "sumw2"))
+          PY

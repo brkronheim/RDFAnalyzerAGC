@@ -1,5 +1,7 @@
 # Benchmark entry points
 
+The release benchmark guide links the Core v1.1.0 trial data and describes the clock boundaries. [Release instructions](../docs/BENCHMARKS.md).
+
 The framework-level execution log (RDFAnalyzerCore checkout, `docs/AGC_DEVELOPMENT_LOG.md`) records
 current campaign status and continuation checkpoints. The analysis-level
 [performance report](../PERFORMANCE_REPORT.md) distinguishes each output contract.

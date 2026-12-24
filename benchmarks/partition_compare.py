@@ -17,6 +17,7 @@ import time
 from types import SimpleNamespace
 
 from agc_compare import REPO,compare,digest
+from worker_config import integrated_inputs, write_config, write_models
 from benchmark_inputs import DEFAULT_CHUNKSIZE,load_inputs,inspect_inputs,uproot_options
 from process_metrics import run_monitored
 from runtime_artifacts import rdf_runtime_environment
@@ -72,11 +73,11 @@ def worker(args):
     sys.path.insert(0,str(runtime/'frontend'))
     sys.path.insert(0,str(runtime/'python'))
     jobs=json.loads(args.jobs.read_text());results=[];attempts=[]
+    strict=getattr(args,'strict',False)
     external_context=getattr(args,'worker_context',None)
     context=external_context if external_context is not None else SimpleNamespace()
     options={'bdtConfig':str(args.models_config),'bdtInputLayout':'flatRows','bdtFlatRowsInputColumn':'agc_features',
-             'intConfig':str(runtime/'analysis/config/ints.txt'),'floatConfig':str(runtime/'analysis/config/floats.txt'),
-             'agcMlHistConfig':str(runtime/'analysis/config/histograms.txt'),'enableCounters':'true','batch':'true'}
+             **integrated_inputs(runtime/'analysis'/'config'),'enableCounters':'true','batch':'true'}
     if args.backend=='python':
         from rdfanalysis import AnalysisConfig,AnalysisSession
         from analysis import build
@@ -104,19 +105,26 @@ def worker(args):
                 job_options={**options,'entryRangeMode':getattr(args,'range_mode','filter'),
                     'metadataJobId':identity,'metadataAttemptId':directory.parent.name+':'+str(attempt)}
                 if args.backend=='python':
+                    graph_options=dict(job_options)
+                    typed={}
+                    if strict:
+                        typed=dict(strict_systematics=True,entry_range=(job['start'],job['stop']),
+                                   range_mode=graph_options.pop('entryRangeMode'))
+                    else:
+                        graph_options.update(firstEntry=str(job['start']),lastEntry=str(job['stop']))
                     config=AnalysisConfig(files=[job['url']],output=str(directory/'unused.root'),skim=False,systematics=False,
-                        persist_histograms=getattr(args,'persist_histograms',False),
-                        options={**job_options,'firstEntry':str(job['start']),'lastEntry':str(job['stop'])})
+                        persist_histograms=getattr(args,'persist_histograms',False),options=graph_options,**typed)
                     detached=session.run(config,build).as_dict()
                     payload={'counts':{**{name:detached['counts'][name] for name in ('input','selected')},'permutation_rows':int(detached['sums']['permutation_rows'])},
                              'histograms':detached['histograms'],'compilation':detached['compilation'],
                              'timing':detached['timing'],'event_loops':detached['event_loops'],'metadata':detached['metadata']}
                 elif args.backend=='core':
-                    config=directory/'analysis.txt';output=directory/'result.json'
+                    config=directory/'analysis.yaml';output=directory/'result.json'
                     native={**job_options,'fileList':job['url'],'firstEntry':str(job['start']),'lastEntry':str(job['stop']),
                         'metaFile':str(directory/'metadata.root'),'saveFile':str(directory/'unused.root'),
                         'saveTree':'Events','treeList':'Events','threads':'1','enableSystematics':'false','enableSkim':'false'}
-                    config.write_text(''.join(f'{key}={value}\n' for key,value in native.items()))
+                    if strict:native['strictSystematics']='true'
+                    write_config(native, config)
                     command=[str(runtime/'rdf-agc-integrated'),str(config),str(output)]
                     native_resources=None
                     if getattr(args,'native_memory_limit_mib',None) is not None:
@@ -180,6 +188,7 @@ def dispatch(args):
                 '--backend',args.backend,'--reference',str(args.reference),'--models-config',str(args.models_config),
                 '--fail-partition',str(args.fail_partition),'--range-mode',args.range_mode]
             if args.persist_histograms:command.append('--persist-histograms')
+            if getattr(args,'strict',False):command.append('--strict')
             out=(directory/'stdout.log').open('w');err=(directory/'stderr.log').open('w');logs.extend([out,err])
             env=os.environ.copy()
             if args.backend in ('core','python'):env=rdf_runtime_environment(args.runtime,env)
@@ -214,6 +223,7 @@ def main():
     parser.add_argument('--executor',choices=('local','dask'),default='local')
     parser.add_argument('--memory-limit',default='2GiB',help='Dask worker RSS nanny limit; native child tree additionally sampled against the same numerical limit')
     parser.add_argument('--max-jobs-per-worker',type=int,default=64,help='Dask attempt budget; coordinator recycles bounded batches, reserving one retry')
+    parser.add_argument('--strict',action='store_true')
     parser.add_argument('--range-mode',choices=('filter','source'),default='filter')
     parser.add_argument('--persist-histograms',action='store_true',help='Python-only persistent ROOT outputs for canonical merge checks; a separate output contract')
     parser.add_argument('--backend',choices=('core','python','coffea'))
@@ -259,13 +269,13 @@ def main():
     jobs=partition_inputs(validated['files'],args.chunksize)
     if max(args.worker_counts)>len(jobs):raise ValueError('more workers than partitions')
     manifest=args.output/'jobs.json';manifest.write_text(json.dumps(jobs,indent=2))
-    models=args.output/'models.txt';models.write_text(''.join(f'file={runtime/f"models/model_{fold}.txt"} name=score_{fold} inputVariables='+','.join('f'+str(i) for i in range(20))+f' runVar=run_{fold}_model\n' for fold in ('even','odd')))
+    models=args.output/'models.yaml';write_models(models, runtime/'models')
     scope=('actual Dask LocalCluster with spawn workers and loopback scheduling/retries; JSON reduction; excludes multi-node network scaling and provenance-aware ROOT merging'
            if args.executor=='dask' else 'local serial/persistent workers over disjoint ranges; JSON histogram reduction; excludes distributed service/network scheduler and provenance-aware ROOT merging')
     info={'complete':False,'input':validated,'jobs':jobs,'cpu':args.cpu,'requested_partition_entries':args.chunksize,
         'runtime_sha256':{str(path.relative_to(runtime)):digest(path) for path in runtime.rglob('*') if path.is_file()},'scope':scope,
         'failure_injection':{'partition':args.fail_partition,'stage':'after compute before atomic result commit'},'executor':args.executor,
-        'max_jobs_per_worker':args.max_jobs_per_worker,'range_mode':args.range_mode,'persist_histograms':args.persist_histograms,'runs':[]}
+        'max_jobs_per_worker':args.max_jobs_per_worker,'strict_systematics':args.strict,'range_mode':args.range_mode,'persist_histograms':args.persist_histograms,'runs':[]}
     oracle=next((run for run in reference['runs'] if run['backend']=='coffea'),reference['runs'][0])
     for repeat in range(args.repeats):
         for count in args.worker_counts[::1 if repeat%2==0 else -1]:
@@ -277,6 +287,7 @@ def main():
                     '--workers',str(count),'--fail-partition',str(args.fail_partition),'--executor',args.executor,'--memory-limit',args.memory_limit,
                     '--max-jobs-per-worker',str(args.max_jobs_per_worker)]
                 command+=['--range-mode',args.range_mode]
+                if args.strict:command.append('--strict')
                 if args.persist_histograms:command.append('--persist-histograms')
                 env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',
                     RDF_AGC_ANALYSIS_DIR=str(runtime/'agc'),RDF_AGC_REPO_ROOT=str(REPO))

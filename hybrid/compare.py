@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
 from process_metrics import run_monitored
+from worker_config import write_config
 from runtime_artifacts import rdf_runtime_environment
 
 
@@ -76,12 +77,12 @@ def main():
     for pair in range(args.pairs):
         for mode in (('direct','hybrid') if pair%2==0 else ('hybrid','direct')):
             directory=args.output/f'pair{pair}-{mode}';directory.mkdir()
-            config=directory/'analysis.txt';output=directory/'summary.json'
+            config=directory/'analysis.yaml';output=directory/'summary.json'
             settings={'fileList':','.join(item['url'] for item in inputs),'treeList':'Events','saveTree':'Events',
                 'saveFile':str(directory/'unused.root'),'metaFile':str(directory/'metadata.root'),
                 'threads':'1','enableSkim':'false','enableSystematics':'false','enableCounters':'true','batch':'true',
                 'metadataAnalysisGitHash':'unknown','metadataAnalysisGitDirty':'unknown'}
-            config.write_text(''.join(f'{name}={value}\n' for name,value in settings.items()))
+            write_config(settings, config)
             native=[str(runtime/'rdf-agc-simple'),str(config),str(output)]
             environment=dict(os.environ,PYTHONPATH=str(frontend),PYTHONNOUSERSITE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
             native_environment=rdf_runtime_environment(runtime,environment)

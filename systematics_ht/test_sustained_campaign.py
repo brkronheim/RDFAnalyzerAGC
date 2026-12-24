@@ -122,6 +122,10 @@ class SustainedTests(unittest.TestCase):
         return record_path
 
     def test_default_metadata_plan_opens_no_datasets_or_output(self):
+        # Forbid array runtimes during planning even when a different test imported one.
+        blocked_imports = patch.dict(sys.modules, dict.fromkeys(("ROOT", "coffea", "awkward", "numpy")))
+        blocked_imports.start()
+        self.addCleanup(blocked_imports.stop)
         output = self.root / 'not-created'
         original_open = Path.open
         urls = {item['url'] for item in finite.manifest_metadata(self.manifest)}
@@ -135,7 +139,6 @@ class SustainedTests(unittest.TestCase):
         self.assertEqual(plan['phase'], 'calibration-required');self.assertEqual(plan['jobs'], [])
         self.assertEqual(plan['lower_bound_cost']['total_workers'], 78)
         self.assertEqual(plan['lower_bound_cost']['total_h'], 6.5)
-        self.assertFalse({'ROOT', 'coffea', 'awkward', 'numpy'}.intersection(sys.modules))
 
     def test_launch_fails_before_planning_or_side_effects(self):
         with patch('sys.argv', ['sustained_campaign.py', '--output', str(self.root / 'none'), '--run']), redirect_stderr(io.StringIO()), patch.object(sustained, 'build_plan') as build:

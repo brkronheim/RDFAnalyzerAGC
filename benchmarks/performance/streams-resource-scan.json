@@ -1,0 +1,79 @@
+{
+  "files_per_sample": 16,
+  "groups": [
+    "ttbar/nominal"
+  ],
+  "recipes": [
+    {
+      "name": "shard-1",
+      "backend": "core-xrd",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 1,
+        "treeCacheStats": 1,
+        "treeCacheSizeMB": 32,
+        "treeCacheExplicitBranches": 1,
+        "treeCacheVerbosity": 0,
+        "treeCachePrefetchNextFile": 0,
+        "treeCacheAsyncOpenNext": 1,
+        "xrdReadDiagnostics": 0,
+        "treeCacheAsyncPrefetch": 1
+      },
+      "trace_memory": true,
+      "memory_interval_s": 0.5
+    },
+    {
+      "name": "streams-12",
+      "backend": "core-xrd",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 1,
+        "treeCacheStats": 1,
+        "treeCacheSizeMB": 32,
+        "treeCacheExplicitBranches": 1,
+        "treeCacheVerbosity": 0,
+        "treeCachePrefetchNextFile": 0,
+        "treeCacheAsyncOpenNext": 1,
+        "xrdReadDiagnostics": 0,
+        "treeCacheAsyncPrefetch": 1
+      },
+      "jobs": 12,
+      "trace_memory": true,
+      "memory_interval_s": 0.5
+    },
+    {
+      "name": "streams-16",
+      "backend": "core-xrd",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 1,
+        "treeCacheStats": 1,
+        "treeCacheSizeMB": 32,
+        "treeCacheExplicitBranches": 1,
+        "treeCacheVerbosity": 0,
+        "treeCachePrefetchNextFile": 0,
+        "treeCacheAsyncOpenNext": 1,
+        "xrdReadDiagnostics": 0,
+        "treeCacheAsyncPrefetch": 1
+      },
+      "jobs": 16,
+      "trace_memory": true,
+      "memory_interval_s": 0.5
+    }
+  ]
+}

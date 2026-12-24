@@ -1,4 +1,4 @@
-// Standalone matched task-1 analysis and bare-RDF control.
+// Standalone matched task-2 analysis and bare-RDF control.
 #include "AgcWorkload.h"
 #include "AgcSplitWorkload.h"
 #include <analyzer.h>
@@ -18,17 +18,32 @@ using Node = ROOT::RDF::RNode;
 using Hist = ROOT::RDF::RResultPtr<TH1D>;
 using Clock = std::chrono::steady_clock;
 
+struct EventRow {
+  UInt_t run;
+  UInt_t lumi;
+  ULong64_t event;
+  rdfbench::AgcResult physics;
+};
+
 struct Booked {
   std::vector<std::pair<std::string, Hist>> histograms;
+  std::vector<std::pair<std::string, ROOT::RDF::RResultPtr<std::vector<EventRow>>>> events;
   std::vector<std::pair<std::string, ROOT::RDF::RResultPtr<ULong64_t>>> counts;
 };
 
 void book(Node df, const std::string &result, const std::string &variation,
-          Booked &booked, const std::string &mask = "") {
+          Booked &booked, const std::string &mask = "", bool auditEvents = false) {
   if (!mask.empty()) df = df.Filter([](bool passes) { return passes; }, {mask});
   df = df.Filter([](const rdfbench::AgcResult &r) { return r.region >= 0; }, {result})
          .Define("__agc_observable_" + variation,
                  [](const rdfbench::AgcResult &r) { return r.observable; }, {result});
+  if (auditEvents) {
+    auto rows = df.Define("agc_audit_row", [](UInt_t run, UInt_t lumi, ULong64_t event,
+                                             const rdfbench::AgcResult &physics) {
+      return EventRow{run, lumi, event, physics};
+    }, {"run", "luminosityBlock", "event", result});
+    booked.events.emplace_back(variation, rows.Take<EventRow>("agc_audit_row"));
+  }
   for (int region = 0; region < 2; ++region) {
     const auto regionName = region == 0 ? "4j1b" : "4j2b";
     auto node = df.Filter([region](const rdfbench::AgcResult &r) { return r.region == region; }, {result});
@@ -57,6 +72,7 @@ int main(int argc, char **argv) {
   try {
     if (argc != 4) throw std::runtime_error("usage: rdf-agc-benchmark core|bare config.txt result.json");
     const auto start = Clock::now();
+    auto initialized = start;
     const std::string backend = argv[1];
     Booked booked;
     std::string graphLayout = "bare";
@@ -65,7 +81,9 @@ int main(int argc, char **argv) {
     std::unique_ptr<ROOT::RDF::RNode> finalNode;
     if (backend == "core") {
       analyzer = std::make_unique<Analyzer>(argv[2]);
+      initialized = Clock::now();
       const auto &settings = analyzer->getConfigurationProvider().getConfigMap();
+      const bool auditEvents = settings.count("agcAuditEvents") && settings.at("agcAuditEvents") == "true";
       std::vector<std::string> shifts{"pt_scale_up"};
       booked.counts.emplace_back("input", analyzer->getDataFrameProvider().getDataFrame().Count());
       analyzer->DefineNominal("agc_pt", [](const rdfbench::Floats &pt) { return pt; }, {"Jet_pt"});
@@ -127,16 +145,19 @@ int main(int argc, char **argv) {
       analyzer->Filter("jets", [](const rdfbench::AgcResult &r) { return r.region >= 0; }, {"agc_result"});
       auto df = analyzer->getDataFrameProvider().getDataFrame();
       auto &systematics = analyzer->getSystematicManager();
-      book(df, "agc_result", "nominal", booked, systematics.getSelectionMaskColumn("Nominal"));
+      book(df, "agc_result", "nominal", booked, systematics.getSelectionMaskColumn("Nominal"), auditEvents);
       for (const auto &shift : shifts)
         book(df, systematics.getVariationColumnName("agc_result", shift), shift, booked,
-             systematics.getSelectionMaskColumn(shift));
+             systematics.getSelectionMaskColumn(shift), auditEvents);
       finalNode = std::make_unique<Node>(df);
     } else if (backend == "bare") {
       ConfigurationManager config(argv[2]);
+      const auto &settings = config.getConfigMap();
+      const bool auditEvents = settings.count("agcAuditEvents") && config.get("agcAuditEvents") == "true";
       const auto threads = std::stoi(config.get("threads"));
       if (threads > 1) ROOT::EnableImplicitMT(threads);
       dataframe = std::make_unique<ROOT::RDataFrame>("Events", config.getList("fileList"));
+      initialized = Clock::now();
       booked.counts.emplace_back("input", dataframe->Count());
       auto df = dataframe->Filter(rdfbench::oneLepton,
                        {"Electron_pt", "Electron_eta", "Electron_cutBased", "Electron_sip3d",
@@ -146,8 +167,8 @@ int main(int argc, char **argv) {
       auto shifted = df.Define("agc_pt_scale", rdfbench::scaleJets, {"Jet_pt"})
                         .Define("agc_result", rdfbench::summarize,
                                 {"agc_pt_scale", "Jet_eta", "Jet_phi", "Jet_mass", "Jet_btagCSVV2", "Jet_jetId"});
-      book(nominal, "agc_result", "nominal", booked);
-      book(shifted, "agc_result", "pt_scale_up", booked);
+      book(nominal, "agc_result", "nominal", booked, "", auditEvents);
+      book(shifted, "agc_result", "pt_scale_up", booked, "", auditEvents);
       finalNode = std::make_unique<Node>(df);
     } else throw std::runtime_error("unknown backend: " + backend);
     const auto bookedAt = Clock::now();
@@ -184,13 +205,34 @@ int main(int argc, char **argv) {
     const auto seconds = [](auto a, auto b) { return std::chrono::duration<double>(b-a).count(); };
     rusage usage{};
     getrusage(RUSAGE_SELF, &usage);
-    out << "},\"graph_layout\":\"" << graphLayout << "\",\"graph_columns\":[";
+    out << "}";
+    if (!booked.events.empty()) {
+      out << ",\"event_rows\":[";
+      bool firstRow = true;
+      for (auto &branch : booked.events) for (const auto &row : branch.second.GetValue()) {
+        out << (firstRow ? "" : ",") << '[' << std::quoted(branch.first) << ',' << row.run << ','
+            << row.lumi << ',' << row.event << ',' << row.physics.region << ',' << row.physics.observable;
+        if (branch.first == "nominal") {
+          for (int index = 0; index < 4; ++index)
+            for (int sign : {1, -1}) out << ',' << rdfbench::btagWeight(row.physics, index, sign);
+        }
+        out << ']';
+        firstRow = false;
+      }
+      out << ']';
+    }
+    out << ",\"graph_layout\":\"" << graphLayout << "\",\"graph_columns\":[";
     first = true;
     for (const auto &column : finalNode->GetDefinedColumnNames()) if (column.rfind("agc_", 0) == 0) {
       out << (first ? "" : ",") << '"' << column << '"'; first = false;
     }
     out << "],\"root_version\":\"" << ROOT_RELEASE << "\""
         << ",\"root_registry\":\"" << rdf::rootRegistryOptimizationStatus().implementation << "\""
+        << ",\"histogram_actions\":" << booked.histograms.size()
+        << ",\"defined_columns_on_analysis_node\":" << finalNode->GetDefinedColumnNames().size()
+        << ",\"initialization_s\":" << seconds(start, initialized)
+        << ",\"booking_s\":" << seconds(initialized, bookedAt)
+        << ",\"result_serialization_s\":" << seconds(executedAt, Clock::now())
         << ",\"setup_s\":" << seconds(start, bookedAt)
         << ",\"execute_s\":" << seconds(bookedAt, executedAt)
         << ",\"cpu_s\":" << usage.ru_utime.tv_sec + usage.ru_stime.tv_sec +

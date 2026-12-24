@@ -8,6 +8,7 @@ import re
 import shutil
 
 from agc_compare import compare,digest
+from worker_config import read_config, write_config
 from process_metrics import run_monitored
 from runtime_artifacts import rdf_runtime_environment
 
@@ -32,11 +33,11 @@ def main():
     for backend in ('core','python'):
         original=next(run for run in suite['runs'] if run['backend']==backend and run['repeat']==args.repeat)
         directory=args.output/backend;directory.mkdir();command=original['command'].copy()
-        config=directory/('analysis.txt' if backend=='core' else 'analysis.json');output=directory/'result.json'
+        config=directory/('analysis.yaml' if backend=='core' else 'analysis.json');output=directory/'result.json'
         if backend=='core':
-            settings=dict(line.split('=',1) for line in Path(command[-2]).read_text().splitlines() if '=' in line)
+            settings=read_config(command[-2])
             settings.update(metaFile=str(directory/'metadata.root'),saveFile=str(directory/'unused.root'))
-            config.write_text(''.join(f'{key}={value}\n' for key,value in settings.items()))
+            write_config(settings, config)
             command[-2:]=[str(config),str(output)]
         else:
             index=command.index('--config')+1;settings=json.loads(Path(command[index]).read_text())

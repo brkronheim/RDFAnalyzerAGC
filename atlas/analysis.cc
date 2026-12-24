@@ -1,6 +1,9 @@
 // ATLAS HZZ direct-TTree graph. Public framework interfaces are unchanged.
 #include "AtlasWorkload.h"
 #include <analyzer.h>
+#if __has_include(<HistogramVariations.h>)
+#include <HistogramVariations.h>
+#endif
 #include <ConfigurationManager.h>
 #include <RootRegistryOptimization.h>
 #include <RVersion.h>
@@ -18,6 +21,7 @@ using Clock = std::chrono::steady_clock;
 using Hist = ROOT::RDF::RResultPtr<TH1D>;
 struct Bins { std::vector<double> sumw, sumw2; };
 using Histograms = std::map<std::string, Bins>;
+using EventRow = std::tuple<ULong64_t, double, float, float, float, float>;
 
 void addHistogram(Histograms &all, const std::string &name, const Bins &bins) {
   auto found = all.find(name);
@@ -37,6 +41,7 @@ int main(int argc, char **argv) {
     Histograms all;
     std::map<std::string, unsigned long long> counts{{"input", 0}};
     std::vector<std::pair<std::string, unsigned>> loops;
+    std::vector<EventRow> eventRows;
     double setup = 0, execute = 0;
     int nbins = 0, low = 0, high = 0;
     std::string path;
@@ -46,6 +51,8 @@ int main(int argc, char **argv) {
       ConfigurationManager config(path);
       const auto sample = config.get("atlasSample"), category = config.get("atlasCategory");
       const bool data = config.get("atlasData") == "true";
+      const auto &settings = config.getConfigMap();
+      const bool audit = settings.count("atlasAuditEvents") && settings.at("atlasAuditEvents") == "true";
       const double norm = std::stod(config.get("atlasNormalization"));
       const auto constants = config.parsePairBasedConfig(config.resolveConfigPath(config.get("intConfig")));
       auto integer = [&](const char *key) { return std::stoi(constants.at(key)); };
@@ -85,6 +92,7 @@ int main(int argc, char **argv) {
       define("atlas_mass", atlas::mass, {"lep_pt", "lep_eta", "lep_phi", "lep_E", "atlas_mass_unit", "atlas_nleptons"});
       std::vector<std::pair<std::string, Hist>> booked;
       std::unique_ptr<ROOT::RDF::RResultPtr<ULong64_t>> negative;
+      std::unique_ptr<ROOT::RDF::RResultPtr<std::vector<EventRow>>> eventAction;
       if (data) {
         booked.emplace_back("nominal", node->Histo1D<double>({"m4l", "", nbins, double(low), double(high)}, "atlas_mass"));
       } else {
@@ -104,6 +112,21 @@ int main(int argc, char **argv) {
           systematics.registerVariationColumn("atlas_weight_0", "scaleFactorUP", "atlas_weight_1");
           systematics.registerVariationColumn("atlas_weight_0", "scaleFactorDOWN", "atlas_weight_2");
         }
+        if (audit) {
+          auto rows = node->Define("atlas_audit_row", [](ULong64_t entry, double mass, float gen, float w0, float w1, float w2) {
+            return EventRow{entry, mass, gen, w0, w1, w2};
+          }, {"rdfentry_", "atlas_mass", "mcWeight", "atlas_weight_0", "atlas_weight_1", "atlas_weight_2"});
+          eventAction = std::make_unique<ROOT::RDF::RResultPtr<std::vector<EventRow>>>(rows.Take<EventRow>("atlas_audit_row"));
+        }
+#if __has_include(<HistogramVariations.h>)
+        if (analyzer && analyzer->getSystematicManager().strictDefinitions()) {
+          const auto labels = analyzer->getSystematicManager().getVariationLabels();
+          auto results = rdf::BookHistogramVariations<double, float>(
+              *analyzer, {"m4l", "", nbins, double(low), double(high)}, "atlas_mass", "atlas_weight_0");
+          for (size_t index = 0; index < labels.size(); ++index)
+            booked.emplace_back(labels[index] == "Nominal" ? "nominal" : labels[index], std::move(results[index]));
+        } else
+#endif
         for (const std::string label : {"nominal", "scaleFactorUP", "scaleFactorDOWN", "m4lUP", "m4lDOWN"}) {
           std::string mass = "atlas_mass", weight = "atlas_weight_0";
           if (analyzer && label != "nominal") {
@@ -123,6 +146,7 @@ int main(int argc, char **argv) {
       const auto ready = Clock::now();
       if (analyzer) analyzer->run();
       booked.front().second.GetValue();
+      if (eventAction) eventRows = eventAction->GetValue();
       const auto end = Clock::now();
       setup += std::chrono::duration<double>(ready-start).count();
       execute += std::chrono::duration<double>(end-ready).count();
@@ -165,6 +189,12 @@ int main(int argc, char **argv) {
     for (size_t i = 0; i < loops.size(); ++i) {
       if (i) out << ',';
       out << "{\"name\":" << std::quoted(loops[i].first) << ",\"event_loops\":" << loops[i].second << '}';
+    }
+    out << "],\"event_rows\":[";
+    first = true;
+    for (const auto &[entry, mass, gen, w0, w1, w2] : eventRows) {
+      out << (first ? "" : ",") << '[' << entry << ',' << mass << ',' << gen << ',' << w0 << ',' << w1 << ',' << w2 << ']';
+      first = false;
     }
     out << "],\"binning\":{\"bins\":" << nbins << ",\"low\":" << low << ",\"high\":" << high << '}'
         << ",\"setup_s\":" << setup << ",\"execute_s\":" << execute

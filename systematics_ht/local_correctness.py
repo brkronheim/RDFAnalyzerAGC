@@ -18,6 +18,7 @@ import time
 HERE = Path(__file__).resolve().parent
 AGC = HERE.parent
 REPO = Path(os.environ.get('RDF_AGC_REPO_ROOT', AGC.parents[1])).resolve()
+from prepare_inputs import write_config
 PREPARATION = AGC / "results/20261107-ht-systematics-preparation"
 NAMES = ("bare", "core", "numba", "bamboo", "coffea", "columnflow")
 BACKENDS = dict(bare="bare", core="core", numba="python-numba", bamboo="bamboo-dataframe",
@@ -124,7 +125,7 @@ def metadata_plan(input_list, output, preparation=PREPARATION, chunksizes=(10000
     rows = []
     for name in ("bare", "core"):
         binary = native_plan["commands"][name][0]
-        source = "@" + str(output / "native/inputs.txt") if name == "bare" else str(output / "native/analysis.txt")
+        source = "@" + str(output / "native/inputs.txt") if name == "bare" else str(output / "native/analysis.yaml")
         rows.append(dict(name=name, backend=name, chunksize=None, result=str(output / f"results/{name}.json"),
                          command=prefix + [binary, source, str(output / f"results/{name}.json"), manifest_hash]))
     templates = {}
@@ -371,10 +372,10 @@ def execute(plan, reviewed_hash, timeout=3600):
         options = dict(fileList=",".join(urls), treeList="Events", saveTree="Events", threads="1",
                        enableSystematics="true", enableSkim="false", enableCounters="true", batch="true",
                        saveFile=str(output / "native/unused.root"), metaFile=str(output / "native/metadata.root"))
-        (output / "native/analysis.txt").write_text("".join(key + "=" + value + "\n" for key, value in options.items()))
+        write_config(options, output / "native/analysis.yaml")
         identity = dict(sha256=plan["input_manifest_sha256"], urls=urls, entries=plan["expected_entries"])
         state["generated_native_inputs_sha256"] = {str(path): digest(path) for path in
-            (output / "native/inputs.txt", output / "native/analysis.txt")}
+            (output / "native/inputs.txt", output / "native/analysis.yaml")}
         def verify_runtime():
             for path, expected in {**runtime_hashes, **state["generated_native_inputs_sha256"]}.items():
                 if digest(path) != expected:

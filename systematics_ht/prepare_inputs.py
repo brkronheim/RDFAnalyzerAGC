@@ -8,6 +8,10 @@ import re
 
 HERE = Path(__file__).resolve().parent
 
+import sys
+sys.path.insert(0, str(HERE.parent / "benchmarks"))
+from worker_config import dump_config, write_config
+
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -61,7 +65,7 @@ def prepare(manifest, output, core_binary, bare_binary):
         'enableCounters': 'true', 'batch': 'true',
         'saveFile': str(output / 'unused.root'), 'metaFile': str(output / 'metadata.root'),
     }
-    (output / 'analysis.txt').write_text(''.join(name + '=' + value + '\n' for name, value in options.items()))
+    write_config(options, output / 'analysis.yaml')
     sources = [HERE / name for name in ('Workload.h', 'Results.h', 'ContractIdentity.h', 'contract.json', 'core.cc', 'bare.cc', 'CMakeLists.txt', 'prepare_inputs.py')]
     sources.append(HERE.parent / 'src/AgcWorkload.h')
     record = {
@@ -74,7 +78,7 @@ def prepare(manifest, output, core_binary, bare_binary):
         'input_identity_scope': 'declared manifest identities only; input bytes are not opened or rehashed',
         'native_sources_sha256': {str(path): sha256(path) for path in sources},
         'commands': {
-            'core': [str(Path(core_binary).resolve()), str(output / 'analysis.txt'), str(output / 'core.json'), identity],
+            'core': [str(Path(core_binary).resolve()), str(output / 'analysis.yaml'), str(output / 'core.json'), identity],
             'bare': [str(Path(bare_binary).resolve()), '@' + str(output / 'inputs.txt'), str(output / 'bare.json'), identity],
         },
         'workers_launched': 0, 'accepted_for_timing': False,

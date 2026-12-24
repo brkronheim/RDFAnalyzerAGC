@@ -39,6 +39,9 @@ def main():
     if not suite['complete'] or len(suite['cases'])!=9:raise ValueError('completed nine-sample suite required')
     cases=[(case,json.loads(Path(case['results']).read_text())) for case in suite['cases']]
     if any(not sample['complete'] for _,sample in cases):raise ValueError('incomplete sample outputs')
+    backends = list(dict.fromkeys(run['backend'] for run in cases[0][1]['runs']))
+    if any({run['backend'] for run in sample['runs']} != set(backends) for _, sample in cases):
+        raise ValueError('inconsistent backend inventories across samples')
     args.output=args.output.absolute();args.output.mkdir(parents=True,exist_ok=False)
     info={'complete':False,'source_suite':{'path':str(args.suite.absolute()),'sha256':digest(args.suite)},
         'source_sha256':digest(Path(__file__)),'cases':suite['cases'],'aggregate_rates':suite['aggregate_rates'],
@@ -46,7 +49,7 @@ def main():
         'slower_rdf_repetitions':[],'exports':[]}
     for case,sample in cases:
         for run in sample['runs']:
-            if run['backend'] not in ('core','python'):continue
+            if run['backend'] not in ('core','python') or 'coffea' not in backends:continue
             oracle=next(item for item in sample['runs'] if item['backend']=='coffea' and item['repeat']==run['repeat'])
             if run['wall_s']<=oracle['wall_s']:continue
             observations=[]
@@ -63,7 +66,7 @@ def main():
                 'coffea':{key:oracle.get(key) for key in ('throughput_khz','wall_s','aggregate_cpu_s','setup_s','execute_s','metrics')},
                 'observations':observations})
     contract=cases[0][1]['contract'];features=contract['feature_names']
-    for backend in ('core','python','coffea'):
+    for backend in backends:
         histograms=collect_histograms(cases,backend);path=args.output/(backend+'.root')
         with uproot.recreate(path) as target:
             target['agc_benchmark_contract']=json.dumps({'suite_sha256':info['source_suite']['sha256'],
@@ -83,11 +86,17 @@ def main():
         info['exports'].append({'backend':backend,'path':str(path),'sha256':digest(path),'histograms':len(histograms)})
     lines=['# Full nine-sample AGC outputs','',
         'All process/variation outputs retain their identities. Alternative ttbar samples are separate slices. These are analysis-owned histogram exports; the separate canonical-merge campaign tests framework merge provenance.','',
-        '| Sample | Core input kHz | Python input kHz | Coffea input kHz | Histograms |',
-        '|---|---:|---:|---:|---:|']
+        '| Sample | '+' | '.join(f'{backend} input kHz' for backend in backends)+' | Histograms |',
+        '|---|'+'---:|' * (len(backends) + 1)]
     for case,sample in cases:
-        lines.append('| '+case['process']+' / '+case['variation']+' | '+' | '.join(f'{sample["medians"][backend]["throughput_khz"]:.2f}' for backend in ('core','python','coffea'))+f' | {case["histograms"]} |')
-    lines += ['', 'Three fresh workers per backend and sample; requested500k chunks; all counts/histograms/flows/sumw2 validated. Shared CERN/cache/host conditions vary. Aggregate rates divide total input events by summed per-dataset worker wall time, excluding coordinator validation.', '',
+        lines.append('| '+case['process']+' / '+case['variation']+' | '+' | '.join(f'{sample["medians"][backend]["throughput_khz"]:.2f}' for backend in backends)+f' | {case["histograms"]} |')
+    repetition_counts = sorted({sum(run['backend'] == backend for run in sample['runs'])
+                                for _, sample in cases for backend in backends})
+    chunk_sizes = sorted({sample['chunksize'] for _, sample in cases})
+    lines += ['', f"Fresh worker trials per backend and sample: {', '.join(map(str, repetition_counts))}. "
+              f"Requested chunk sizes: {', '.join(map(str, chunk_sizes))}. "
+              'All counts, bins, flows and sumw2 validated. Shared CERN/cache/host conditions vary. '
+              'Aggregate rates divide total input events by summed per-dataset worker wall time, excluding coordinator validation.', '',
               f'Every slower RDF repetition ({len(info["slower_rdf_repetitions"])}) is retained with phase/CPU/compiler observations in results.json. Initialization and execution timer boundaries differ between ROOT and Coffea; no pure network or kernel fraction is inferred from wall minus CPU.','']
     (args.output/'README.md').write_text('\n'.join(lines))
     info['complete']=True;(args.output/'results.json').write_text(json.dumps(info,indent=2))

@@ -45,6 +45,11 @@ class InputContractTests(unittest.TestCase):
             self.assertEqual(result["total_entries"], 10)
             self.assertEqual(len(result["files"]), 2)
             self.assertTrue(all(len(item["adler32"]) == 8 for item in result["files"]))
+            items[0]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                inspect_inputs(items, ["value"])
+            items[0]["sha256"] = result["files"][0]["sha256"]
+            self.assertEqual(inspect_inputs(items, ["value"])["total_entries"], 10)
             items[1]["expected_entries"] = 8
             with self.assertRaisesRegex(ValueError, "expected_entries"):
                 inspect_inputs(items, ["value"])

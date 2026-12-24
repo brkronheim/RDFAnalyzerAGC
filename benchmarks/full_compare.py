@@ -18,11 +18,16 @@ def main():
     parser.add_argument('--dataset',default='one-file-per-sample')
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--python',type=Path,default=Path(sys.executable))
+    parser.add_argument('--executable',type=Path)
+    parser.add_argument('--python-module-directory',type=Path)
+    parser.add_argument('--core-build-directory',type=Path)
     parser.add_argument('--reference',type=Path, required=True)
     parser.add_argument('--models',type=Path, required=True)
     parser.add_argument('--cpu',default=str(min(os.sched_getaffinity(0))))
     parser.add_argument('--repeats',type=int,default=3)
     parser.add_argument('--chunksize',type=int,default=DEFAULT_CHUNKSIZE)
+    parser.add_argument('--strict',action='store_true')
+    parser.add_argument('--native-booking',choices=('manual','helper'),default='manual')
     parser.add_argument('--live-provenance',action='store_true')
     args=parser.parse_args()
     if args.repeats<1 or args.chunksize<DEFAULT_CHUNKSIZE:parser.error('positive repeats and >=500k chunks required')
@@ -46,7 +51,16 @@ def main():
             '--python',str(args.python.absolute()),'--reference',str(args.reference.absolute()),'--models',str(args.models.absolute()),
             '--cpu',args.cpu,'--repeats',str(args.repeats),'--chunksize',str(args.chunksize),
             '--systematics','--process',process,'--sample-variation',variation,'--reconstruction','--share-matrix','--prune-records']
-        if runtime:command+=['--runtime-source',str(runtime)]
+        if args.executable:
+            command += ['--executable', str(args.executable.resolve())]
+        if args.core_build_directory:
+            command += ['--core-build-directory', str(args.core_build_directory.resolve())]
+        if runtime:
+            command += ['--runtime-source', str(runtime)]
+        elif args.python_module_directory:
+            command += ['--python-module-directory', str(args.python_module_directory.resolve())]
+        if args.strict:command.append('--strict')
+        command += ['--native-booking',args.native_booking]
         if args.live_provenance:command.append('--live-provenance')
         with (args.output/(name+'.log')).open('w') as log:
             subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)

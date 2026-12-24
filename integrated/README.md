@@ -1,5 +1,7 @@
 # Integrated CMS ML benchmark
 
+The public reproduction guide uses the standalone Core v1.1.0 SDK. It covers the small row audit, the nine-sample run and fitting. [Release instructions](../docs/REPRODUCING.md#integrated-reconstruction-and-ml).
+
 The examples that use the historical environment wrapper require the
 [original benchmark environment](../BENCHMARK_PLAN.md#source-only-checkout).
 
@@ -207,3 +209,18 @@ once by the staging caller, with its collection time retained in results.json.
 the source snapshot when available; legacy sources retain their artifact hashes
 as the authoritative identity. This avoids repeatedly querying an unrelated live
 working tree without adding a silent framework-wide provenance cache.
+
+## Coffea raw-margin ranking
+
+Add `--raw-ranking` to the integrated Coffea worker command for a matched
+comparison with Core raw-margin ranking. The worker ranks candidates using the
+XGBoost margin and emits probabilities in the row-audit tree. The same ranking
+is used for nominal and varied histograms. The default remains probability
+ranking. The output JSON records the ranking mode.
+
+For a same-feature FastForest decision audit, compile Core's
+`docs/performance/agc_fastforest_raw_replay.cc` against the matching FastForest
+sources, set `AGC_RAW_FOREST_PROBE` to the probe library, and pass
+`--raw-ranking --audit-fastforest`. Supply the matching XGBoost JSON and
+FastForest text model folds in the models directory. The audit records compared
+rows, bitwise margin differences and winner differences per shape.

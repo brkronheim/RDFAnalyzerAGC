@@ -1,0 +1,25 @@
+{
+  "public_endpoint": "eospublic.cern.ch",
+  "port": 1094,
+  "time_utc": "2026-12-13T21:51:50.413292+00:00",
+  "dns_ms": 3.0490756034851074,
+  "tcp_connect_observations": [
+    {
+      "connect_ms": 87.75234594941139
+    },
+    {
+      "connect_ms": 87.88808062672615
+    },
+    {
+      "connect_ms": 87.85966597497463
+    },
+    {
+      "connect_ms": 87.89584040641785
+    },
+    {
+      "connect_ms": 87.95171231031418
+    }
+  ],
+  "median_successful_connect_ms": 87.88808062672615,
+  "definition": "TCP handshake from the shared test host; excludes XRootD handshake, metadata and data requests."
+}

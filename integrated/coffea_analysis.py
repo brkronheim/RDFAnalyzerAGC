@@ -27,11 +27,14 @@ def create_processor(args,items=None):
     """Prepare one processor/model set for independent NanoEvents partitions."""
     import awkward as ak
     import numpy as np
-    import xgboost as xgb
     from coffea import processor
     from coffea.nanoevents import NanoAODSchema
     NanoAODSchema.warn_missing_crossrefs=False
-    get_features,config=upstream(args.reference)
+    stage = getattr(args, "stage", "integrated")
+    raw_ranking = getattr(args, "raw_ranking", False)
+    audit_fastforest = getattr(args, "audit_fastforest", False)
+    if stage != "reco":
+        get_features,config=upstream(args.reference)
     contract=json.loads((HERE/'config/contract.json').read_text())
     systematic=getattr(args,'systematics',False)
     if systematic:
@@ -40,11 +43,13 @@ def create_processor(args,items=None):
         cset=correctionlib.CorrectionSet.from_file(str(args.corrections))
         normalization=args.normalization
     models={}
-    for label in ('even','odd'):
-        model=xgb.Booster(params={'nthread':1})
-        model.load_model(args.models/f'model_{label}.json')
-        model.set_param({'nthread':1})
-        models[label]=model
+    if stage in ("score", "integrated"):
+        import xgboost as xgb
+        for label in ('even','odd'):
+            model=xgb.Booster(params={'nthread':1})
+            model.load_model(args.models/f'model_{label}.json')
+            model.set_param({'nthread':1})
+            models[label]=model
     if items is None:items=load_inputs(manifest=args.input_list)
     offsets={};total=0
     for item in items:
@@ -60,7 +65,8 @@ def create_processor(args,items=None):
             e=e[(e.pt>30)&(abs(e.eta)<np.float32(2.1))&(e.cutBased==4)&(e.sip3d<4)]
             m=m[(m.pt>30)&(abs(m.eta)<np.float32(2.1))&m.tightId&(m.sip3d<4)&(m.pfRelIso04_all<np.float32(.15))]
             labels=('Nominal','pt_scale_up','pt_res_up') if systematic and args.systematic_mode not in ('weights','nominal') else ('Nominal',)
-            output={'counts':{'input':len(events)},'histograms':{},'chunk_entries':{str(len(events)):1}}
+            output={'counts':{'input':len(events)},'histograms':{},'reconstruction_fills':{},
+                    'chunk_entries':{str(len(events)):1}}
             metadata=events.metadata
             # Modern Coffea's generic add() turns list_accumulator into a plain
             # list on the second chunk; a third merge then calls its broken
@@ -74,6 +80,7 @@ def create_processor(args,items=None):
                 result=self.process_shape(events,e,m,jets,label)
                 output['histograms'].update(result.pop('histograms'))
                 output['counts'].update(result.pop('counts'))
+                output['reconstruction_fills'].update(result.pop('reconstruction_fills'))
                 output.update(result)
             return output
 
@@ -82,7 +89,11 @@ def create_processor(args,items=None):
             if label=='pt_scale_up':j=ak.with_field(j,j.pt*np.float32(1.03),'pt')
             elif label=='pt_res_up':j=ak.with_field(j,resolution_pt(j,events),'pt')
             j=j[(j.pt>30)&(abs(j.eta)<np.float32(2.4))&j.isTightLeptonVeto]
-            reconstruction=self.reconstruct(j,(ak.num(e)+ak.num(m))==1,label) if getattr(args,'reconstruction',False) else {}
+            reconstruction, fills = (self.reconstruct(j,(ak.num(e)+ak.num(m))==1,label)
+                                     if getattr(args,'reconstruction',False) else ({},{}))
+            if stage == "reco":
+                count = {"selected":0,"permutation_rows":0} if label=="Nominal" else {}
+                return {"counts":count,"histograms":reconstruction,"reconstruction_fills":fills}
             accepted=((ak.num(e)+ak.num(m))==1)&(ak.num(j)>=4)&(ak.sum(j.btagCSVV2>.5,axis=1)>=2)
             n=int(ak.sum(accepted))
             arrays=[j[accepted],e[accepted],m[accepted]]
@@ -94,24 +105,36 @@ def create_processor(args,items=None):
                 counts=ak.to_numpy(counts)
             else:
                 features=np.empty((0,20),dtype='float32');counts=np.empty(0,dtype='int64')
-            event=ak.to_numpy(events.event[accepted])
-            repeated=np.repeat(event,counts)
-            scores=np.empty(len(features),dtype='float32')
-            for fold,model in models.items():
-                selection=repeated%2==(1 if fold=='even' else 0)
-                if np.any(selection):scores[selection]=model.inplace_predict(features[selection])
-            weights=np.full(n,normalization if systematic else 1.,dtype='float64')
-            histograms,winners=histogram_result(features,scores,counts,contract,weights)
-            if label!='Nominal':histograms={label+'/'+name:value for name,value in histograms.items()}
+            if models:
+                event=ak.to_numpy(events.event[accepted])
+                repeated=np.repeat(event,counts)
+                scores=np.empty(len(features),dtype='float32')
+                ranking_scores=np.empty_like(scores) if raw_ranking else scores
+                for fold,model in models.items():
+                    selection=repeated%2==(1 if fold=='even' else 0)
+                    if np.any(selection):
+                        selected_features = features[selection]
+                        scores[selection] = model.inplace_predict(selected_features)
+                        if raw_ranking:
+                            ranking_scores[selection] = model.inplace_predict(selected_features, predict_type='margin')
             counters={'selected':n,'permutation_rows':len(features)} if label=='Nominal' else {}
+            if getattr(args,'profile_stages',False) and label!='Nominal':
+                counters['permutation_rows/'+label]=len(features)
             if systematic:counters['selected/'+label]=n
+            if stage != "integrated":
+                if label=='Nominal':
+                    counters.update({"selected/"+name.split("/")[0]:n for name in fills if not name.startswith("reco/")})
+                return {"counts":counters,"histograms":reconstruction,"reconstruction_fills":fills}
+            weights=np.full(n,normalization if systematic else 1.,dtype='float64')
+            histograms,winners=histogram_result(features,ranking_scores,counts,contract,weights)
+            if label!='Nominal':histograms={label+'/'+name:value for name,value in histograms.items()}
             if systematic and label=='Nominal' and args.systematic_mode not in ('shapes','nominal'):
                 for i in range(4):
                     for direction in ('up','down'):
                         weight_label=f'btag_var_{i}_{direction}'
                         pts=ak.to_numpy(j[accepted].pt[:,i]).astype('float64')
                         factor=cset['event_systematics'].evaluate('btag_var',direction,pts)
-                        varied,_=histogram_result(features,scores,counts,contract,weights*factor)
+                        varied,_=histogram_result(features,ranking_scores,counts,contract,weights*factor)
                         histograms.update({weight_label+'/'+name:value for name,value in varied.items()})
                         counters['selected/'+weight_label]=n
                 if getattr(args,'process','ttbar')=='wjets':
@@ -119,13 +142,17 @@ def create_processor(args,items=None):
                         weight_label='scale_var_'+direction
                         pts=ak.to_numpy(j[accepted].pt[:,0]).astype('float64')
                         factor=cset['event_systematics'].evaluate('scale_var',direction,pts)
-                        varied,_=histogram_result(features,scores,counts,contract,weights*factor)
+                        varied,_=histogram_result(features,ranking_scores,counts,contract,weights*factor)
                         histograms.update({weight_label+'/'+name:value for name,value in varied.items()})
                         counters['selected/'+weight_label]=n
             histograms.update(reconstruction)
-            result={'counts':counters,
+            result={'counts':counters,'reconstruction_fills':fills,
                     'histograms':{name:{field:np.asarray(values) for field,values in payload.items()}
                                   for name,payload in histograms.items()}}
+            if audit_fastforest:
+                from agc_margin_audit import get_margin_audit
+                result["margin_audit/" + label] = get_margin_audit(args.models).evaluate(
+                    features, ranking_scores, counts, event)
             if args.audit_output:
                 metadata=events.metadata
                 source=offsets[metadata['filename']]+int(metadata['entrystart'])+np.flatnonzero(ak.to_numpy(accepted))
@@ -137,6 +164,7 @@ def create_processor(args,items=None):
 
         def reconstruct(self,jets,one_lepton,label):
             histograms={}
+            fills={}
             tags=ak.sum(jets.btagCSVV2>.5,axis=1)
             for region in ('4j1b','4j2b'):
                 accepted=one_lepton&(ak.num(jets)>=4)&((tags==1) if region=='4j1b' else (tags>=2))
@@ -165,7 +193,8 @@ def create_processor(args,items=None):
                     key='reco/'+region if variation=='Nominal' else variation+'/reco/'+region
                     histograms[key]={'sumw':np.bincount(indices,weights=weight,minlength=27),
                                      'sumw2':np.bincount(indices,weights=weight*weight,minlength=27)}
-            return histograms
+                    fills[key]=len(indices)
+            return histograms,fills
         def postprocess(self,accumulator):return accumulator
 
     return Integrated()
@@ -175,14 +204,16 @@ def worker(args):
     start=time.perf_counter()
     systematic=args.systematics
     import awkward as ak
-    import xgboost as xgb
     from coffea import processor
     from coffea.nanoevents import NanoAODSchema
     NanoAODSchema.warn_missing_crossrefs=False
     items=load_inputs(manifest=args.input_list)
     implementation=create_processor(args,items)
     packages={name:importlib.metadata.version(name) for name in ('coffea','awkward','vector','numpy')}
-    packages['xgboost']=xgb.__version__
+    try:
+        packages['xgboost']=importlib.metadata.version('xgboost-cpu')
+    except importlib.metadata.PackageNotFoundError:
+        packages['xgboost']=importlib.metadata.version('xgboost')
     ready=time.perf_counter()
     runner=processor.Runner(processor.IterativeExecutor(status=False),schema=NanoAODSchema,
                             chunksize=args.chunksize,savemetrics=True)
@@ -192,13 +223,18 @@ def worker(args):
         result,metrics=runner({'agc':[i['url'] for i in items]},implementation,treename='Events',
                               uproot_options=uproot_options(items[0]['url']))
     finished=time.perf_counter()
-    output={'backend':'coffea','counts':result['counts'],
+    output={'backend':'coffea','counts':result['counts'],'reconstruction_fills':result['reconstruction_fills'],
             'histograms':{name:{k:v.tolist() for k,v in values.items()} for name,values in result['histograms'].items()},
             'chunk_entries':result['chunk_entries'],'chunks':list(result['chunks']),'setup_s':ready-start,'execute_s':finished-ready,
             'cpu_s':time.process_time(),'peak_rss_mib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,
-            'precision':args.precision,'metrics':{k:v for k,v in metrics.items() if isinstance(v,(float,int))},
+            'precision':args.precision,
+            'ranking':'raw-margin' if args.raw_ranking else 'probability',
+            'metrics':{k:v for k,v in metrics.items() if isinstance(v,(float,int))},
             'packages':packages}
     if 'bookkeeping' in result:output['bookkeeping']=result['bookkeeping']
+    if args.audit_fastforest:
+        output["margin_audit"] = {key.split("/", 1)[1]: value for key, value in result.items()
+                                  if key.startswith("margin_audit/")}
     if args.audit_output:
         import uproot
         with uproot.recreate(args.audit_output,compression=uproot.ZLIB(1)) as target:
@@ -222,6 +258,11 @@ if __name__=='__main__':
     parser.add_argument('--chunksize',type=int,default=DEFAULT_CHUNKSIZE)
     parser.add_argument('--precision',choices=('common64','original32'),default='common64')
     parser.add_argument('--audit-output',type=Path)
+    parser.add_argument('--raw-ranking',action='store_true',
+                        help='rank candidates by XGBoost margin while retaining probability scores')
+    parser.add_argument('--audit-fastforest',action='store_true')
+    parser.add_argument('--stage',choices=('reco','features','score','integrated'),default='integrated')
+    parser.add_argument('--profile-stages',action='store_true')
     parser.add_argument('--systematics',action='store_true')
     parser.add_argument('--systematic-mode',choices=('all','shapes','weights','nominal'),default='all')
     parser.add_argument('--process',default='ttbar')
@@ -231,5 +272,8 @@ if __name__=='__main__':
     parser.add_argument('--book-genweights',action='store_true')
     parser.add_argument('--prune-records',action='store_true')
     args=parser.parse_args()
+    if args.audit_fastforest and not (args.raw_ranking and args.stage == 'integrated'):
+        parser.error('the FastForest audit requires integrated raw ranking')
     if args.chunksize<1:parser.error('positive chunk size required')
+    if args.stage!="integrated" and args.audit_output:parser.error("row export requires the integrated stage")
     worker(args)

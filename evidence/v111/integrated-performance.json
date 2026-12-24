@@ -1,0 +1,1218 @@
+{
+  "nominal": {
+    "entries": 1334428,
+    "sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2",
+    "histograms": 22,
+    "strict": true,
+    "native_booking": "helper",
+    "cpu": "30",
+    "chunksize": 1000000,
+    "threads": 1,
+    "medians": {
+      "core": {
+        "wall_s": 12.05371548421681,
+        "throughput_khz": 111.47661090103392,
+        "execute_throughput_khz": 128.86500704165525,
+        "sampled_tree_peak_rss_mib": 572.32421875
+      },
+      "python-batch": {
+        "wall_s": 38.73076266516,
+        "throughput_khz": 34.603434159545934,
+        "execute_throughput_khz": 105.59595114864612,
+        "sampled_tree_peak_rss_mib": 994.388671875
+      },
+      "coffea": {
+        "wall_s": 53.7419107016176,
+        "throughput_khz": 24.853341293550457,
+        "execute_throughput_khz": 32.641205180069115,
+        "sampled_tree_peak_rss_mib": 1779.58984375
+      }
+    },
+    "comparisons": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    ],
+    "trials": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "wall_s": 13.055391764268279,
+        "aggregate_cpu_s": 12.026729,
+        "sampled_tree_peak_rss_mib": 574.5859375,
+        "setup_s": 0.919338987,
+        "execute_s": 11.265882785,
+        "booking_s": 0.284347352,
+        "initialization_s": 0.634991635,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 97.16908951798011,
+            "62": 63.81832178598922
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616
+        },
+        "histogram_actions": 22,
+        "defined_columns_on_analysis_node": 50,
+        "event_loops": 1
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "wall_s": 36.18519265577197,
+        "aggregate_cpu_s": 28.971326,
+        "sampled_tree_peak_rss_mib": 991.7890625,
+        "setup_s": 20.762150414288044,
+        "execute_s": 11.840908298268914,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 81.30530973451327,
+            "62": 53.233830845771145
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "wall_s": 52.105723552405834,
+        "aggregate_cpu_s": 40.626265,
+        "sampled_tree_peak_rss_mib": 1772.68359375,
+        "setup_s": 12.454408999532461,
+        "execute_s": 38.99850430525839,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 79.31233192470226,
+            "62": 96.42994241842611
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616
+        }
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "wall_s": 55.37809785082936,
+        "aggregate_cpu_s": 44.83773499999998,
+        "sampled_tree_peak_rss_mib": 1786.49609375,
+        "setup_s": 10.774030294269323,
+        "execute_s": 42.95600168965757,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 82.29768786127168,
+            "62": 91.52817919075144
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616
+        }
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "wall_s": 41.27633267454803,
+        "aggregate_cpu_s": 33.876977000000004,
+        "sampled_tree_peak_rss_mib": 996.98828125,
+        "setup_s": 24.21859917230904,
+        "execute_s": 13.548114063218236,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 83.09893307468477,
+            "62": 79.18991025951976
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "wall_s": 11.05203920416534,
+        "aggregate_cpu_s": 10.036262,
+        "sampled_tree_peak_rss_mib": 570.0625,
+        "setup_s": 0.611664062,
+        "execute_s": 9.580804242,
+        "booking_s": 0.130326371,
+        "initialization_s": 0.481337691,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 96.02169981916818,
+            "62": 6.0
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616
+        },
+        "histogram_actions": 22,
+        "defined_columns_on_analysis_node": 50,
+        "event_loops": 1
+      }
+    ]
+  },
+  "weights": {
+    "entries": 1334428,
+    "sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2",
+    "histograms": 198,
+    "strict": true,
+    "native_booking": "helper",
+    "cpu": "30",
+    "chunksize": 1000000,
+    "threads": 1,
+    "medians": {
+      "core": {
+        "wall_s": 18.655937112867832,
+        "throughput_khz": 71.56734008964226,
+        "execute_throughput_khz": 82.51769199179331,
+        "sampled_tree_peak_rss_mib": 572.220703125
+      },
+      "python-batch": {
+        "wall_s": 73.98245980031788,
+        "throughput_khz": 21.306316063123926,
+        "execute_throughput_khz": 67.20555913012882,
+        "sampled_tree_peak_rss_mib": 1005.1484375
+      },
+      "coffea": {
+        "wall_s": 114.79629871621728,
+        "throughput_khz": 13.370053640076021,
+        "execute_throughput_khz": 29.383950158559315,
+        "sampled_tree_peak_rss_mib": 1779.177734375
+      }
+    },
+    "comparisons": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    ],
+    "trials": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "wall_s": 19.091505089774728,
+        "aggregate_cpu_s": 17.678018,
+        "sampled_tree_peak_rss_mib": 572.953125,
+        "setup_s": 0.802223046,
+        "execute_s": 17.182072613,
+        "booking_s": 0.279972367,
+        "initialization_s": 0.522250679,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 93.35078534031413,
+            "62": 98.11616954474097
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "histogram_actions": 198,
+        "defined_columns_on_analysis_node": 79,
+        "event_loops": 1
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "wall_s": 45.002530798316,
+        "aggregate_cpu_s": 40.522284,
+        "sampled_tree_peak_rss_mib": 1002.18359375,
+        "setup_s": 22.072719078511,
+        "execute_s": 19.918264592066407,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 91.02222222222223,
+            "62": 97.79951100244499
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "wall_s": 156.27749651670456,
+        "aggregate_cpu_s": 43.99749499999999,
+        "sampled_tree_peak_rss_mib": 1778.171875,
+        "setup_s": 107.35329687409103,
+        "execute_s": 46.21825301833451,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 31.688877498718607,
+            "62": 92.76846281837962
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        }
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "wall_s": 73.31510091573,
+        "aggregate_cpu_s": 45.715538,
+        "sampled_tree_peak_rss_mib": 1780.18359375,
+        "setup_s": 27.030764566734433,
+        "execute_s": 44.63629076257348,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 65.60535665482372,
+            "62": 83.62221918929986
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        }
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "wall_s": 102.96238880231977,
+        "aggregate_cpu_s": 41.152968000000016,
+        "sampled_tree_peak_rss_mib": 1008.11328125,
+        "setup_s": 59.30112417973578,
+        "execute_s": 19.793958388268948,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 44.70153606844254,
+            "62": 91.90790751894308
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "wall_s": 18.220369135960937,
+        "aggregate_cpu_s": 15.614442999999994,
+        "sampled_tree_peak_rss_mib": 571.48828125,
+        "setup_s": 1.354831851,
+        "execute_s": 15.273050579,
+        "booking_s": 0.374273672,
+        "initialization_s": 0.980558179,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 88.63261943986821,
+            "62": 65.74585635359117
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "histogram_actions": 198,
+        "defined_columns_on_analysis_node": 79,
+        "event_loops": 1
+      }
+    ]
+  },
+  "shapes": {
+    "entries": 1334428,
+    "sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2",
+    "histograms": 66,
+    "strict": true,
+    "native_booking": "helper",
+    "cpu": "30",
+    "chunksize": 1000000,
+    "threads": 1,
+    "medians": {
+      "core": {
+        "wall_s": 27.72508643567562,
+        "throughput_khz": 48.145176389643204,
+        "execute_throughput_khz": 55.453242004180225,
+        "sampled_tree_peak_rss_mib": 572.861328125
+      },
+      "python-batch": {
+        "wall_s": 84.70745419431478,
+        "throughput_khz": 15.838435536232502,
+        "execute_throughput_khz": 43.64060557210583,
+        "sampled_tree_peak_rss_mib": 1017.716796875
+      },
+      "coffea": {
+        "wall_s": 124.75546052958816,
+        "throughput_khz": 10.88649712141618,
+        "execute_throughput_khz": 17.947600128259285,
+        "sampled_tree_peak_rss_mib": 1939.21875
+      }
+    },
+    "comparisons": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    ],
+    "trials": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "wall_s": 28.205735391005874,
+        "aggregate_cpu_s": 23.72662,
+        "sampled_tree_peak_rss_mib": 573.58203125,
+        "setup_s": 2.79543032,
+        "execute_s": 23.298438346,
+        "booking_s": 0.340151723,
+        "initialization_s": 2.455278597,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 87.23404255319149,
+            "62": 57.67458348103509
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        },
+        "histogram_actions": 66,
+        "defined_columns_on_analysis_node": 116,
+        "event_loops": 1
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "wall_s": 90.9152628686279,
+        "aggregate_cpu_s": 49.80385500000001,
+        "sampled_tree_peak_rss_mib": 1019.86328125,
+        "setup_s": 48.69885759241879,
+        "execute_s": 30.57838449254632,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 57.62544014084507,
+            "62": 90.05172224056344
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "wall_s": 108.26772535592318,
+        "aggregate_cpu_s": 74.47105,
+        "sampled_tree_peak_rss_mib": 1935.796875,
+        "setup_s": 32.39601378329098,
+        "execute_s": 73.85004012845457,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 69.88820105331239,
+            "62": 70.13766977732607
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        }
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "wall_s": 141.24319570325315,
+        "aggregate_cpu_s": 76.65093800000001,
+        "sampled_tree_peak_rss_mib": 1942.640625,
+        "setup_s": 63.95675584487617,
+        "execute_s": 74.85947863198817,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 55.43670751576114,
+            "62": 93.3848006232736
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        }
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "wall_s": 78.49964552000165,
+        "aggregate_cpu_s": 52.30689899999999,
+        "sampled_tree_peak_rss_mib": 1015.5703125,
+        "setup_s": 35.446709459647536,
+        "execute_s": 30.57695390097797,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 67.73289155091118,
+            "62": 98.3564785322971
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "wall_s": 27.24443748034537,
+        "aggregate_cpu_s": 25.54471000000001,
+        "sampled_tree_peak_rss_mib": 572.140625,
+        "setup_s": 1.220730719,
+        "execute_s": 24.881627725,
+        "booking_s": 0.300891474,
+        "initialization_s": 0.919839245,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 94.53211009174312,
+            "62": 81.93832599118943
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        },
+        "histogram_actions": 66,
+        "defined_columns_on_analysis_node": 116,
+        "event_loops": 1
+      }
+    ]
+  },
+  "all": {
+    "entries": 1334428,
+    "sha256": "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2",
+    "histograms": 242,
+    "strict": true,
+    "native_booking": "helper",
+    "cpu": "30",
+    "chunksize": 1000000,
+    "threads": 1,
+    "medians": {
+      "core": {
+        "wall_s": 30.117842212319374,
+        "throughput_khz": 44.35714849331316,
+        "execute_throughput_khz": 47.79360357742281,
+        "sampled_tree_peak_rss_mib": 575.451171875
+      },
+      "python-batch": {
+        "wall_s": 57.87412391230464,
+        "throughput_khz": 23.10144285477973,
+        "execute_throughput_khz": 47.360521837765646,
+        "sampled_tree_peak_rss_mib": 1022.60546875
+      },
+      "coffea": {
+        "wall_s": 87.5138428164646,
+        "throughput_khz": 15.3068433986351,
+        "execute_throughput_khz": 18.6443774836088,
+        "sampled_tree_peak_rss_mib": 1928.51953125
+      }
+    },
+    "comparisons": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    ],
+    "trials": [
+      {
+        "backend": "core",
+        "repeat": 0,
+        "wall_s": 31.131603207439184,
+        "aggregate_cpu_s": 29.396725,
+        "sampled_tree_peak_rss_mib": 574.3828125,
+        "setup_s": 1.365292057,
+        "execute_s": 28.787879937,
+        "booking_s": 0.683728783,
+        "initialization_s": 0.681563274,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 94.98875682621265,
+            "62": 93.99486191393706
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "histogram_actions": 242,
+        "defined_columns_on_analysis_node": 145,
+        "event_loops": 1
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 0,
+        "wall_s": 55.34772189706564,
+        "aggregate_cpu_s": 46.34541199999998,
+        "sampled_tree_peak_rss_mib": 1027.80078125,
+        "setup_s": 23.916911333799362,
+        "execute_s": 24.956177446991205,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 84.82110589085653,
+            "62": 48.97774561244798
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "coffea",
+        "repeat": 0,
+        "wall_s": 82.09672904387116,
+        "aggregate_cpu_s": 76.480931,
+        "sampled_tree_peak_rss_mib": 1915.0234375,
+        "setup_s": 6.007277794182301,
+        "execute_s": 74.89108261093497,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 94.30973559156817,
+            "62": 56.14228089475614
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        }
+      },
+      {
+        "backend": "coffea",
+        "repeat": 1,
+        "wall_s": 92.93095658905804,
+        "aggregate_cpu_s": 70.55910999999999,
+        "sampled_tree_peak_rss_mib": 1942.015625,
+        "setup_s": 23.26317305676639,
+        "execute_s": 68.53586860187352,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 76.4446357473367,
+            "62": 37.22785082992024
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483
+        }
+      },
+      {
+        "backend": "python-batch",
+        "repeat": 1,
+        "wall_s": 60.40052592754364,
+        "aggregate_cpu_s": 48.77704200000002,
+        "sampled_tree_peak_rss_mib": 1017.41015625,
+        "setup_s": 22.51581428013742,
+        "execute_s": 32.34961715526879,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 81.98541597613523,
+            "62": 72.35206364992541
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "event_loops": 1
+      },
+      {
+        "backend": "core",
+        "repeat": 1,
+        "wall_s": 29.104081217199564,
+        "aggregate_cpu_s": 27.87964699999999,
+        "sampled_tree_peak_rss_mib": 576.51953125,
+        "setup_s": 1.047015601,
+        "execute_s": 27.104123529,
+        "booking_s": 0.279392611,
+        "initialization_s": 0.76762299,
+        "host_cpu_observation": {
+          "requested": [
+            30
+          ],
+          "smt_siblings": {
+            "30": [
+              62
+            ]
+          },
+          "busy_percent": {
+            "30": 96.70216420474064,
+            "62": 59.87611837577426
+          },
+          "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+        },
+        "counts": {
+          "input": 1334428,
+          "selected": 28616,
+          "permutation_rows": 1596720,
+          "selected/Nominal": 28616,
+          "selected/pt_scale_up": 29984,
+          "selected/pt_res_up": 28483,
+          "selected/btag_var_0_up": 28616,
+          "selected/btag_var_0_down": 28616,
+          "selected/btag_var_1_up": 28616,
+          "selected/btag_var_1_down": 28616,
+          "selected/btag_var_2_up": 28616,
+          "selected/btag_var_2_down": 28616,
+          "selected/btag_var_3_up": 28616,
+          "selected/btag_var_3_down": 28616
+        },
+        "histogram_actions": 242,
+        "defined_columns_on_analysis_node": 145,
+        "event_loops": 1
+      }
+    ]
+  }
+}

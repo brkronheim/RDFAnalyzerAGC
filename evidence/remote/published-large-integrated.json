@@ -1,0 +1,64 @@
+{
+  "virtual": {
+    "timing": {
+      "user_cpu_s": 87.02,
+      "system_cpu_s": 21.3,
+      "max_rss_kib": 1015740.0,
+      "exit_status": 0.0,
+      "wall_s": 146.1
+    },
+    "phases": {
+      "setup_s": 10.817095080390573,
+      "execute_s": 134.60767975263298
+    },
+    "receipts": [
+      {
+        "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+        "first_entry": 0,
+        "stop_entry": 1334428,
+        "bytes_requested": 237652414,
+        "requests": 81,
+        "chunks": 5956
+      }
+    ],
+    "histograms": 242
+  },
+  "root": {
+    "timing": {
+      "user_cpu_s": 69.44,
+      "system_cpu_s": 0.91,
+      "max_rss_kib": 917312.0,
+      "root_graph_s": 13.02,
+      "root_execute_s": 76.29,
+      "exit_status": 0.0,
+      "wall_s": 99.91
+    },
+    "receipt": {
+      "complete": true,
+      "revision": "ee7946440d27a730d67a366ee495ca5c0735a57e",
+      "threads": 1,
+      "inference": true,
+      "samples": [
+        {
+          "process": "ttbar",
+          "variation": "nominal",
+          "expected_and_observed_entries": 1334428,
+          "event_loops": 1,
+          "ranges": [
+            {
+              "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              "first_entry": 0,
+              "stop_entry": 1334428
+            }
+          ]
+        }
+      ],
+      "analysis_and_output_wall_s": 91.1201306488365,
+      "root_io": {
+        "bytes_read": 234775403,
+        "read_calls": 109
+      }
+    }
+  }
+}

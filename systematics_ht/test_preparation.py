@@ -58,10 +58,12 @@ class Preparation(unittest.TestCase):
         self.assertEqual(record['input_urls'], [self.files[0]['url']])
         self.assertEqual(record['commands']['core'][-1], sha256(self.manifest))
         self.assertTrue(record['commands']['bare'][1].startswith('@'))
-        text = (self.directory / 'plan/analysis.txt').read_text()
-        for required in ('threads=1\n', 'enableSystematics=true\n', 'enableSkim=false\n',
-                         'fileList=/nonexistent/ht-only.root\n'):
-            self.assertIn(required, text)
+        from worker_config import read_config
+        cfg = read_config(self.directory / 'plan/analysis.yaml')
+        self.assertEqual(cfg['threads'], '1')
+        self.assertEqual(cfg['enableSystematics'], 'true')
+        self.assertEqual(cfg['enableSkim'], 'false')
+        self.assertEqual(cfg['fileList'], '/nonexistent/ht-only.root')
 
     def test_preparation_refuses_existing_output(self):
         output = self.directory / 'existing'

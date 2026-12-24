@@ -1,0 +1,19 @@
+{
+  "scope": "Unchanged published worker with diagnostic wrappers. Uproot logical requests, not wire bytes.",
+  "graphs": [],
+  "completed_tasks": {},
+  "task_dispatch_to_completion_seconds_sum": {},
+  "source_open_objects": 1,
+  "sources": [
+    {
+      "file": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+      "logical_bytes_requested": 193470108,
+      "requests": 63,
+      "chunks": 4486
+    }
+  ],
+  "normalization_for_diagnostic": {
+    "cross_section_pb": 729.0,
+    "denominator_events": 276079127
+  }
+}

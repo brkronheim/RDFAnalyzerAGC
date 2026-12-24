@@ -20,6 +20,7 @@ import platform
 from datetime import datetime, timezone
 
 from agc_compare import ANALYSIS, REPO, digest
+from worker_config import write_config, write_models
 
 from benchmark_inputs import DEFAULT_CHUNKSIZE
 
@@ -144,12 +145,10 @@ def suite(args):
                      "core/extern/XGBoost-FastForest/src/fastforest_functions.cpp", "core/python/bindings/python_bindings.cpp",
                      "core/src/RDFColumnPacker.cc", "core/interface/RDFColumnPacker.h"):
         info["sources"][relative] = digest(REPO / relative)
-    columns = args.output / "columns.txt"
-    columns.write_text("row\nscore\n")
-    bdt = args.output / "models.txt"
-    features = ",".join(f"f{i}" for i in range(20))
-    bdt.write_text("\n".join(f"file={dataset / ('model_' + fold + '.txt')} name=score_{fold} "
-                              f"inputVariables={features} runVar=run_{fold}_model" for fold in ("even", "odd")) + "\n")
+    columns = args.output / "columns.yaml"
+    write_config(["row", "score"], columns)
+    bdt = args.output / "models.yaml"
+    write_models(bdt, dataset)
     for repeat in range(args.repeats):
         order = list(args.backends)
         if repeat % 2:
@@ -158,12 +157,12 @@ def suite(args):
             directory = args.output / f"{repeat}_{backend}"
             directory.mkdir()
             output = directory / "result.json"
-            config = directory / "analysis.txt"
-            config.write_text(f"fileList={dataset / 'features.root'}\nthreads=1\nenableSkim=true\nsaveTree=Events\n"
-                              f"saveFile={directory / 'predictions.root'}\nsaveConfig={columns.resolve()}\n"
-                              f"bdtConfig={bdt.resolve()}\nmetaFile={directory / 'metadata.root'}\n"
-                              "skimCompressionAlgorithm=zlib\nskimCompressionLevel=1\n"
-                              "enableSystematics=false\nenableCounters=true\nbatch=true\n")
+            config = directory / "analysis.yaml"
+            write_config(dict(fileList=str(dataset / 'features.root'), threads=1, enableSkim=True,
+                              saveTree="Events", saveFile=str(directory / 'predictions.root'),
+                              saveConfig=str(columns.resolve()), bdtConfig=str(bdt.resolve()),
+                              metaFile=str(directory / 'metadata.root'), skimCompressionAlgorithm="zlib",
+                              skimCompressionLevel=1, enableSystematics=False, enableCounters=True, batch=True), config)
             if backend in ("core", "core-baseline"):
                 executable = runtime / "rdf-agc-inference-baseline" if backend == "core-baseline" else current_binary
                 command = [str(executable.resolve()), str(config.resolve()), str(output.resolve())]

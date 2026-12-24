@@ -10,7 +10,6 @@ import json
 import os
 import math
 from pathlib import Path
-import resource
 import signal
 import subprocess
 import time
@@ -129,6 +128,28 @@ def _signal_descendants(identities, requested_signal):
             pass
 
 
+
+def _reap_after_signal(process, timeout):
+    """Retain this worker's wait4 usage even when cleanup follows a timeout."""
+    deadline = time.monotonic() + timeout
+    while True:
+        pid, status, usage = os.wait4(process.pid, os.WNOHANG)
+        if pid:
+            process.returncode = os.waitstatus_to_exitcode(status)
+            return usage
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        time.sleep(min(.05, remaining))
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    _, status, usage = os.wait4(process.pid, 0)
+    process.returncode = os.waitstatus_to_exitcode(status)
+    return usage
+
+
 def run_monitored(command, directory, env, timeout, *, cpu_list=None, library_directory=None, max_rss_mib=None,
                   sample_interval_s=.05, sample_log=False):
     if isinstance(sample_interval_s, bool) or not isinstance(sample_interval_s, (int, float)) or not math.isfinite(sample_interval_s) or not .05 <= sample_interval_s <= 10:
@@ -138,8 +159,7 @@ def run_monitored(command, directory, env, timeout, *, cpu_list=None, library_di
     if max_rss_mib is not None and (not math.isfinite(max_rss_mib) or max_rss_mib<=0):
         raise ValueError('RSS limit must be finite and positive')
     directory = Path(directory)
-    monitor_started = time.process_time()
-    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    monitor_started = time.thread_time()
     cpu_context=_cpu_context(cpu_list)
     started = time.perf_counter()
     peak, max_processes, sample_count, logged_samples = 0, 0, 0, 0
@@ -154,12 +174,19 @@ def run_monitored(command, directory, env, timeout, *, cpu_list=None, library_di
         stdout = files.enter_context((directory / "stdout.log").open("w"))
         stderr = files.enter_context((directory / "stderr.log").open("w"))
         process = subprocess.Popen(command, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+        failure = None
         try:
             if library_directory is not None:
                 loaded_libraries.update(process_tree_libraries(process.pid,
                     ('libRDFXrdAdaptor.so', 'libonnxruntime.so')))
                 last_library_scan = time.perf_counter()
-            while process.poll() is None:
+            while True:
+                # Per-child usage remains attributable when several workers
+                # are reaped concurrently by this Python process.
+                pid, status, usage = os.wait4(process.pid, os.WNOHANG)
+                if pid:
+                    process.returncode = os.waitstatus_to_exitcode(status)
+                    break
                 rss, count = process_tree_rss(process.pid)
                 sample_count += 1
                 peak, max_processes = max(peak, rss), max(max_processes, count)
@@ -186,6 +213,9 @@ def run_monitored(command, directory, env, timeout, *, cpu_list=None, library_di
                 time.sleep(min(sample_interval_s, max(0., remaining)))
             if process.returncode:
                 raise subprocess.CalledProcessError(process.returncode, command)
+        except BaseException as error:
+            failure = error
+            raise
         finally:
             try:
                 if library_directory is not None:
@@ -199,15 +229,17 @@ def run_monitored(command, directory, env, timeout, *, cpu_list=None, library_di
                     os.killpg(process.pid, signal.SIGTERM)
                 except ProcessLookupError:
                     pass
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    os.killpg(process.pid, signal.SIGKILL)
-                    process.wait()
+                if process.returncode is None:
+                    usage = _reap_after_signal(process, 5)
                 _signal_descendants(descendants, signal.SIGKILL)
-    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+                if failure is not None:
+                    failure.aggregate_cpu_s = usage.ru_utime + usage.ru_stime
+                    failure.worker_wall_s = time.perf_counter() - started
     result={"wall_s": time.perf_counter() - started,
-            "aggregate_cpu_s": after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
+            "aggregate_cpu_s": usage.ru_utime + usage.ru_stime,
+            "cpu_accounting": "wait4 for this worker and its reaped descendants",
+            "voluntary_context_switches": usage.ru_nvcsw,
+            "involuntary_context_switches": usage.ru_nivcsw,
             "sampled_tree_peak_rss_mib": peak / (1024 * 1024),
             "sampled_max_processes": max_processes,
             "memory_definition": f"{sample_interval_s*1000:g} ms sampled sum of worker and descendant RSS; shared pages counted per process",
@@ -233,5 +265,5 @@ def run_monitored(command, directory, env, timeout, *, cpu_list=None, library_di
             busy[str(cpu)]=100.*(sum(delta)-delta[3]-delta[4])/max(1,sum(delta))
         result['host_cpu_observation']={**cpu_context,'busy_percent':busy,
             'definition':'host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark'}
-    result['monitor_cpu_s'] = time.process_time()-monitor_started
+    result['monitor_cpu_s'] = time.thread_time()-monitor_started
     return result

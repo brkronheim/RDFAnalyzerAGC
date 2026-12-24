@@ -1,0 +1,7 @@
+# Pinned AGC v2.0.0 selection boundaries, registered as float columns.
+agc_ml_pt_min: '30'
+agc_ml_lepton_eta_max: '2.1'
+agc_ml_jet_eta_max: '2.4'
+agc_ml_sip_max: '4'
+agc_ml_muon_iso_max: '0.15'
+agc_ml_btag_min: '0.5'

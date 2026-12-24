@@ -1,0 +1,106 @@
+{
+  "files_per_sample": 1,
+  "recipes": [
+    {
+      "name": "coffea-reco-nominal",
+      "backend": "coffea",
+      "stage": "reco",
+      "systematics": "nominal",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "coffea-reco-weights",
+      "backend": "coffea",
+      "stage": "reco",
+      "systematics": "weights",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "coffea-reco-shapes",
+      "backend": "coffea",
+      "stage": "reco",
+      "systematics": "shapes",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "coffea-reco-all",
+      "backend": "coffea",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "coffea-features-all",
+      "backend": "coffea",
+      "stage": "features",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "coffea-score-all",
+      "backend": "coffea",
+      "stage": "score",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "coffea-integrated-all",
+      "backend": "coffea",
+      "stage": "integrated",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    }
+  ],
+  "groups": [
+    "ttbar/nominal"
+  ]
+}

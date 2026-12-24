@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent/"benchmarks"))
 from agc_compare import digest
+from worker_config import write_config
 from benchmark_inputs import inspect_inputs, load_inputs, core_options
 from benchmark_metrics import rates
 from process_metrics import run_monitored
@@ -104,12 +105,11 @@ def main():
             directory.mkdir()
             result_path = directory/"result.json"
             if backend in ("bare", "core"):
-                config = directory/"analysis.txt"
-                config.write_text(f"fileList={','.join(files)}\nthreads=1\nenableSkim=false\n"
-                    f"saveFile={directory/'unused.root'}\nmetaFile={directory/'metadata.root'}\n"
-                    f"agcIoBranches={','.join(recipes['recipes'][recipe])}\n"
-                    "enableSystematics=false\nenableCounters=false\nbatch=true\n" +
-                    "".join(f"{k}={v}\n" for k, v in options.items()))
+                config = directory/"analysis.yaml"
+                settings = dict(fileList=files, threads=1, enableSkim=False, saveFile=str(directory/"unused.root"),
+                                  metaFile=str(directory/"metadata.root"), agcIoBranches=','.join(recipes['recipes'][recipe]),
+                                  enableSystematics=False, enableCounters=False, batch=True)
+                write_config({**settings, **options}, config)
                 command = [str(binary), backend, str(config), str(result_path)]
             else:
                 command = [str(args.python), str(HERE/"worker.py"), backend, "--input-list", str(manifest),

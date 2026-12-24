@@ -12,12 +12,14 @@ DEFAULT_CHUNKSIZE = 500_000
 def core_options(values):
     allowed = {"rootInputBackend", "treeCacheEnabled", "treeCacheSizeMB", "treeCacheAsyncPrefetch",
                "treeCacheLearnEntries", "treeCachePrefetchNextFile", "treeCacheAsyncOpenNext",
-               "treeCacheOpenAheadFiles", "xrdReadPipelineDepth", "xrdReadDiagnostics"}
+               "treeCacheOpenAheadFiles", "xrdReadPipelineDepth", "xrdReadDiagnostics", "xrdReadPolicy"}
     result = {}
     for value in values:
         key, separator, setting = value.partition("=")
         if not separator or key not in allowed or not setting or any(c in setting for c in "\n\r"):
             raise ValueError(f"unsupported reader option: {value}")
+        if key == "xrdReadPolicy" and setting not in {"adaptive", "legacy"}:
+            raise ValueError(f"unsupported xrdReadPolicy: {setting}")
         if key in result:
             raise ValueError(f"duplicate reader option: {key}")
         result[key] = setting
@@ -87,7 +89,10 @@ def inspect_inputs(items, branches, checksums=False):
                 for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
                     sha.update(chunk)
                     adler = zlib.adler32(chunk, adler)
-            record.update(sha256=sha.hexdigest(), adler32=f"{adler & 0xffffffff:08x}")
+            observed_sha256 = sha.hexdigest()
+            if item.get("sha256") and item["sha256"] != observed_sha256:
+                raise ValueError(f"{url}: SHA-256 differs from the input manifest")
+            record.update(sha256=observed_sha256, adler32=f"{adler & 0xffffffff:08x}")
             after = Path(url).stat()
             if (before.st_size, before.st_mtime_ns, before.st_ino) != (after.st_size, after.st_mtime_ns, after.st_ino):
                 raise ValueError(f"copy changed during validation: {url}")

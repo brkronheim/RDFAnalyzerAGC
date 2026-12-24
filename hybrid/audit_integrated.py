@@ -9,6 +9,7 @@ import sys
 
 from rdfworkflow import CppAnalysisSpec
 from runtime_artifacts import rdf_runtime_environment
+from worker_config import read_config, read_records, write_config
 from compare import digest, physics, same
 
 
@@ -30,17 +31,17 @@ def main():
     executable=Path(core['command'][-3])
     if executable.name!='rdf-agc-integrated':raise ValueError('integrated executable adapter required')
     original=Path(core['command'][-2])
-    settings=dict(line.split('=',1) for line in original.read_text().splitlines() if '=' in line)
+    settings=read_config(original)
     if settings.get('enableSkim')!='false':raise ValueError('histogram-only reference required')
     output=args.output.absolute();output.mkdir(parents=True,exist_ok=False)
     summary=output/'summary.json';metadata=output/'metadata.root'
     settings.update(metaFile=str(metadata),saveFile=str(output/'unused.root'))
     # The copied model recipe retains its already verified frozen payload paths.
-    model_recipe=Path(settings['bdtConfig']);shutil.copy2(model_recipe,output/'models.txt')
-    settings['bdtConfig']=str(output/'models.txt')
-    config=output/'analysis.txt';config.write_text(''.join(f'{key}={value}\n' for key,value in settings.items()))
-    payloads=[path for path in runtime.rglob('*') if path.is_file() and path.suffix in ('.txt','.json')]
-    assets={'config':str(config),'models':str(output/'models.txt'),
+    model_recipe=Path(settings['bdtConfig']);write_config(read_records(model_recipe), output/'models.yaml')
+    settings['bdtConfig']=str(output/'models.yaml')
+    config=output/'analysis.yaml';write_config(settings, config)
+    payloads=[path for path in runtime.rglob('*') if path.is_file() and path.suffix in ('.yaml','.yml','.txt','.json')]
+    assets={'config':str(config),'models':str(output/'models.yaml'),
             **{f'payload{i}':str(path) for i,path in enumerate(sorted(payloads))}}
     native_env=rdf_runtime_environment(runtime,dict(os.environ))
     spec=CppAnalysisSpec(str(executable),arguments=('{asset:config}','{output:summary}'),

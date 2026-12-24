@@ -8,8 +8,8 @@
 namespace agcinference {
 template <size_t> using FloatRef = const float &;
 template <size_t... I>
-auto scalarRoute(std::shared_ptr<fastforest::FastForest> even,
-                 std::shared_ptr<fastforest::FastForest> odd, std::index_sequence<I...>) {
+auto scalarRoute(std::shared_ptr<const fastforest::FastForest> even,
+                 std::shared_ptr<const fastforest::FastForest> odd, std::index_sequence<I...>) {
   return [even, odd](FloatRef<I>... feature, ULong64_t event) -> float {
     const float input[] = {feature...};
     const auto &model = event % 2 ? even : odd;

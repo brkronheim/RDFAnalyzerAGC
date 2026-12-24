@@ -1,0 +1,567 @@
+{
+  "jobs": [
+    {
+      "id": "ttbar__nominal-000",
+      "ranges": [
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "uuid": "dfd3e02a-9012-11ed-a0b9-a6ef5d81beef",
+          "bytes": 3295266958,
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "sample": {
+        "process": "ttbar",
+        "variation": "nominal"
+      },
+      "normalization": {
+        "cross_section_pb": 729.84,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1334428,
+        "nominal_weight": 1.8475328155584265
+      },
+      "systematic_mode": "all",
+      "counts": {
+        "input": 1334428,
+        "selected": 28616,
+        "permutation_rows": 1596720,
+        "selected/Nominal": 28616,
+        "selected/pt_scale_up": 29984,
+        "selected/pt_res_up": 28483,
+        "selected/btag_var_0_up": 28616,
+        "selected/btag_var_0_down": 28616,
+        "selected/btag_var_1_up": 28616,
+        "selected/btag_var_1_down": 28616,
+        "selected/btag_var_2_up": 28616,
+        "selected/btag_var_2_down": 28616,
+        "selected/btag_var_3_up": 28616,
+        "selected/btag_var_3_down": 28616
+      },
+      "bookkeeping": {
+        "genweight_sum": 1334428.0,
+        "genweight_sign_sum": 1334428.0
+      },
+      "wall_s": 50.99644502066076,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 16.306372329592705,
+        "numba_kernels_compiled": 10,
+        "numba_cache_hits": 0
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1008.26171875,
+      "peak_process_rss_mib": 1070.28515625,
+      "root_io": {
+        "bytes_read": 228660303,
+        "read_calls": 76
+      }
+    },
+    {
+      "id": "ttbar__scaleup-000",
+      "ranges": [
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0000.root",
+          "uuid": "e8b7f52e-7a2c-11ed-a497-a6ef5d81beef",
+          "bytes": 3116814140,
+          "first_entry": 0,
+          "stop_entry": 1278695
+        }
+      ],
+      "sample": {
+        "process": "ttbar",
+        "variation": "scaleup"
+      },
+      "normalization": {
+        "cross_section_pb": 729.84,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1278695,
+        "nominal_weight": 1.9280590914956264
+      },
+      "systematic_mode": "nominal",
+      "counts": {
+        "input": 1278695,
+        "selected": 28469,
+        "permutation_rows": 1534884,
+        "selected/Nominal": 28469
+      },
+      "bookkeeping": {
+        "genweight_sum": 1278695.0,
+        "genweight_sign_sum": 1278695.0
+      },
+      "wall_s": 16.78402492403984,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 7
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1071.71484375,
+      "peak_process_rss_mib": 1071.01171875,
+      "root_io": {
+        "bytes_read": 217309106,
+        "read_calls": 20
+      }
+    },
+    {
+      "id": "single_top_s_chan__nominal-000",
+      "ranges": [
+        {
+          "id": "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "uuid": "734e8214-70ac-11ed-b80e-a6ef5d81beef",
+          "bytes": 1199730902,
+          "first_entry": 0,
+          "stop_entry": 632000
+        }
+      ],
+      "sample": {
+        "process": "single_top_s_chan",
+        "variation": "nominal"
+      },
+      "normalization": {
+        "cross_section_pb": 3.2944000000000004,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 632000,
+        "nominal_weight": 0.017608359493670886
+      },
+      "systematic_mode": "all",
+      "counts": {
+        "input": 632000,
+        "selected": 1078,
+        "permutation_rows": 38088,
+        "selected/Nominal": 1078,
+        "selected/pt_scale_up": 1153,
+        "selected/pt_res_up": 1067,
+        "selected/btag_var_0_up": 1078,
+        "selected/btag_var_0_down": 1078,
+        "selected/btag_var_1_up": 1078,
+        "selected/btag_var_1_down": 1078,
+        "selected/btag_var_2_up": 1078,
+        "selected/btag_var_2_down": 1078,
+        "selected/btag_var_3_up": 1078,
+        "selected/btag_var_3_down": 1078
+      },
+      "bookkeeping": {
+        "genweight_sum": 6426240.14384079,
+        "genweight_sign_sum": 399882.0
+      },
+      "wall_s": 10.197249539196491,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 10
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1073.09765625,
+      "peak_process_rss_mib": 1104.51171875,
+      "root_io": {
+        "bytes_read": 78243740,
+        "read_calls": 16
+      }
+    },
+    {
+      "id": "ttbar__scaledown-000",
+      "ranges": [
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "uuid": "078d8498-7bc0-11ed-9bee-170013acbeef",
+          "bytes": 3171359982,
+          "first_entry": 0,
+          "stop_entry": 1268248
+        }
+      ],
+      "sample": {
+        "process": "ttbar",
+        "variation": "scaledown"
+      },
+      "normalization": {
+        "cross_section_pb": 729.84,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1268248,
+        "nominal_weight": 1.9439411850048256
+      },
+      "systematic_mode": "nominal",
+      "counts": {
+        "input": 1268248,
+        "selected": 24753,
+        "permutation_rows": 1418076,
+        "selected/Nominal": 24753
+      },
+      "bookkeeping": {
+        "genweight_sum": 1268248.0,
+        "genweight_sign_sum": 1268248.0
+      },
+      "wall_s": 18.117198459804058,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 7
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1010.22265625,
+      "peak_process_rss_mib": 1104.51171875,
+      "root_io": {
+        "bytes_read": 218251138,
+        "read_calls": 20
+      }
+    },
+    {
+      "id": "single_top_tW__nominal-000",
+      "ranges": [
+        {
+          "id": "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "uuid": "cf1c17f0-7093-11ed-81ce-a6ef5d81beef",
+          "bytes": 1716138064,
+          "first_entry": 0,
+          "stop_entry": 847600
+        }
+      ],
+      "sample": {
+        "process": "single_top_tW",
+        "variation": "nominal"
+      },
+      "normalization": {
+        "cross_section_pb": 75.842,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 847600,
+        "nominal_weight": 0.30225846625766867
+      },
+      "systematic_mode": "all",
+      "counts": {
+        "input": 847600,
+        "selected": 7834,
+        "permutation_rows": 401208,
+        "selected/Nominal": 7834,
+        "selected/pt_scale_up": 8327,
+        "selected/pt_res_up": 7833,
+        "selected/btag_var_0_up": 7834,
+        "selected/btag_var_0_down": 7834,
+        "selected/btag_var_1_up": 7834,
+        "selected/btag_var_1_down": 7834,
+        "selected/btag_var_2_up": 7834,
+        "selected/btag_var_2_down": 7834,
+        "selected/btag_var_3_up": 7834,
+        "selected/btag_var_3_down": 7834
+      },
+      "bookkeeping": {
+        "genweight_sum": 847600.0,
+        "genweight_sign_sum": 847600.0
+      },
+      "wall_s": 15.562108933925629,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 10
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1072.8828125,
+      "peak_process_rss_mib": 1104.51171875,
+      "root_io": {
+        "bytes_read": 126950333,
+        "read_calls": 17
+      }
+    },
+    {
+      "id": "ttbar__PS_var-000",
+      "ranges": [
+        {
+          "id": "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0000.root",
+          "uuid": "2547098a-7a05-11ed-9b03-a6ef5d81beef",
+          "bytes": 2970195222,
+          "first_entry": 0,
+          "stop_entry": 1310232
+        }
+      ],
+      "sample": {
+        "process": "ttbar",
+        "variation": "PS_var"
+      },
+      "normalization": {
+        "cross_section_pb": 729.84,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1310232,
+        "nominal_weight": 1.88165112743392
+      },
+      "systematic_mode": "nominal",
+      "counts": {
+        "input": 1310232,
+        "selected": 26831,
+        "permutation_rows": 1490964,
+        "selected/Nominal": 26831
+      },
+      "bookkeeping": {
+        "genweight_sum": 1310232.0,
+        "genweight_sign_sum": 1310232.0
+      },
+      "wall_s": 28.988248132169247,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 7
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1011.0625,
+      "peak_process_rss_mib": 1134.8046875,
+      "root_io": {
+        "bytes_read": 236145813,
+        "read_calls": 144
+      }
+    },
+    {
+      "id": "single_top_t_chan__nominal-000",
+      "ranges": [
+        {
+          "id": "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+          "uuid": "88340804-7186-11ed-b249-a6ef5d81beef",
+          "bytes": 2323518991,
+          "first_entry": 0,
+          "stop_entry": 1178640
+        }
+      ],
+      "sample": {
+        "process": "single_top_t_chan",
+        "variation": "nominal"
+      },
+      "normalization": {
+        "cross_section_pb": 234.7936507936508,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1178640,
+        "nominal_weight": 0.6729221410956292
+      },
+      "systematic_mode": "all",
+      "counts": {
+        "input": 1178640,
+        "selected": 1480,
+        "permutation_rows": 60720,
+        "selected/Nominal": 1480,
+        "selected/pt_scale_up": 1585,
+        "selected/pt_res_up": 1488,
+        "selected/btag_var_0_up": 1480,
+        "selected/btag_var_0_down": 1480,
+        "selected/btag_var_1_up": 1480,
+        "selected/btag_var_1_down": 1480,
+        "selected/btag_var_2_up": 1480,
+        "selected/btag_var_2_down": 1480,
+        "selected/btag_var_3_up": 1480,
+        "selected/btag_var_3_down": 1480
+      },
+      "bookkeeping": {
+        "genweight_sum": 1178640.0,
+        "genweight_sign_sum": 1178640.0
+      },
+      "wall_s": 15.933949487283826,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 10
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1073.796875,
+      "peak_process_rss_mib": 1134.8046875,
+      "root_io": {
+        "bytes_read": 145732554,
+        "read_calls": 18
+      }
+    },
+    {
+      "id": "ttbar__ME_var-000",
+      "ranges": [
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0000.root",
+          "uuid": "8edd41f2-7154-11ed-a9c8-a6ef5d81beef",
+          "bytes": 3390631269,
+          "first_entry": 0,
+          "stop_entry": 1356800
+        }
+      ],
+      "sample": {
+        "process": "ttbar",
+        "variation": "ME_var"
+      },
+      "normalization": {
+        "cross_section_pb": 729.84,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1356800,
+        "nominal_weight": 1.8170692216981132
+      },
+      "systematic_mode": "nominal",
+      "counts": {
+        "input": 1356800,
+        "selected": 34299,
+        "permutation_rows": 2272980,
+        "selected/Nominal": 34299
+      },
+      "bookkeeping": {
+        "genweight_sum": 920813393.890625,
+        "genweight_sign_sum": 667844.0
+      },
+      "wall_s": 19.960639184340835,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 7
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1011.92578125,
+      "peak_process_rss_mib": 1136.95703125,
+      "root_io": {
+        "bytes_read": 245505306,
+        "read_calls": 21
+      }
+    },
+    {
+      "id": "wjets__nominal-000",
+      "ranges": [
+        {
+          "id": "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0000.root",
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0000.root",
+          "uuid": "2a711a5a-7482-11ed-8dd7-a6ef5d81beef",
+          "bytes": 1692927254,
+          "first_entry": 0,
+          "stop_entry": 1249076
+        }
+      ],
+      "sample": {
+        "process": "wjets",
+        "variation": "nominal"
+      },
+      "normalization": {
+        "cross_section_pb": 15487.164,
+        "luminosity_inverse_pb": 3378.0,
+        "denominator_events": 1249076,
+        "nominal_weight": 41.88347225629185
+      },
+      "systematic_mode": "all",
+      "counts": {
+        "input": 1249076,
+        "selected": 48,
+        "permutation_rows": 2256,
+        "selected/Nominal": 48,
+        "selected/pt_scale_up": 52,
+        "selected/pt_res_up": 45,
+        "selected/btag_var_0_up": 48,
+        "selected/btag_var_0_down": 48,
+        "selected/btag_var_1_up": 48,
+        "selected/btag_var_1_down": 48,
+        "selected/btag_var_2_up": 48,
+        "selected/btag_var_2_down": 48,
+        "selected/btag_var_3_up": 48,
+        "selected/btag_var_3_down": 48,
+        "selected/scale_var_up": 48,
+        "selected/scale_var_down": 48
+      },
+      "bookkeeping": {
+        "genweight_sum": 193172834859.65625,
+        "genweight_sign_sum": 855154.0
+      },
+      "wall_s": 13.528265159577131,
+      "histogram_slices": 286,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "compilation": {
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0,
+        "numba_cache_hits": 10
+      },
+      "event_loops": 1,
+      "rss_after_job_mib": 1074.5078125,
+      "peak_process_rss_mib": 1136.95703125,
+      "root_io": {
+        "bytes_read": 89407422,
+        "read_calls": 16
+      }
+    }
+  ],
+  "cache": {
+    "registered_signatures": 10,
+    "compilation_attempts": 10,
+    "jobs_started": 9,
+    "max_jobs": 9,
+    "max_numba_signatures": 64
+  },
+  "verified_runtime_sha256": {
+    "corrections.json": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d",
+    "models/model_even.json": "6b83e87d6e74a931195de041650dba342b5d2e687ed941f0ff07069b10f0961c",
+    "models/model_even.txt": "f640a2d214c78b8b3ea6e91a9260a6be1ada81b1e91fa6650b6ec266fdea2fe8",
+    "models/model_odd.json": "67c0f5469000305d704c5c9e583862008b5bdb02e6edd0306e7057c36b5afaa1",
+    "models/model_odd.txt": "06c15c1adeea4278bf63799bf1794f888ca02363aa24fda70067f1b1abffe577",
+    "python/rdfanalyzer.cpython-312-x86_64-linux-gnu.so": "89e88275edc4e3235c4cabb9f7dac78bf169ac25048ad97541b76a105cb32e17",
+    "rdf-agc-integrated": "9e034ede16d87d263825054de647daa2bcece75d4a9ca973c1f5d8a21a3615d3"
+  },
+  "complete": true,
+  "scope": "strict single-process session; per-job fresh process outputs are physics oracles",
+  "source_receipt_sha256": "aa5d4fbe7bf0bf66cc73caa28511cda3e6dd0962e97b49e85346f6d9d5d89b4c",
+  "cpu_affinity": [
+    60
+  ],
+  "session_wall_s": 190.7647390756756,
+  "cpu_s": 113.44813593,
+  "fresh_oracle_scope": "physics comparison only; archived fresh workers were run under different host load"
+}

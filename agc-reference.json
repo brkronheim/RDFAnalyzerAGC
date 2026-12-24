@@ -49,6 +49,12 @@
   "reference_files_sha256": {
     "analyses/cms-open-data-ttbar/ttbar_analysis_pipeline.py": "fc4d468d1d0632ef590a90ffbfcc58df0169d15828f46430f74126ee56c48a9e",
     "analyses/cms-open-data-ttbar/corrections.json": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d",
+    "analyses/cms-open-data-ttbar/reference/histos_1_file_per_process.json": "4cdefedf2d8fd11f4bf67be4fccaaa29f858cac7b6453bab56ea10c5130d9d1d",
+    "analyses/cms-open-data-ttbar/reference/histos_all_file_per_process.json": "1d3687086f5947b48c0c1abda35bca7d189b630c334e75ecfd0d21786b5ffc5b",
+    "analyses/cms-open-data-ttbar/cabinetry_config.yml": "3e79264eeb9b3d978be23b5516f073f5bb5670426ed389c15ce44a882b5237c8",
+    "analyses/cms-open-data-ttbar/utils/rebinning.py": "073eb897c021c1541061a21bd07ceb27abd7c850856b9cde72c50b508bfc7004",
+    "analyses/cms-open-data-ttbar/nanoaod_inputs.json": "84704916322c6eb48b2f21ff7ef305ffd36aed132be5f43f1f48343cb5ef283f",
+    "analyses/cms-open-data-ttbar/utils/systematics.py": "368d4740a75487a54bbc92faed26f75eb1e494acffe25e5ca3c03f3471937f88",
     "analyses/cms-open-data-ttbar/utils/config.py": "5db11b32942b2b744c18c6d4e73201e8f5ff45686e1160c2b269fc1fd5b32db8",
     "docs/versionsdescription.rst": "729ef332eb96f849fec43e6b8b5051ca497a1101c5ba9c69be606783db62b81b",
     "analyses/cms-open-data-ttbar/utils/ml.py": "12fbc397aa16b36b9541bb8e4100da1651d9534fb811c464cb73810ca8194622",

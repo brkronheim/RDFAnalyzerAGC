@@ -1,4 +1,5 @@
 """Stdlib-only owned-child contracts for sustained benchmark monitoring."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -31,6 +33,54 @@ class ProcessMetricsTests(unittest.TestCase):
             self.assertGreaterEqual(result['aggregate_cpu_s'], 0)
             self.assertGreaterEqual(result['monitor_cpu_s'], 0)
             self.assertEqual((directory / 'stdout.log').read_text().strip(), 'owned child')
+
+    def test_concurrent_launches_account_for_cpu_of_their_own_child(self):
+        with tempfile.TemporaryDirectory() as temporary, ThreadPoolExecutor(max_workers=2) as pool:
+            idle_dir = Path(temporary) / "idle"
+            busy_dir = Path(temporary) / "busy"
+            idle_dir.mkdir()
+            busy_dir.mkdir()
+            started = idle_dir / "started"
+            stop = idle_dir / "stop"
+            idle_code = (
+                "import sys,time; from pathlib import Path; Path(sys.argv[1]).touch();"
+                "\nwhile not Path(sys.argv[2]).exists(): time.sleep(.03)"
+            )
+            busy_code = "import time; end=time.process_time()+.3\nwhile time.process_time()<end: pass"
+            idle = pool.submit(process_metrics.run_monitored,
+                               [sys.executable, "-c", idle_code, str(started), str(stop)],
+                               idle_dir, os.environ.copy(), 10)
+            deadline = time.monotonic() + 5
+            while not started.exists() and time.monotonic() < deadline:
+                time.sleep(.02)
+            try:
+                self.assertTrue(started.exists())
+                busy = pool.submit(process_metrics.run_monitored,
+                                   [sys.executable, "-c", busy_code], busy_dir, os.environ.copy(), 5)
+                self.assertGreaterEqual(busy.result()["aggregate_cpu_s"], .25)
+            finally:
+                stop.touch()
+            self.assertLess(idle.result()["aggregate_cpu_s"], .15)
+
+    def test_reaped_nested_threads_and_failed_workers_retain_cpu_usage(self):
+        child = "import time; end=time.thread_time()+.18\nwhile time.thread_time()<end: pass"
+        threaded = (
+            "from concurrent.futures import ThreadPoolExecutor; "
+            f"burn=lambda:exec({child!r}); "
+            "pool=ThreadPoolExecutor(2); a=pool.submit(burn); b=pool.submit(burn); a.result(); b.result()"
+        )
+        nested = f"import subprocess,sys; subprocess.run([sys.executable,'-c',{threaded!r}],check=True); sys.exit(7)"
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaises(subprocess.CalledProcessError) as err:
+                process_metrics.run_monitored([sys.executable,"-c",nested],temporary,os.environ.copy(),5)
+            self.assertEqual(err.exception.returncode,7)
+            self.assertGreaterEqual(err.exception.aggregate_cpu_s,.34)
+        with tempfile.TemporaryDirectory() as temporary:
+            command=[sys.executable,"-c","while True: pass"]
+            with self.assertRaises(subprocess.TimeoutExpired) as err:
+                process_metrics.run_monitored(command,temporary,os.environ.copy(),.4)
+            self.assertGreater(err.exception.aggregate_cpu_s,.01)
+            self.assertGreaterEqual(err.exception.worker_wall_s,.4)
 
     def test_invalid_controls_fail_before_launch(self):
         with tempfile.TemporaryDirectory() as temporary, mock.patch.object(process_metrics.subprocess, 'Popen') as launch:

@@ -12,6 +12,7 @@ import sys
 
 from common import HERE,AGC,REPO,BRANCHES
 from benchmark_inputs import load_inputs,inspect_inputs,DEFAULT_CHUNKSIZE
+from worker_config import bare_integrated_command, integrated_inputs, write_config, write_models
 from agc_compare import compare,digest
 from process_metrics import run_monitored
 from runtime_artifacts import copy_verified,freeze_project_libraries,rdf_runtime_environment,freeze_python_frontend,runtime_hashes,runtime_matches
@@ -85,7 +86,9 @@ def main():
     parser.add_argument('--models',type=Path, required=True)
     parser.add_argument('--python',type=Path,default=Path(sys.executable))
     parser.add_argument('--pocket-python',type=Path)
+    parser.add_argument('--bare-executable', type=Path, help='same-kernel RDF executable for integrated reconstruction and BDT')
     parser.add_argument('--executable',type=Path,default=REPO/'build/analyses/AGC/rdf-agc-integrated')
+    parser.add_argument('--core-build-directory',type=Path,help='Core build directory for freezing runtime libraries')
     parser.add_argument('--runtime-source',type=Path,help='reuse a completed comparison runtime; suite matrices automatically reuse their first integrated case')
     parser.add_argument('--python-module-directory',type=Path,help='explicit native module candidate for a fresh runtime only')
     parser.add_argument('--baseline-python-directory',type=Path,help='before-change native module for optional python-old profile')
@@ -98,6 +101,8 @@ def main():
     parser.add_argument('--chunksize',type=int,default=DEFAULT_CHUNKSIZE)
     parser.add_argument('--threads',type=int,default=1)
     parser.add_argument('--cpu',default=str(min(os.sched_getaffinity(0))))
+    parser.add_argument('--strict',action='store_true',help='use the Core v1.1.1 checked graph APIs')
+    parser.add_argument('--native-booking',choices=('manual','helper'),default='manual')
     parser.add_argument('--audit-rows',action='store_true',help='same extra feature/score snapshot for every backend; separate output contract')
     parser.add_argument('--audit-original-precision',action='store_true')
     parser.add_argument('--systematics',action='store_true',help='normalized AGC ttbar ML with two pT shifts and eight correctionlib weight slices')
@@ -106,12 +111,14 @@ def main():
                         help='explicit Python correction setup; batch requires a module exposing correction_batch')
     parser.add_argument('--process',choices=tuple(CROSS_SECTIONS_PB),default='ttbar')
     parser.add_argument('--sample-variation',default='nominal',help='alternative input sample label; runs only its normalized nominal graph')
+    parser.add_argument('--normalization-entries',type=int,help='full group denominator when processing a disjoint shard')
+    parser.add_argument('--book-genweights',action='store_true',help='record generator-weight and sign sums without changing normalization')
     parser.add_argument('--reconstruction',action='store_true',help='also book upstream4j1b HT and4j2b trijet mass before ML selection')
     parser.add_argument('--live-provenance',action='store_true',help='query current working-directory Git state in every RDF worker instead of using explicit staging-time context')
     parser.add_argument('--audit-calls',action='store_true',help='native feature-call instrumentation; untimed diagnostic contract')
     parser.add_argument('--share-matrix',action='store_true',help='opt-in shared feature matrix for both core BDT folds')
     parser.add_argument('--prune-records',action='store_true',help='opt-in declared-input records in Coffea/Pocket to avoid materializing unused fields')
-    parser.add_argument('--backends',nargs='+',choices=('core','python','python-old','python-batch','coffea','legacy-coffea','pocket'),default=['core','python','coffea'])
+    parser.add_argument('--backends',nargs='+',choices=('core','python','python-old','python-batch','bare','coffea','legacy-coffea','pocket'),default=['core','python','coffea'])
     args=parser.parse_args()
     if {'pocket', 'legacy-coffea'}.intersection(args.backends) and args.pocket_python is None:
         parser.error('--pocket-python is required for PocketCoffea and legacy Coffea')
@@ -129,6 +136,11 @@ def main():
         if args.sample_variation not in ('scaledown','scaleup','ME_var','PS_var'):parser.error('unknown AGC alternative sample variation')
         if args.process!='ttbar':parser.error('AGC alternative samples are ttbar')
         args.systematic_mode='nominal'
+    if 'bare' in args.backends and (not args.systematics or not args.reconstruction or not args.book_genweights
+            or args.audit_rows or args.audit_calls or args.systematic_mode not in ('all', 'nominal')):
+        parser.error('bare integrated RDF requires normalized reconstruction and generator sums, without row or call audits')
+    if args.bare_executable is not None and ('bare' not in args.backends or args.runtime_source is not None):
+        parser.error('a bare executable can only be added to a fresh bare runtime')
     if args.reconstruction and {'legacy-coffea','pocket'}.intersection(args.backends):
         parser.error('legacy/Pocket adapters do not yet book the reconstruction add-on')
     if args.systematics and args.audit_original_precision:parser.error('run original32 audit separately from the systematic campaign')
@@ -140,6 +152,8 @@ def main():
         parser.error('positive passes, finite nonnegative minimum and larger finite timeout required')
     if args.input_passes>1 and args.audit_rows:
         parser.error('run row audits separately from sustained replay to bound output volume')
+    if args.native_booking=='helper' and not args.systematics:
+        parser.error('helper booking requires the explicitly normalized histogram contract')
     args.output=args.output.resolve();args.output.mkdir(parents=True,exist_ok=False)
     # A multi-case suite must not pick up an in-progress source/build change
     # between chunk sizes. Its first integrated case supplies every later one.
@@ -151,16 +165,16 @@ def main():
                 first=Path(command[command.index('--output')+1])
                 if first.resolve()!=args.output:args.runtime_source=first/'runtime'
                 break
-    if args.runtime_source and (args.python_module_directory or args.baseline_python_directory):
-        parser.error('module overrides cannot replace an automatically selected frozen suite runtime')
+    if args.runtime_source and (args.python_module_directory or args.baseline_python_directory or args.bare_executable):
+        parser.error('artifact overrides cannot replace an automatically selected frozen suite runtime')
     items=load_inputs(manifest=args.input_list)
-    book_genweights='pocket' in args.backends
+    book_genweights=args.book_genweights or 'pocket' in args.backends
     validated=inspect_inputs(items,[*BRANCHES,*(['genWeight'] if book_genweights else [])])
     physical_input=validated
     physical_identity=input_identity(physical_input['files'])
     if args.input_passes>1:
         validated=create_replay_inputs(physical_input,args.input_passes,args.output/'replay')
-        items=validated['files']
+    items=validated['files']
     manifest=args.output/'inputs.json'
     manifest.write_text(json.dumps({**validated,'files':[{**item,'expected_entries':item['entries']} for item in validated['files']]},indent=2))
     validation_record=None
@@ -182,6 +196,10 @@ def main():
     else:
         runtime.mkdir()
         copy_verified(args.executable,runtime/'rdf-agc-integrated')
+        if 'bare' in args.backends:
+            if args.bare_executable is None:
+                parser.error('a fresh bare runtime requires --bare-executable')
+            copy_verified(args.bare_executable, runtime/'rdf-agc-integrated-bare')
         (runtime/'python').mkdir()
         module_source=args.python_module_directory or REPO/'build/python'
         candidates=list(module_source.glob('rdfanalyzer*.so'))
@@ -199,12 +217,14 @@ def main():
         (runtime/'frontend').mkdir()
         freeze_python_frontend(REPO,runtime/'frontend')
         (runtime/'models').mkdir()
-    libraries=freeze_project_libraries(runtime,REPO)
+    libraries=freeze_project_libraries(runtime,REPO,build_directory=args.core_build_directory)
     if source_record and 'dynamic_runtime' not in source_record:
         libraries['legacy_source_note']='source runtime did not freeze project dynamic libraries; this copy stages the current configured dependencies, not a reconstruction of the old closure'
     if args.share_matrix and 'bdtFlatRowsInputColumn' not in (runtime/'analysis/analysis.cc').read_text():
         raise ValueError('frozen analysis does not support shared feature matrices')
     binary=runtime/'rdf-agc-integrated';modules=runtime/'python';analysis_dir=runtime/'analysis'
+    if 'bare' in args.backends and not (runtime/'rdf-agc-integrated-bare').is_file():
+        raise ValueError('frozen runtime has no integrated bare executable')
     if 'python-old' in args.backends and not (runtime/'python-before').is_dir():raise ValueError('runtime lacks before-change module')
     if 'python-batch' in args.backends and 'agcHistogramBooking' not in (analysis_dir/'analysis.py').read_text():raise ValueError('runtime analysis lacks batch booking option')
     if args.python_correction_booking=='batch' and 'agcCorrectionBooking' not in (analysis_dir/'systematic_setup.py').read_text():
@@ -223,7 +243,10 @@ def main():
         corrections=runtime/'corrections.json';shutil.copy2(source,corrections)
     # Replay is extra fills, not a larger normalization sample. Both sumw and
     # sumw2 must scale linearly against the single-pass oracle.
-    normalization=CROSS_SECTIONS_PB[args.process]*LUMINOSITY_INVERSE_PB/physical_input['total_entries'] if args.systematics else 1.
+    denominator=physical_input['total_entries'] if args.normalization_entries is None else args.normalization_entries
+    if args.normalization_entries is not None and (not args.systematics or denominator<physical_input['total_entries']):
+        parser.error('an explicit normalization denominator requires systematics and must cover the supplied entries')
+    normalization=CROSS_SECTIONS_PB[args.process]*LUMINOSITY_INVERSE_PB/denominator if args.systematics else 1.
     shape_labels=('Nominal','pt_scale_up','pt_res_up') if args.systematics and args.systematic_mode not in ('weights','nominal') else ('Nominal',)
     for fold in (() if source_record else ('even','odd')):
         for ext in ('json','txt'):
@@ -231,12 +254,12 @@ def main():
             expected=json.loads((args.models/'manifest.json').read_text())['assets'][source.name]
             if digest(source)!=expected:raise ValueError('model asset changed: '+source.name)
             shutil.copy2(source,models/source.name)
-    bdt=args.output/'models.txt'
-    bdt.write_text(''.join(f'file={models/f"model_{fold}.txt"} name=score_{fold} inputVariables='+','.join('f'+str(i) for i in range(20))+f' runVar=run_{fold}_model\n' for fold in ('even','odd')))
+    bdt=args.output/'models.yaml'
+    write_models(bdt, models)
     info={'complete':False,'created_utc':datetime.now(timezone.utc).isoformat(),'input':validated,'chunksize':args.chunksize,
           'contract':json.loads((analysis_dir/'config/contract.json').read_text()),'audit_rows':args.audit_rows,'cpu':args.cpu,'threads':1,
           'runtime_sha256':runtime_hashes(runtime),'dynamic_runtime':libraries,
-          'sources':source_record['sources'] if source_record else {str(p.relative_to(REPO)):digest(p) for p in HERE.rglob('*') if p.suffix in ('.cc','.h','.py','.json','.txt')},
+          'sources':source_record['sources'] if source_record else {str(p.relative_to(AGC)):digest(p) for p in HERE.rglob('*') if p.suffix in ('.cc','.h','.py','.json','.txt','.yaml')},
           'framework_sources':source_record['framework_sources'] if source_record else {p:digest(REPO/p) for p in ('core/plugins/BDTManager/BDTManager.cc','core/python/rdfanalysis.py','core/python/bindings/python_bindings.cpp')},
           'runs':[],'scope':'nominal 4j2b integrated ML; unit weights; common float64 kinematics after float32 selection',
           'rate_definition':'all input NanoAOD events / whole-worker seconds / 1000; feature construction and inference included'}
@@ -261,10 +284,12 @@ def main():
                 if digest(runtime/key)!=validation_record['runtime_sha256'][key]:raise ValueError('validation model differs: '+key)
     if args.systematics:
         info['scope']='normalized '+args.process+' integrated ML; common64; declared systematic mode, keyed resolution and correctionlib weights'
-        info['normalization']={'cross_section_pb':CROSS_SECTIONS_PB[args.process],'luminosity_inverse_pb':LUMINOSITY_INVERSE_PB,'denominator_events':physical_input['total_entries'],'nominal_weight':normalization}
+        info['normalization']={'cross_section_pb':CROSS_SECTIONS_PB[args.process],'luminosity_inverse_pb':LUMINOSITY_INVERSE_PB,'denominator_events':denominator,'nominal_weight':normalization}
         info['resolution_contract']='unmodified pT/mass fields except shifted jet pT; event/run/lumi/jet keyed SplitMix64 Box-Muller seed1741, sigma0.05; matches prescribed distribution, not upstream global np.random sequence'
         info['corrections_sha256']=digest(corrections)
         info['systematic_mode']=args.systematic_mode
+    info['strict_systematics']=args.strict
+    info['native_booking']=args.native_booking
     info['feature_call_instrumentation']=args.audit_calls
     info['shared_feature_matrix']=args.share_matrix
     info['pruned_records']=args.prune_records
@@ -289,8 +314,7 @@ def main():
             (args.output/'results.json').write_text(json.dumps(info,indent=2))
             directory=args.output/f'r{repeat}-{backend}';directory.mkdir()
             result=directory/'result.json';skim=directory/'candidates.root'
-            options={'bdtConfig':str(bdt),'bdtInputLayout':'flatRows','intConfig':str(analysis_dir/'config/ints.txt'),
-                     'floatConfig':str(analysis_dir/'config/floats.txt'),'agcMlHistConfig':str(analysis_dir/'config/histograms.txt'),
+            options={'bdtConfig':str(bdt),'bdtInputLayout':'flatRows',**integrated_inputs(analysis_dir/'config'),
                      'enableCounters':'true','batch':'true','metaFile':str(directory/'metadata.root')}
             if args.systematics:options.update(agcMlSystematics='true',agcMlSystematicMode=args.systematic_mode,agcNormalization=repr(normalization),agcCorrections=str(corrections),correctionScalarOutputType='double')
             options['agcProcess']=args.process
@@ -304,21 +328,27 @@ def main():
                 save_columns+=['agc_pass_'+label for label in shape_labels]
                 save_columns+=[base+'_'+label for label in shape_labels if label!='Nominal' for base in ('agc_features','agc_scores')]
             if backend=='core':
-                config=directory/'analysis.txt'
+                config=directory/'analysis.yaml'
                 settings={**options,'fileList':','.join(i['url'] for i in items),'saveFile':str(skim),'saveTree':'Events','treeList':'Events','threads':'1',
                           'enableSystematics':str(args.systematics).lower(),'enableSkim':str(args.audit_rows).lower()}
                 if args.audit_rows:
-                    cols=directory/'columns.txt';cols.write_text('\n'.join(save_columns)+'\n')
+                    cols=directory/'columns.yaml';write_config(save_columns, cols)
                     settings['saveConfig']=str(cols)
-                config.write_text(''.join(f'{k}={v}\n' for k,v in settings.items()))
+                if args.strict:settings['strictSystematics']='true'
+                if args.native_booking=='helper':settings['agcNativeHistogramHelper']='true'
+                write_config(settings, config)
                 command=[str(binary),'{}'.format(config),str(result)]
+            elif backend == 'bare':
+                command = bare_integrated_command(runtime/'rdf-agc-integrated-bare', runtime, options,
+                                                 [item['url'] for item in items], directory)
             elif backend.startswith('python'):
                 if backend=='python-batch':options['agcHistogramBooking']='batch'
                 if args.python_correction_booking=='batch':options['agcCorrectionBooking']='batch'
                 config=directory/'analysis.json'
                 config.write_text(json.dumps({'files':[i['url'] for i in items],'output':str(skim),'threads':1,
                     'systematics':args.systematics,'skim':args.audit_rows,
-                    'save_columns':save_columns if args.audit_rows else None,'options':options},indent=2))
+                    'save_columns':save_columns if args.audit_rows else None,'options':options,
+                    **({'strict_systematics':True} if args.strict else {})},indent=2))
                 command=[str(args.python),str(analysis_dir/'analysis.py'),'--config',str(config),'--output',str(result)]
             else:
                 interpreter=args.pocket_python if backend in ('pocket','legacy-coffea') else args.python
@@ -343,7 +373,7 @@ def main():
                                    library_directory=runtime/'lib' if backend in rdf_backends else None)
             run={**json.loads(result.read_text()),**measured,'repeat':repeat,'backend':backend,'command':command}
             if run['counts']['input']!=validated['total_entries']:raise RuntimeError('input count mismatch')
-            if backend in rdf_backends and run['event_loops']!=1:raise RuntimeError('expected one RDF loop')
+            if (backend in rdf_backends or backend == 'bare') and run['event_loops']!=1:raise RuntimeError('expected one RDF loop')
             if backend.startswith('python') and run.get('binding_module'):
                 if Path(run['binding_module']).resolve().parent!=selected_modules.resolve():raise RuntimeError('unexpected imported native module')
                 if run.get('histogram_booking')!=('batch' if backend=='python-batch' else 'single'):raise RuntimeError('unexpected histogram booking mode')
@@ -364,6 +394,16 @@ def main():
     reference=next((r for r in references if r['backend']=='coffea'),references[0])
     if validation_record:reference=repeated_reference(reference,args.input_passes)
     info['comparisons']=[{'backend':r['backend'],'repeat':r['repeat'],**compare(reference,r)} for r in info['runs']]
+    if book_genweights:
+        from math import isclose
+        keys = {'genweight_sum', 'genweight_sign_sum'}
+        expected = reference.get('bookkeeping', {})
+        for run, check in zip(info['runs'], info['comparisons'], strict=True):
+            actual = run.get('bookkeeping', {})
+            if set(actual) != keys or set(expected) != keys or not all(
+                    isclose(actual[name], expected[name], rel_tol=1e-10, abs_tol=1e-8) for name in keys):
+                check['equal'] = False
+                check['differences'].append('generator-weight bookkeeping differs')
     if args.audit_rows:
         root=args.validation_source.parent if validation_record else args.output
         ref=root/f'r{reference["repeat"]}-{reference["backend"]}'/'candidates.root'

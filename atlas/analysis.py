@@ -14,23 +14,27 @@ import kernels
 
 def run(args):
     started = time.perf_counter()
-    sys.path.insert(0, str(REPO / "core/python"))
+    sys.path.insert(0, os.environ.get("RDF_AGC_CORE_PYTHON_DIR", str(REPO / "core/python")))
     sys.path.insert(0, os.environ.get("RDF_AGC_PYTHON_MODULE_DIR", str(REPO / "build/python")))
     import ROOT
     import numba
     from rdfanalysis import Analysis, AnalysisConfig
+    strict = {"strict_systematics": True} if args.strict else {}
     cfg = constants()
     result = empty_result("python", cfg)
     result["import_s"] = time.perf_counter()-started
+    audit = getattr(args, "audit_events", False)
+    audit_columns = ("atlas_entry", "atlas_mass", "mcWeight", "atlas_weight_0", "atlas_weight_1", "atlas_weight_2")
     for item in samples(args.manifest):
         before = time.perf_counter()
         snapshot = {key: os.environ[env] for key, env in (
             ("metadataAnalysisGitHash", "RDF_AGC_ANALYSIS_GIT_HASH"),
             ("metadataAnalysisGitDirty", "RDF_AGC_ANALYSIS_GIT_DIRTY")) if env in os.environ}
-        analysis = Analysis(AnalysisConfig(files=[item["url"]], tree="mini", skim=False,
-            output=str(args.output.parent / "unused.root"), options={
-                "intConfig": str(HERE / "config/selection.txt"), "batch": "true", "enableCounters": "true",
-                "metaFile": str(args.output.parent / f"{item['name']}-metadata.root"), **snapshot}))
+        output = args.output.parent / ("events.root" if audit else "unused.root")
+        analysis = Analysis(AnalysisConfig(files=[item["url"]], tree="mini", skim=audit,
+            save_columns=audit_columns if audit else None, output=str(output), options={
+                "intConfig": str(HERE / "config/selection.yaml"), "batch": "true", "enableCounters": "true",
+                "metaFile": str(args.output.parent / f"{item['name']}-metadata.root"), **snapshot}, **strict))
         analysis.count("input")
         analysis.filter("four", "lep_n == atlas_nleptons")
         analysis.count("four_leptons")
@@ -63,9 +67,17 @@ def run(args):
             for label in LABELS:
                 analysis.histogram(label, "atlas_mass", cfg["atlas_bins"], cfg["atlas_low"], cfg["atlas_high"],
                                    weight="atlas_weight_0", variation="Nominal" if label == "nominal" else label)
+        if audit:
+            analysis.define_nominal("atlas_entry", "rdfentry_")
         ready = time.perf_counter()
         analysis.run()
         executed = time.perf_counter()
+        if audit:
+            import uproot
+            with uproot.open(output) as source:
+                rows = source["mini"].arrays(audit_columns, library="np")
+            result["event_rows"] = [[int(entry), *map(float, values)] for entry, *values in
+                                    zip(*(rows[name] for name in audit_columns))]
         histograms = analysis.histograms
         counts = {key: analysis.counts[key] for key in ("input", "four_leptons", "selected")}
         counts["negative_selected"] = 0 if item["is_data"] else int(histograms.pop("negative_counter")["sumw"][2])
@@ -82,6 +94,8 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit-events", action="store_true")
+    parser.add_argument("--strict", action="store_true")
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     run(parser.parse_args())

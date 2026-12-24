@@ -12,6 +12,7 @@ import time
 
 from common import REPO, compare_atlas
 from benchmark_metrics import rates
+from worker_config import read_config, write_config
 
 
 def main():
@@ -28,23 +29,25 @@ def main():
             directory = args.output / f"{repeat}_{mode}"
             directory.mkdir()
             envelope_start = time.perf_counter()
-            settings = []
+            settings = {}
             if mode == "snapshot":
                 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
                 dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO))
-                settings = [f"metadataAnalysisGitHash={revision}", f"metadataAnalysisGitDirty={str(dirty).lower()}"]
+                settings = {"metadataAnalysisGitHash": revision, "metadataAnalysisGitDirty": dirty}
             snapshot_s = time.perf_counter()-envelope_start
             with TemporaryDirectory(prefix="atlas-provenance-ab-") as temporary:
                 scratch = Path(temporary)
                 jobs = []
-                for original in sorted((args.suite / "0_core").glob("*.4lep.txt")):
-                    lines = original.read_text().splitlines()
-                    old_prefix = next(line.split("=", 1)[1] for line in lines if line.startswith("metaFile="))
-                    old_prefix = str(Path(old_prefix).parent)
-                    lines = [line.replace(old_prefix, str(scratch)) for line in lines
-                             if not line.startswith(("metadataAnalysisGitHash=", "metadataAnalysisGitDirty="))]
-                    target = scratch / original.name
-                    target.write_text("\n".join(lines+settings)+"\n")
+                for original in sorted((args.suite / "0_core").glob("*.4lep.*")):
+                    if original.suffix not in {".txt", ".yaml", ".yml"}:
+                        continue
+                    cfg = read_config(original)
+                    cfg.pop("metadataAnalysisGitHash", None)
+                    cfg.pop("metadataAnalysisGitDirty", None)
+                    for key in ("saveFile", "metaFile"):
+                        cfg[key] = str(scratch / Path(cfg[key]).name)
+                    target = (scratch / original.name).with_suffix(".yaml")
+                    write_config({**cfg, **settings}, target)
                     jobs.append(str(target))
                 if len(jobs) != 12:
                     raise ValueError("expected twelve archived per-sample configurations")

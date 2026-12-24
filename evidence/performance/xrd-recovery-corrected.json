@@ -1,0 +1,387 @@
+{
+  "samples": [
+    {
+      "process": "ttbar",
+      "variation": "nominal",
+      "files": 243,
+      "normalization_entries": 276079127,
+      "source_files": [
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "tree": "Events",
+          "expected_entries": 1334428,
+          "url": "root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "alternate_url": "root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "upstream_url": "https://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "official_url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "uuid": "dfd3e02a-9012-11ed-a0b9-a6ef5d81beef",
+          "bytes": 3295266958,
+          "first_entry": 0,
+          "stop_entry": 1334428
+        },
+        {
+          "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+          "process": "ttbar",
+          "variation": "nominal",
+          "tree": "Events",
+          "expected_entries": 36651,
+          "url": "root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+          "alternate_url": "root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+          "upstream_url": "https://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+          "official_url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+          "uuid": "38ded1a0-7b8e-11ed-954f-020013acbeef",
+          "bytes": 92732586,
+          "first_entry": 0,
+          "stop_entry": 36651
+        }
+      ]
+    }
+  ],
+  "entries": 1371079,
+  "input": "remote",
+  "core_revision": "423daba36b6ac02c39800c140e787e36ffc2845a",
+  "artifact_sha256": {
+    "core": "246df8e3406cd1199b71248885c0e166bd3a786a3410d9258f321ba77ec534e6",
+    "core-xrd": "75f7d64e69a906f4de5b2faefe6d671dfb8b1bbdc349d0369d23310c9fc1eeb9",
+    "bare": "b32e3e056b245aa68a03354f45535e7dcc0832699f5ef033d01fb29f2a7f91e5",
+    "reference_corrections": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d"
+  },
+  "topology": "# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,Node\n0,0,0,0\n1,1,1,1\n2,2,0,0\n3,3,1,1\n4,4,0,0\n5,5,1,1\n6,6,0,0\n7,7,1,1\n8,8,0,0\n9,9,1,1\n10,10,0,0\n11,11,1,1\n12,12,0,0\n13,13,1,1\n14,14,0,0\n15,15,1,1\n16,16,0,0\n17,17,1,1\n18,18,0,0\n19,19,1,1\n20,20,0,0\n21,21,1,1\n22,22,0,0\n23,23,1,1\n24,24,0,0\n25,25,1,1\n26,26,0,0\n27,27,1,1\n28,28,0,0\n29,29,1,1\n30,30,0,0\n31,31,1,1\n32,0,0,0\n33,1,1,1\n34,2,0,0\n35,3,1,1\n36,4,0,0\n37,5,1,1\n38,6,0,0\n39,7,1,1\n40,8,0,0\n41,9,1,1\n42,10,0,0\n43,11,1,1\n44,12,0,0\n45,13,1,1\n46,14,0,0\n47,15,1,1\n48,16,0,0\n49,17,1,1\n50,18,0,0\n51,19,1,1\n52,20,0,0\n53,21,1,1\n54,22,0,0\n55,23,1,1\n56,24,0,0\n57,25,1,1\n58,26,0,0\n59,27,1,1\n60,28,0,0\n61,29,1,1\n62,30,0,0\n63,31,1,1\n",
+  "kernel": "5.14.0-611.5.1.el9_7.x86_64",
+  "cpu_governor": {
+    "56": "schedutil"
+  },
+  "environment": {
+    "LD_PRELOAD": null,
+    "GLIBC_TUNABLES": null,
+    "MALLOC_CONF": null,
+    "XRD_CONNECTIONWINDOW": "8",
+    "XRD_CONNECTIONRETRY": "1",
+    "XRD_REQUESTTIMEOUT": "25"
+  },
+  "medians": {
+    "xrd-prefetch-lookahead": {
+      "elapsed_s": 14.216707903891802,
+      "worker_cpu_s": 6.617156,
+      "events_per_s": 96441.38497244283,
+      "events_per_actual_cpu_s": 207200.64631995984,
+      "events_per_allocated_cpu_s": 96441.38497244283
+    }
+  },
+  "timing_boundary": "launch through merge and bin, count and weight checks",
+  "trials": [
+    {
+      "recipe": {
+        "name": "xrd-prefetch-lookahead",
+        "backend": "core-xrd",
+        "stage": "reco",
+        "systematics": "all",
+        "shard": 2,
+        "threads": 1,
+        "cpus": 1,
+        "settings": {
+          "rootInputBackend": "xrd-adaptor",
+          "treeCacheEnabled": 1,
+          "treeCacheStats": 1,
+          "treeCacheSizeMB": 32,
+          "treeCacheExplicitBranches": 1,
+          "treeCacheVerbosity": 1,
+          "treeCachePrefetchNextFile": 1,
+          "treeCacheAsyncOpenNext": 0,
+          "xrdReadDiagnostics": 1,
+          "treeCacheAsyncPrefetch": 1
+        },
+        "timeout": 14,
+        "attempts": 3
+      },
+      "cpus": [
+        56
+      ],
+      "input_s": 12.677893064916134,
+      "merge_s": 1.535498894751072,
+      "complete": true,
+      "comparison": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_fill_counts_checked": true,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "validation_s": 0.0033159442245960236,
+      "elapsed_s": 14.216707903891802,
+      "accepted_worker_wall_s": 8.068220045417547,
+      "failed_worker_wall_s": 4.290320202708244,
+      "worker_cpu_s": 6.617156,
+      "events_per_s": 96441.38497244283,
+      "events_per_allocated_cpu_s": 96441.38497244283,
+      "events_per_actual_cpu_s": 207200.64631995984,
+      "largest_sampled_single_worker_rss_mib": 741.359375,
+      "utilization": {
+        "allocated_logical_cpu_seconds": 14.216707903891802,
+        "logical_cpu_seconds_with_assigned_worker": 12.358540248125792,
+        "logical_cpu_seconds_without_assigned_worker": 1.8581676557660103,
+        "tail_after_last_worker_s": 1.6250483356416225,
+        "maximum_assigned_thread_slots": 1,
+        "first_worker_launch_s": 0.116294726729393,
+        "accepted_worker_cpu_s": 6.617156,
+        "failed_worker_cpu_s": 0.9660839999999999,
+        "events_per_actual_cpu_second_including_failures": 180803.85165180056
+      },
+      "workers": [
+        {
+          "key": "ttbar__nominal",
+          "slot": 0,
+          "cpus": [
+            56
+          ],
+          "attempts": [
+            {
+              "state": "failed",
+              "start_s": 0.116294726729393,
+              "end_s": 4.406614929437637,
+              "returncode": 1,
+              "cpu_s": 0.9660839999999999
+            },
+            {
+              "state": "accepted",
+              "start_s": 4.523439522832632,
+              "end_s": 12.59165956825018,
+              "cpu_s": 6.617156
+            }
+          ],
+          "file_ranges": [
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+              0,
+              1334428
+            ],
+            [
+              "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root",
+              0,
+              36651
+            ]
+          ],
+          "failed": false,
+          "metrics": {
+            "counts": {
+              "input": 1371079,
+              "selected": 0,
+              "permutation_rows": 0
+            },
+            "bookkeeping": {
+              "genweight_sum": 1371079,
+              "genweight_sign_sum": 1371079
+            },
+            "event_loops": 1,
+            "reconstruction_fills": {
+              "reco/4j1b": 13015,
+              "btag_var_0_down/reco/4j1b": 13015,
+              "btag_var_0_up/reco/4j1b": 13015,
+              "btag_var_1_down/reco/4j1b": 13015,
+              "btag_var_1_up/reco/4j1b": 13015,
+              "btag_var_2_down/reco/4j1b": 13015,
+              "btag_var_2_up/reco/4j1b": 13015,
+              "btag_var_3_down/reco/4j1b": 13015,
+              "btag_var_3_up/reco/4j1b": 13015,
+              "pt_res_up/reco/4j1b": 12979,
+              "pt_scale_up/reco/4j1b": 13576,
+              "reco/4j2b": 29447,
+              "btag_var_0_down/reco/4j2b": 29447,
+              "btag_var_0_up/reco/4j2b": 29447,
+              "btag_var_1_down/reco/4j2b": 29447,
+              "btag_var_1_up/reco/4j2b": 29447,
+              "btag_var_2_down/reco/4j2b": 29447,
+              "btag_var_2_up/reco/4j2b": 29447,
+              "btag_var_3_down/reco/4j2b": 29447,
+              "btag_var_3_up/reco/4j2b": 29447,
+              "pt_res_up/reco/4j2b": 29318,
+              "pt_scale_up/reco/4j2b": 30851
+            },
+            "initialization_s": 1.372870125,
+            "booking_s": 0.010847274,
+            "setup_s": 1.383717399,
+            "execute_s": 6.330505832,
+            "run_s": 6.330501522,
+            "materialization_s": 4.31e-06,
+            "wall_s": 8.066849997267127,
+            "aggregate_cpu_s": 6.617156,
+            "histogram_actions": 22,
+            "defined_columns_on_analysis_node": 58,
+            "native_histogram_booking": "helper",
+            "sampled_tree_peak_rss_mib": 741.359375,
+            "sampled_max_processes": 1,
+            "root_io": {
+              "bytes_read": 45925,
+              "read_calls": 77
+            },
+            "host_cpu_observation": {
+              "requested": [
+                56
+              ],
+              "smt_siblings": {
+                "56": [
+                  24
+                ]
+              },
+              "busy_percent": {
+                "24": 58.75776397515528,
+                "56": 83.74689826302729
+              },
+              "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+            },
+            "monitor_cpu_s": 0.04163402099999999,
+            "peak_rss_mib": 740.984375
+          },
+          "io_diagnostics": [
+            "[XrdAdaptor] context origin=hepcms-rubin.umd.edu execution_host=hepcms-rubin.umd.edu epoch=1797197794 ranking_file=none",
+            "ROOT input backend: XrdAdaptor (read policy=adaptive, source probe interval=5 s, handoff cache=32 MiB, preferred-site band=20% with 10% hysteresis, exploration sample budget=0% max 2 MiB/read, max full-read sites=2, read/request timeout=120 s, initial-open timeout=30 s, exploration site enabled=no, pipeline depth=2, hedge delay=50 ms)",
+            "[XrdAdaptor] open-start origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=unresolved",
+            "[XrdAdaptor] open-hop origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 hop=0 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage",
+            "[XrdAdaptor] open-result origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage status=opened elapsed_s=0.121796 detail=[SUCCESS] ",
+            "[XrdAdaptor] stat-start origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=unresolved",
+            "[XrdAdaptor] stat-result origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage status=opened elapsed_s=0.000104 detail=[SUCCESS] ",
+            "[XrdAdaptor] source handle=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root site=dns:0.0.1 server=127.0.0.1:19109",
+            "[XrdAdaptor] replica probe handle=1 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root excluding_hosts=[127.0.0.1]",
+            "[XrdAdaptor] open-start origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=replica file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=unresolved",
+            "[XrdAdaptor] full read queued handle=1 window=1 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=300 policy=adaptive hedge=0 backup_delay_ms=1000 async=1 data_buffer=private",
+            "[XrdAdaptor] open-hop origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=replica file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 hop=0 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage",
+            "[XrdAdaptor] open-result origin=hepcms-rubin.umd.edu handle=1 attempt=1 role=replica file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root epoch=1797197794 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage status=opened elapsed_s=0.026693 detail=[SUCCESS] ",
+            "[XrdAdaptor] replica probe result handle=1 file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root status=opened server=127.0.0.1:19109 site=dns:0.0.1 action=already-active repeated_host=1 retry_backoff_s=30",
+            "[XrdAdaptor] readv timing handle=1 sequence=1 demand_sequence=1 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=300 handoff_hit_bytes=0 handoff_stored_bytes=300 bytes_not_from_handoff=300 request_timeout_s=120 elapsed_ms=26.864 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=2 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=777 policy=adaptive hedge=0 backup_delay_ms=1000 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=1 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=300 elapsed_s=0.027 quality_ms=26.751 data_used=yes",
+            "[XrdAdaptor] full read queued handle=1 window=3 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=6026 policy=adaptive hedge=0 backup_delay_ms=1000 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=2 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=777 elapsed_s=0.026 quality_ms=26.490 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=3 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=6026 elapsed_s=0.026 quality_ms=26.461 data_used=yes",
+            "[XrdAdaptor] full read queued handle=1 window=4 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=2008182 policy=adaptive hedge=0 backup_delay_ms=1000 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=4 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=2008182 elapsed_s=0.186 quality_ms=25.914 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=4 demand_sequence=4 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=2008182 handoff_hit_bytes=0 handoff_stored_bytes=2008182 bytes_not_from_handoff=2008182 request_timeout_s=120 elapsed_ms=189.276 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] open-start origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=unresolved",
+            "[XrdAdaptor] open-hop origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 hop=0 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage",
+            "[XrdAdaptor] open-result origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage status=opened elapsed_s=0.026879 detail=[SUCCESS] ",
+            "[XrdAdaptor] stat-start origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=unresolved",
+            "[XrdAdaptor] stat-result origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage status=opened elapsed_s=0.000039 detail=[SUCCESS] ",
+            "[XrdAdaptor] source handle=2 role=primary file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root site=dns:0.0.1 server=127.0.0.1:19109",
+            "[XrdAdaptor] replica probe handle=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root excluding_hosts=[127.0.0.1]",
+            "[XrdAdaptor] open-start origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=replica file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=unresolved",
+            "[XrdAdaptor] open-hop origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=replica file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 hop=0 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage",
+            "[XrdAdaptor] open-result origin=hepcms-rubin.umd.edu handle=2 attempt=1 role=replica file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root epoch=1797197795 server=127.0.0.1:19109 site=dns:0.0.1 endpoint_role=storage status=opened elapsed_s=0.026385 detail=[SUCCESS] ",
+            "[XrdAdaptor] replica probe result handle=2 file=/events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root status=opened server=127.0.0.1:19109 site=dns:0.0.1 action=already-active repeated_host=1 retry_backoff_s=30",
+            "[InputCache] reading statistics reason=snapshot tree=Events file_index=0 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=RDFXrdFile tree_entries=1334428 last_loaded_entry=0",
+            "[InputCache] file_bytes_read=2015285 file_read_calls=4 file_readahead_extra_bytes=0 observed_file_wall_s=0.0701943 read_calls_per_wall_s=56.9847 read_MiB_per_wall_s=27.3801 average_read_bytes=503821",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=0 cached_read_calls=0 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=0 relative_efficiency=0 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.070142 prefetch_wait_since_report_s=0.070142 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=893 buffer_payload_bytes=32760008",
+            "[XrdAdaptor] full read queued handle=1 window=5 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=2487 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=6 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=2487 async=1 data_buffer=private",
+            "[XrdAdaptor] full read skipped handle=2 site=dns:0.0.1 server=127.0.0.1:19109 reason=site-full-read-limit cap=2",
+            "[XrdAdaptor] full read result handle=1 window=5 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.087 quality_ms=21.277 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=6 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.138 quality_ms=18.451 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=6 demand_sequence=6 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=149.370 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=2 window=1 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=300 policy=adaptive hedge=0 backup_delay_ms=250 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=7 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=7594184 policy=adaptive hedge=0 backup_delay_ms=1603 async=1 data_buffer=private",
+            "[XrdAdaptor] full read skipped handle=1 site=dns:0.0.1 server=127.0.0.1:19109 reason=site-full-read-limit cap=2",
+            "[XrdAdaptor] full read result handle=2 window=1 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=300 elapsed_s=0.026 quality_ms=19.558 data_used=yes",
+            "[XrdAdaptor] read scheduling handle=2 background=1 slot_deferrals=26 budget_deferrals=0 hedge_limit_deferrals=0",
+            "[XrdAdaptor] readv timing handle=2 sequence=1 demand_sequence=1 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=ok requested_bytes=300 handoff_hit_bytes=0 handoff_stored_bytes=300 bytes_not_from_handoff=300 request_timeout_s=120 elapsed_ms=171.929 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=8 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1877 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=7 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=7594184 elapsed_s=0.058 quality_ms=17.365 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=8 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.108 quality_ms=15.810 data_used=yes",
+            "[XrdAdaptor] full read queued handle=2 window=2 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=387 policy=adaptive hedge=0 backup_delay_ms=250 async=1 data_buffer=private",
+            "[XrdAdaptor] read scheduling handle=1 background=0 slot_deferrals=6 budget_deferrals=0 hedge_limit_deferrals=0",
+            "[XrdAdaptor] readv timing handle=1 sequence=8 demand_sequence=8 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=140.775 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read result handle=2 window=2 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=387 elapsed_s=0.026 quality_ms=16.860 data_used=yes",
+            "[XrdAdaptor] read scheduling handle=2 background=1 slot_deferrals=23 budget_deferrals=0 hedge_limit_deferrals=0",
+            "[XrdAdaptor] readv timing handle=2 sequence=2 demand_sequence=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=ok requested_bytes=387 handoff_hit_bytes=0 handoff_stored_bytes=387 bytes_not_from_handoff=387 request_timeout_s=120 elapsed_ms=139.054 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=2 window=3 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=6090 policy=adaptive hedge=0 backup_delay_ms=250 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=2 window=3 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=6090 elapsed_s=0.026 quality_ms=17.712 data_used=yes",
+            "[XrdAdaptor] full read queued handle=2 window=4 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=119070 policy=adaptive hedge=0 backup_delay_ms=250 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=2 window=4 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=119070 elapsed_s=0.026 quality_ms=18.437 data_used=yes",
+            "[XrdAdaptor] full read queued handle=2 window=5 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=5079824 policy=adaptive hedge=0 backup_delay_ms=1071 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=2 window=5 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=5079824 elapsed_s=0.056 quality_ms=17.241 data_used=yes",
+            "[InputCache] next-file warmup complete file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root open_strategy=shared-transport status=ready open_ms=339.705 tree_setup_ms=83.1052 get_entry0_ms=99.2987 prefetch_drain_ms=0.226311 total_ms=530.193 warm_file_bytes=5205671 warm_file_read_calls=5 warm_cache_bytes=5079824 prefetched_blocks=1",
+            "[XrdAdaptor] full read queued handle=1 window=9 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1655 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=10 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1655 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=9 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.112 quality_ms=16.260 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=9 demand_sequence=9 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=116.648 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read result handle=1 window=10 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.163 quality_ms=15.515 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=10 demand_sequence=10 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=166.474 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=11 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=6633742 policy=adaptive hedge=0 backup_delay_ms=1177 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=12 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1489 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=11 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=6633742 elapsed_s=0.055 quality_ms=14.680 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=12 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.107 quality_ms=14.014 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=12 demand_sequence=12 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=113.215 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=13 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1345 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=14 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1345 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=13 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.080 quality_ms=13.375 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=14 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.135 quality_ms=12.893 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=14 demand_sequence=14 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=137.951 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=15 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=7219057 policy=adaptive hedge=0 backup_delay_ms=1065 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=16 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1237 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=15 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=7219057 elapsed_s=0.060 quality_ms=12.357 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=16 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.135 quality_ms=11.969 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=16 demand_sequence=16 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=140.686 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=17 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1149 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=18 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1149 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=17 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.124 quality_ms=11.601 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=17 demand_sequence=17 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=127.352 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read result handle=1 window=18 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.178 quality_ms=11.339 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=18 demand_sequence=18 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=181.189 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=19 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=7341067 policy=adaptive hedge=0 backup_delay_ms=952 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=20 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1088 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=19 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=7341067 elapsed_s=0.061 quality_ms=10.957 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=20 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.113 quality_ms=10.661 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=20 demand_sequence=20 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=115.845 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=21 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1023 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=22 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=1023 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=21 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.109 quality_ms=10.381 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=21 demand_sequence=21 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=112.505 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read result handle=1 window=22 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.164 quality_ms=10.187 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=22 demand_sequence=22 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=167.153 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=23 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=7170067 policy=adaptive hedge=0 backup_delay_ms=835 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=24 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=977 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=23 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=7170067 elapsed_s=0.055 quality_ms=9.895 data_used=yes",
+            "[XrdAdaptor] full read result handle=1 window=24 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.132 quality_ms=9.695 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=24 demand_sequence=24 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=134.216 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=25 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=930 async=1 data_buffer=private",
+            "[XrdAdaptor] full read queued handle=1 window=26 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=8388608 policy=adaptive hedge=0 backup_delay_ms=930 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=25 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.106 quality_ms=9.483 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=25 demand_sequence=25 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=108.544 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read result handle=1 window=26 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=8388608 elapsed_s=0.161 quality_ms=9.339 data_used=yes",
+            "[XrdAdaptor] readv timing handle=1 sequence=26 demand_sequence=26 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root mode=read status=ok requested_bytes=8388608 handoff_hit_bytes=0 handoff_stored_bytes=8388608 bytes_not_from_handoff=8388608 request_timeout_s=120 elapsed_ms=163.336 sources=[dns:0.0.1:127.0.0.1:19109]",
+            "[XrdAdaptor] full read queued handle=1 window=27 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 bytes=6585755 policy=adaptive hedge=0 backup_delay_ms=703 async=1 data_buffer=private",
+            "[XrdAdaptor] full read result handle=1 window=27 role=full-read-1 site=dns:0.0.1 server=127.0.0.1:19109 status=ok winner=yes bytes=6585755 elapsed_s=0.054 quality_ms=9.115 data_used=yes",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=0 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root backend=RDFXrdFile tree_entries=1334428 last_loaded_entry=1334427",
+            "[InputCache] file_bytes_read=187165493 file_read_calls=10 file_readahead_extra_bytes=0 observed_file_wall_s=6.16114 read_calls_per_wall_s=1.62308 read_MiB_per_wall_s=28.9711 average_read_bytes=1.87165e+07",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=64559574 cached_read_calls=2 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999801 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.652539 prefetch_wait_since_report_s=0.582397 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=867 buffer_payload_bytes=32335891",
+            "[XrdAdaptor] handoff cache satisfied request handle=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root bytes=300 (no replica request)",
+            "[XrdAdaptor] readv timing handle=2 sequence=6 demand_sequence=6 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=handoff requested_bytes=300 handoff_hit_bytes=300 handoff_stored_bytes=0 bytes_not_from_handoff=0 request_timeout_s=120 elapsed_ms=0.012 sources=[]",
+            "[XrdAdaptor] handoff cache satisfied request handle=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root bytes=387 (no replica request)",
+            "[XrdAdaptor] readv timing handle=2 sequence=7 demand_sequence=7 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=handoff requested_bytes=387 handoff_hit_bytes=387 handoff_stored_bytes=0 bytes_not_from_handoff=0 request_timeout_s=120 elapsed_ms=0.002 sources=[]",
+            "[XrdAdaptor] handoff cache satisfied request handle=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root bytes=6090 (no replica request)",
+            "[XrdAdaptor] readv timing handle=2 sequence=8 demand_sequence=8 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=handoff requested_bytes=6090 handoff_hit_bytes=6090 handoff_stored_bytes=0 bytes_not_from_handoff=0 request_timeout_s=120 elapsed_ms=0.002 sources=[]",
+            "[XrdAdaptor] handoff cache satisfied request handle=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root bytes=119070 (no replica request)",
+            "[XrdAdaptor] readv timing handle=2 sequence=9 demand_sequence=9 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=handoff requested_bytes=119070 handoff_hit_bytes=119070 handoff_stored_bytes=0 bytes_not_from_handoff=0 request_timeout_s=120 elapsed_ms=0.077 sources=[]",
+            "[XrdAdaptor] handoff cache satisfied request handle=2 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root bytes=5079824 (no replica request)",
+            "[XrdAdaptor] readv timing handle=2 sequence=10 demand_sequence=10 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root mode=read status=handoff requested_bytes=5079824 handoff_hit_bytes=5079824 handoff_stored_bytes=0 bytes_not_from_handoff=0 request_timeout_s=120 elapsed_ms=1.896 sources=[]",
+            "[InputCache] reading statistics reason=file-boundary-or-end tree=Events file_index=1 file=root://127.0.0.1:19109//events/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0005.root backend=RDFXrdFile tree_entries=36651 last_loaded_entry=36650",
+            "[InputCache] file_bytes_read=5205671 file_read_calls=5 file_readahead_extra_bytes=0 observed_file_wall_s=0.112403 read_calls_per_wall_s=44.4829 read_MiB_per_wall_s=44.1673 average_read_bytes=1.04113e+06",
+            "[InputCache] cache-lifetime snapshot (not additive per file): cached_bytes=69639398 cached_read_calls=3 uncached_bytes=0 uncached_read_calls=0 readahead_extra_bytes=0 efficiency=1 relative_efficiency=0.999614 miss_cache_efficiency=0 relative_miss_cache_efficiency=0 prefetch_wait_lifetime_s=0.652539 prefetch_wait_since_report_s=0 optimize_misses=0 cache_enabled=1 learn_entries=100 blocks_in_buffer=146 buffer_payload_bytes=5079824",
+            "[XrdAdaptor] read-traffic process=1 primary_opens=2 replica_opens=2 full_requests=32 stall_hedges=0 hedge_wins=0 replacements=0 replacement_wins=0 full_outstanding=0 peak_full_outstanding=2 full_requested_bytes=192371164 hedge_requested_bytes=0 full_completed_bytes=192371164 winning_bytes=192371164 losing_bytes=0 failed_response_bytes=0 foreground_read_calls=15 foreground_read_us=2053010 exploration_bytes=0 handoff_hit_bytes=5205671",
+            "[XrdAdaptor] site quality summary (lower quality_ms is better; errors are failed read requests)",
+            "[XrdAdaptor]   rank site quality_ms preferred blacklisted read_errors poor_files samples successful_bytes",
+            "[XrdAdaptor]      1 dns:0.0.1 9.1 yes no 0 0 32 192371164",
+            "[XrdAdaptor] site-stat origin=hepcms-rubin.umd.edu site=dns:0.0.1 quality_ms=9.114843 samples=32 read_errors=0 successful_bytes=192371164 epoch=1797197801"
+          ]
+        }
+      ]
+    }
+  ]
+}

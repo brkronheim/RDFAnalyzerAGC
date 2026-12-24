@@ -1,0 +1,78 @@
+{
+  "strict": true,
+  "range_mode": "source",
+  "jobs": [
+    {
+      "id": 0,
+      "start": 0,
+      "stop": 20000
+    },
+    {
+      "id": 1,
+      "start": 20000,
+      "stop": 36651
+    }
+  ],
+  "runs": [
+    {
+      "backend": "core",
+      "workers_requested": 2,
+      "retry_attempts": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "counts": {
+        "input": 36651,
+        "selected": 831,
+        "permutation_rows": 47004
+      },
+      "committed_partition_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "backend": "python",
+      "workers_requested": 2,
+      "retry_attempts": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "counts": {
+        "input": 36651,
+        "selected": 831,
+        "permutation_rows": 47004
+      },
+      "committed_partition_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "backend": "coffea",
+      "workers_requested": 2,
+      "retry_attempts": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "counts": {
+        "input": 36651,
+        "selected": 831,
+        "permutation_rows": 47004
+      },
+      "committed_partition_ids": [
+        0,
+        1
+      ]
+    }
+  ]
+}

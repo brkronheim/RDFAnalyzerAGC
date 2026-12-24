@@ -1,0 +1,241 @@
+{
+  "input_sha256": [
+    "ca239bdcb9485867bc4967c5f3c2183077b3c04375b8e272f4b56105f7e594e2"
+  ],
+  "input_events": 1334428,
+  "cpu": "26",
+  "executable_sha256": "612f045fcfcffa3c6b6bc9ecd2edb5ee3d3ef7a86daf65be88ac8b0e7bad655a",
+  "systematic_mode": "all",
+  "threads": 1,
+  "source_comparison_sha256": "c6683ca064d07826fed4770ba05523746433d661091bef198f61ec0ea75d7803",
+  "runs": [
+    {
+      "native_histogram_booking": "manual",
+      "initialization_s": 0.80992288,
+      "booking_s": 0.251076338,
+      "setup_s": 1.060999218,
+      "execute_s": 23.022029733,
+      "histogram_actions": 242,
+      "defined_columns_on_analysis_node": 76,
+      "event_loops": 1,
+      "cpu_s": 23.624752,
+      "peak_rss_mib": 578.91796875,
+      "wall_s": 24.25649111904204,
+      "aggregate_cpu_s": 23.773052,
+      "sampled_tree_peak_rss_mib": 579.20703125,
+      "host_cpu_observation": {
+        "requested": [
+          26
+        ],
+        "smt_siblings": {
+          "26": [
+            58
+          ]
+        },
+        "busy_percent": {
+          "26": 98.76288659793815,
+          "58": 26.330994634750308
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      },
+      "mode": "legacy-manual",
+      "trial": 0,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    },
+    {
+      "native_histogram_booking": "manual",
+      "initialization_s": 0.588605331,
+      "booking_s": 0.282437925,
+      "setup_s": 0.871043256,
+      "execute_s": 27.166782877,
+      "histogram_actions": 242,
+      "defined_columns_on_analysis_node": 76,
+      "event_loops": 1,
+      "cpu_s": 27.673249,
+      "peak_rss_mib": 586.37890625,
+      "wall_s": 28.190851410850883,
+      "aggregate_cpu_s": 27.792150999999997,
+      "sampled_tree_peak_rss_mib": 586.45703125,
+      "host_cpu_observation": {
+        "requested": [
+          26
+        ],
+        "smt_siblings": {
+          "26": [
+            58
+          ]
+        },
+        "busy_percent": {
+          "26": 99.14802981895633,
+          "58": 79.58821441249556
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      },
+      "mode": "strict-manual",
+      "trial": 0,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    },
+    {
+      "native_histogram_booking": "helper",
+      "initialization_s": 0.742642,
+      "booking_s": 0.27970901,
+      "setup_s": 1.02235101,
+      "execute_s": 30.94142842,
+      "histogram_actions": 242,
+      "defined_columns_on_analysis_node": 145,
+      "event_loops": 1,
+      "cpu_s": 31.510428,
+      "peak_rss_mib": 588.81640625,
+      "wall_s": 32.11759146489203,
+      "aggregate_cpu_s": 31.647199999999994,
+      "sampled_tree_peak_rss_mib": 589.21875,
+      "host_cpu_observation": {
+        "requested": [
+          26
+        ],
+        "smt_siblings": {
+          "26": [
+            58
+          ]
+        },
+        "busy_percent": {
+          "26": 98.97324206596141,
+          "58": 99.81308411214954
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      },
+      "mode": "strict-helper",
+      "trial": 0,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    },
+    {
+      "native_histogram_booking": "helper",
+      "initialization_s": 0.612451267,
+      "booking_s": 0.206401269,
+      "setup_s": 0.818852536,
+      "execute_s": 24.158734835,
+      "histogram_actions": 242,
+      "defined_columns_on_analysis_node": 145,
+      "event_loops": 1,
+      "cpu_s": 24.493854,
+      "peak_rss_mib": 593.2421875,
+      "wall_s": 25.139853106811643,
+      "aggregate_cpu_s": 24.610561000000004,
+      "sampled_tree_peak_rss_mib": 593.76171875,
+      "host_cpu_observation": {
+        "requested": [
+          26
+        ],
+        "smt_siblings": {
+          "26": [
+            58
+          ]
+        },
+        "busy_percent": {
+          "26": 98.44745222929936,
+          "58": 28.594185583432896
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      },
+      "mode": "strict-helper",
+      "trial": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    },
+    {
+      "native_histogram_booking": "manual",
+      "initialization_s": 0.531630077,
+      "booking_s": 0.180396295,
+      "setup_s": 0.712026372,
+      "execute_s": 26.834001073,
+      "histogram_actions": 242,
+      "defined_columns_on_analysis_node": 76,
+      "event_loops": 1,
+      "cpu_s": 27.173025,
+      "peak_rss_mib": 573.1328125,
+      "wall_s": 27.90960199944675,
+      "aggregate_cpu_s": 27.291995999999994,
+      "sampled_tree_peak_rss_mib": 573.41796875,
+      "host_cpu_observation": {
+        "requested": [
+          26
+        ],
+        "smt_siblings": {
+          "26": [
+            58
+          ]
+        },
+        "busy_percent": {
+          "26": 98.67431028305266,
+          "58": 87.38803296309567
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      },
+      "mode": "strict-manual",
+      "trial": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    },
+    {
+      "native_histogram_booking": "manual",
+      "initialization_s": 0.67143056,
+      "booking_s": 0.300348588,
+      "setup_s": 0.971779148,
+      "execute_s": 25.092140086,
+      "histogram_actions": 242,
+      "defined_columns_on_analysis_node": 76,
+      "event_loops": 1,
+      "cpu_s": 25.25283,
+      "peak_rss_mib": 572.58203125,
+      "wall_s": 26.436491390690207,
+      "aggregate_cpu_s": 25.400331000000012,
+      "sampled_tree_peak_rss_mib": 573.18359375,
+      "host_cpu_observation": {
+        "requested": [
+          26
+        ],
+        "smt_siblings": {
+          "26": [
+            58
+          ]
+        },
+        "busy_percent": {
+          "26": 96.70704012112036,
+          "58": 53.55521936459909
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      },
+      "mode": "legacy-manual",
+      "trial": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      }
+    }
+  ]
+}

@@ -1,0 +1,2295 @@
+{
+  "input_files": [
+    "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+    "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0001.root",
+    "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_50000_0000.root",
+    "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+    "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0001.root",
+    "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0002.root",
+    "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root",
+    "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_20000_0000.root",
+    "ST_tW_top_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19419_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_70000_0000.root",
+    "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0000.root",
+    "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0001.root",
+    "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0002.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0000.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0001.root",
+    "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0002.root",
+    "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0000.root",
+    "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0001.root",
+    "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0002.root",
+    "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0000.root",
+    "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0001.root",
+    "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0002.root"
+  ],
+  "cpus": [
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "results": {
+    "fresh": {
+      "wall_s": 250.5852206442505,
+      "entries": 30313827,
+      "batches": 27,
+      "observed_child_cpu_s": 1018.952029,
+      "max_sampled_worker_rss_mib": 1046.26171875,
+      "merge_and_validation_completed": true,
+      "validation": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "single_top_s_chan__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "single_top_tW__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "single_top_t_chan__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__ME_var": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__PS_var": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__scaledown": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__scaleup": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "wjets__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "jobs": [
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1337402,
+            "selected": 28191,
+            "permutation_rows": 1572444,
+            "selected/Nominal": 28191,
+            "selected/pt_scale_up": 29607,
+            "selected/pt_res_up": 28140,
+            "selected/btag_var_0_up": 28191,
+            "selected/btag_var_0_down": 28191,
+            "selected/btag_var_1_up": 28191,
+            "selected/btag_var_1_down": 28191,
+            "selected/btag_var_2_up": 28191,
+            "selected/btag_var_2_down": 28191,
+            "selected/btag_var_3_up": 28191,
+            "selected/btag_var_3_down": 28191
+          },
+          "bookkeeping": {
+            "genweight_sum": 1337402.0,
+            "genweight_sign_sum": 1337402.0
+          },
+          "wall_s": 87.47375922463834,
+          "execute_s": 87.47376054525375,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 55.210304212,
+          "rss_after_job_mib": 981.953125,
+          "peak_rss_mib": 1024.015625,
+          "compilation": {
+            "numba_compile_s": 31.84615076892078,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 229057684,
+            "read_calls": 65
+          },
+          "sample": "ttbar/nominal",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1250192,
+            "selected": 1572,
+            "permutation_rows": 67824,
+            "selected/Nominal": 1572,
+            "selected/pt_scale_up": 1678,
+            "selected/pt_res_up": 1554,
+            "selected/btag_var_0_up": 1572,
+            "selected/btag_var_0_down": 1572,
+            "selected/btag_var_1_up": 1572,
+            "selected/btag_var_1_down": 1572,
+            "selected/btag_var_2_up": 1572,
+            "selected/btag_var_2_down": 1572,
+            "selected/btag_var_3_up": 1572,
+            "selected/btag_var_3_down": 1572
+          },
+          "bookkeeping": {
+            "genweight_sum": 1250192.0,
+            "genweight_sign_sum": 1250192.0
+          },
+          "wall_s": 63.48057612031698,
+          "execute_s": 63.48057794198394,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 34.64004807,
+          "rss_after_job_mib": 989.2109375,
+          "peak_rss_mib": 1031.765625,
+          "compilation": {
+            "numba_compile_s": 30.845175564289093,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 154663503,
+            "read_calls": 63
+          },
+          "sample": "single_top_t_chan/nominal",
+          "file_ids": [
+            "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 847600,
+            "selected": 7834,
+            "permutation_rows": 401208,
+            "selected/Nominal": 7834,
+            "selected/pt_scale_up": 8327,
+            "selected/pt_res_up": 7833,
+            "selected/btag_var_0_up": 7834,
+            "selected/btag_var_0_down": 7834,
+            "selected/btag_var_1_up": 7834,
+            "selected/btag_var_1_down": 7834,
+            "selected/btag_var_2_up": 7834,
+            "selected/btag_var_2_down": 7834,
+            "selected/btag_var_3_up": 7834,
+            "selected/btag_var_3_down": 7834
+          },
+          "bookkeeping": {
+            "genweight_sum": 847600.0,
+            "genweight_sign_sum": 847600.0
+          },
+          "wall_s": 59.39763837493956,
+          "execute_s": 59.39764082245529,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 37.22241158,
+          "rss_after_job_mib": 992.55078125,
+          "peak_rss_mib": 1033.515625,
+          "compilation": {
+            "numba_compile_s": 27.057592364028096,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 126986575,
+            "read_calls": 62
+          },
+          "sample": "single_top_tW/nominal",
+          "file_ids": [
+            "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1334428,
+            "selected": 28616,
+            "permutation_rows": 1596720,
+            "selected/Nominal": 28616,
+            "selected/pt_scale_up": 29984,
+            "selected/pt_res_up": 28483,
+            "selected/btag_var_0_up": 28616,
+            "selected/btag_var_0_down": 28616,
+            "selected/btag_var_1_up": 28616,
+            "selected/btag_var_1_down": 28616,
+            "selected/btag_var_2_up": 28616,
+            "selected/btag_var_2_down": 28616,
+            "selected/btag_var_3_up": 28616,
+            "selected/btag_var_3_down": 28616
+          },
+          "bookkeeping": {
+            "genweight_sum": 1334428.0,
+            "genweight_sign_sum": 1334428.0
+          },
+          "wall_s": 87.7260438092053,
+          "execute_s": 87.72604788467288,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 56.597873566000004,
+          "rss_after_job_mib": 983.71875,
+          "peak_rss_mib": 1042.21484375,
+          "compilation": {
+            "numba_compile_s": 32.958109537139535,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 228657504,
+            "read_calls": 65
+          },
+          "sample": "ttbar/nominal",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1253316,
+            "selected": 25464,
+            "permutation_rows": 1429272,
+            "selected/Nominal": 25464
+          },
+          "bookkeeping": {
+            "genweight_sum": 1253316.0,
+            "genweight_sign_sum": 1253316.0
+          },
+          "wall_s": 62.92312427982688,
+          "execute_s": 62.92312571592629,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 34.683144336,
+          "rss_after_job_mib": 975.078125,
+          "peak_rss_mib": 1015.22265625,
+          "compilation": {
+            "numba_compile_s": 28.431369805708528,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 220947448,
+            "read_calls": 65
+          },
+          "sample": "ttbar/PS_var",
+          "file_ids": [
+            "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 878799,
+            "selected": 1492,
+            "permutation_rows": 54312,
+            "selected/Nominal": 1492,
+            "selected/pt_scale_up": 1598,
+            "selected/pt_res_up": 1484,
+            "selected/btag_var_0_up": 1492,
+            "selected/btag_var_0_down": 1492,
+            "selected/btag_var_1_up": 1492,
+            "selected/btag_var_1_down": 1492,
+            "selected/btag_var_2_up": 1492,
+            "selected/btag_var_2_down": 1492,
+            "selected/btag_var_3_up": 1492,
+            "selected/btag_var_3_down": 1492
+          },
+          "bookkeeping": {
+            "genweight_sum": 8912209.42120552,
+            "genweight_sign_sum": 554575.0
+          },
+          "wall_s": 57.34414727054536,
+          "execute_s": 57.34414862468839,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 32.184196529,
+          "rss_after_job_mib": 987.8125,
+          "peak_rss_mib": 1029.515625,
+          "compilation": {
+            "numba_compile_s": 28.68478256650269,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 108815016,
+            "read_calls": 62
+          },
+          "sample": "single_top_s_chan/nominal",
+          "file_ids": [
+            "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_50000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1297266,
+            "selected": 27302,
+            "permutation_rows": 1523952,
+            "selected/Nominal": 27302,
+            "selected/pt_scale_up": 28603,
+            "selected/pt_res_up": 27199,
+            "selected/btag_var_0_up": 27302,
+            "selected/btag_var_0_down": 27302,
+            "selected/btag_var_1_up": 27302,
+            "selected/btag_var_1_down": 27302,
+            "selected/btag_var_2_up": 27302,
+            "selected/btag_var_2_down": 27302,
+            "selected/btag_var_3_up": 27302,
+            "selected/btag_var_3_down": 27302
+          },
+          "bookkeeping": {
+            "genweight_sum": 1297266.0,
+            "genweight_sign_sum": 1297266.0
+          },
+          "wall_s": 79.42061602137983,
+          "execute_s": 79.42061774246395,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 50.942731803,
+          "rss_after_job_mib": 982.9921875,
+          "peak_rss_mib": 1024.82421875,
+          "compilation": {
+            "numba_compile_s": 33.20543392188847,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 222183339,
+            "read_calls": 65
+          },
+          "sample": "ttbar/nominal",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1257883,
+            "selected": 28256,
+            "permutation_rows": 1528440,
+            "selected/Nominal": 28256
+          },
+          "bookkeeping": {
+            "genweight_sum": 1257883.0,
+            "genweight_sign_sum": 1257883.0
+          },
+          "wall_s": 55.84026350826025,
+          "execute_s": 55.84026513248682,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 33.415545036000005,
+          "rss_after_job_mib": 966.62109375,
+          "peak_rss_mib": 1008.88671875,
+          "compilation": {
+            "numba_compile_s": 19.943340599536896,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 213842467,
+            "read_calls": 64
+          },
+          "sample": "ttbar/scaleup",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1000000,
+            "selected": 9179,
+            "permutation_rows": 450492,
+            "selected/Nominal": 9179,
+            "selected/pt_scale_up": 9717,
+            "selected/pt_res_up": 9194,
+            "selected/btag_var_0_up": 9179,
+            "selected/btag_var_0_down": 9179,
+            "selected/btag_var_1_up": 9179,
+            "selected/btag_var_1_down": 9179,
+            "selected/btag_var_2_up": 9179,
+            "selected/btag_var_2_down": 9179,
+            "selected/btag_var_3_up": 9179,
+            "selected/btag_var_3_down": 9179
+          },
+          "bookkeeping": {
+            "genweight_sum": 1000000.0,
+            "genweight_sign_sum": 1000000.0
+          },
+          "wall_s": 58.80516646616161,
+          "execute_s": 58.80516776256263,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 38.769775274000004,
+          "rss_after_job_mib": 1003.53125,
+          "peak_rss_mib": 1046.05078125,
+          "compilation": {
+            "numba_compile_s": 22.88181223720312,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 149570658,
+            "read_calls": 65
+          },
+          "sample": "single_top_tW/nominal",
+          "file_ids": [
+            "ST_tW_top_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19419_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_70000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1356800,
+            "selected": 34299,
+            "permutation_rows": 2272980,
+            "selected/Nominal": 34299
+          },
+          "bookkeeping": {
+            "genweight_sum": 920813393.890625,
+            "genweight_sign_sum": 667844.0
+          },
+          "wall_s": 67.8881316781044,
+          "execute_s": 67.88813404925168,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 39.255764039,
+          "rss_after_job_mib": 973.375,
+          "peak_rss_mib": 1013.87890625,
+          "compilation": {
+            "numba_compile_s": 32.049396300688386,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 245541665,
+            "read_calls": 65
+          },
+          "sample": "ttbar/ME_var",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1268248,
+            "selected": 24753,
+            "permutation_rows": 1418076,
+            "selected/Nominal": 24753
+          },
+          "bookkeeping": {
+            "genweight_sum": 1268248.0,
+            "genweight_sign_sum": 1268248.0
+          },
+          "wall_s": 58.016235291957855,
+          "execute_s": 58.01623636484146,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 35.358920143999995,
+          "rss_after_job_mib": 975.76171875,
+          "peak_rss_mib": 1017.52734375,
+          "compilation": {
+            "numba_compile_s": 21.236477814614773,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 218287458,
+            "read_calls": 64
+          },
+          "sample": "ttbar/scaledown",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1133764,
+            "selected": 34,
+            "permutation_rows": 1344,
+            "selected/Nominal": 34,
+            "selected/pt_scale_up": 35,
+            "selected/pt_res_up": 32,
+            "selected/btag_var_0_up": 34,
+            "selected/btag_var_0_down": 34,
+            "selected/btag_var_1_up": 34,
+            "selected/btag_var_1_down": 34,
+            "selected/btag_var_2_up": 34,
+            "selected/btag_var_2_down": 34,
+            "selected/btag_var_3_up": 34,
+            "selected/btag_var_3_down": 34,
+            "selected/scale_var_up": 34,
+            "selected/scale_var_down": 34
+          },
+          "bookkeeping": {
+            "genweight_sum": 175260466896.65625,
+            "genweight_sign_sum": 775858.0
+          },
+          "wall_s": 44.32371968217194,
+          "execute_s": 44.323721243068576,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 27.784273681000002,
+          "rss_after_job_mib": 993.50390625,
+          "peak_rss_mib": 1034.08203125,
+          "compilation": {
+            "numba_compile_s": 21.14509547688067,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 81227073,
+            "read_calls": 61
+          },
+          "sample": "wjets/nominal",
+          "file_ids": [
+            "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 632000,
+            "selected": 1078,
+            "permutation_rows": 38088,
+            "selected/Nominal": 1078,
+            "selected/pt_scale_up": 1153,
+            "selected/pt_res_up": 1067,
+            "selected/btag_var_0_up": 1078,
+            "selected/btag_var_0_down": 1078,
+            "selected/btag_var_1_up": 1078,
+            "selected/btag_var_1_down": 1078,
+            "selected/btag_var_2_up": 1078,
+            "selected/btag_var_2_down": 1078,
+            "selected/btag_var_3_up": 1078,
+            "selected/btag_var_3_down": 1078
+          },
+          "bookkeeping": {
+            "genweight_sum": 6426240.14384079,
+            "genweight_sign_sum": 399882.0
+          },
+          "wall_s": 46.26329594105482,
+          "execute_s": 46.26329845003784,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 29.638801839,
+          "rss_after_job_mib": 984.4609375,
+          "peak_rss_mib": 1025.6953125,
+          "compilation": {
+            "numba_compile_s": 27.518943943083286,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 78279930,
+            "read_calls": 61
+          },
+          "sample": "single_top_s_chan/nominal",
+          "file_ids": [
+            "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1335217,
+            "selected": 33606,
+            "permutation_rows": 2191344,
+            "selected/Nominal": 33606
+          },
+          "bookkeeping": {
+            "genweight_sum": 904390683.8945312,
+            "genweight_sign_sum": 655933.0
+          },
+          "wall_s": 66.52024438604712,
+          "execute_s": 66.52024557068944,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 37.846762805,
+          "rss_after_job_mib": 963.7734375,
+          "peak_rss_mib": 1004.2734375,
+          "compilation": {
+            "numba_compile_s": 31.40181485749781,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 241670717,
+            "read_calls": 65
+          },
+          "sample": "ttbar/ME_var",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1271000,
+            "selected": 32162,
+            "permutation_rows": 2108424,
+            "selected/Nominal": 32162
+          },
+          "bookkeeping": {
+            "genweight_sum": 861089936.0625,
+            "genweight_sign_sum": 624528.0
+          },
+          "wall_s": 59.33183284662664,
+          "execute_s": 59.331834802404046,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 38.160116609,
+          "rss_after_job_mib": 964.58984375,
+          "peak_rss_mib": 1004.3203125,
+          "compilation": {
+            "numba_compile_s": 22.195624789223075,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 230085581,
+            "read_calls": 65
+          },
+          "sample": "ttbar/ME_var",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1161093,
+            "selected": 47,
+            "permutation_rows": 1836,
+            "selected/Nominal": 47,
+            "selected/pt_scale_up": 51,
+            "selected/pt_res_up": 48,
+            "selected/btag_var_0_up": 47,
+            "selected/btag_var_0_down": 47,
+            "selected/btag_var_1_up": 47,
+            "selected/btag_var_1_down": 47,
+            "selected/btag_var_2_up": 47,
+            "selected/btag_var_2_down": 47,
+            "selected/btag_var_3_up": 47,
+            "selected/btag_var_3_down": 47,
+            "selected/scale_var_up": 47,
+            "selected/scale_var_down": 47
+          },
+          "bookkeeping": {
+            "genweight_sum": 179234592824.48438,
+            "genweight_sign_sum": 793451.0
+          },
+          "wall_s": 51.28345942310989,
+          "execute_s": 51.283460948616266,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 33.727469132,
+          "rss_after_job_mib": 998.25,
+          "peak_rss_mib": 1038.94140625,
+          "compilation": {
+            "numba_compile_s": 27.53350285254419,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 83263709,
+            "read_calls": 61
+          },
+          "sample": "wjets/nominal",
+          "file_ids": [
+            "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 151800,
+            "selected": 1403,
+            "permutation_rows": 68004,
+            "selected/Nominal": 1403,
+            "selected/pt_scale_up": 1487,
+            "selected/pt_res_up": 1410,
+            "selected/btag_var_0_up": 1403,
+            "selected/btag_var_0_down": 1403,
+            "selected/btag_var_1_up": 1403,
+            "selected/btag_var_1_down": 1403,
+            "selected/btag_var_2_up": 1403,
+            "selected/btag_var_2_down": 1403,
+            "selected/btag_var_3_up": 1403,
+            "selected/btag_var_3_down": 1403
+          },
+          "bookkeeping": {
+            "genweight_sum": 151800.0,
+            "genweight_sign_sum": 151800.0
+          },
+          "wall_s": 40.923493038862944,
+          "execute_s": 40.923494666814804,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 29.131812812,
+          "rss_after_job_mib": 990.61328125,
+          "peak_rss_mib": 1001.4140625,
+          "compilation": {
+            "numba_compile_s": 24.290139224380255,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 16087292,
+            "read_calls": 61
+          },
+          "sample": "single_top_tW/nominal",
+          "file_ids": [
+            "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_20000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1327524,
+            "selected": 27311,
+            "permutation_rows": 1520244,
+            "selected/Nominal": 27311
+          },
+          "bookkeeping": {
+            "genweight_sum": 1327524.0,
+            "genweight_sign_sum": 1327524.0
+          },
+          "wall_s": 69.24325241148472,
+          "execute_s": 69.24325367808342,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 33.713824256,
+          "rss_after_job_mib": 974.63671875,
+          "peak_rss_mib": 1014.0546875,
+          "compilation": {
+            "numba_compile_s": 31.25531968474388,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 233932815,
+            "read_calls": 65
+          },
+          "sample": "ttbar/PS_var",
+          "file_ids": [
+            "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1275926,
+            "selected": 28422,
+            "permutation_rows": 1536528,
+            "selected/Nominal": 28422
+          },
+          "bookkeeping": {
+            "genweight_sum": 1275926.0,
+            "genweight_sign_sum": 1275926.0
+          },
+          "wall_s": 52.671354215592146,
+          "execute_s": 52.67135622911155,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 33.037302686000004,
+          "rss_after_job_mib": 984.41796875,
+          "peak_rss_mib": 1026.3046875,
+          "compilation": {
+            "numba_compile_s": 18.565587429329753,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 216773023,
+            "read_calls": 64
+          },
+          "sample": "ttbar/scaleup",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1178640,
+            "selected": 1480,
+            "permutation_rows": 60720,
+            "selected/Nominal": 1480,
+            "selected/pt_scale_up": 1585,
+            "selected/pt_res_up": 1488,
+            "selected/btag_var_0_up": 1480,
+            "selected/btag_var_0_down": 1480,
+            "selected/btag_var_1_up": 1480,
+            "selected/btag_var_1_down": 1480,
+            "selected/btag_var_2_up": 1480,
+            "selected/btag_var_2_down": 1480,
+            "selected/btag_var_3_up": 1480,
+            "selected/btag_var_3_down": 1480
+          },
+          "bookkeeping": {
+            "genweight_sum": 1178640.0,
+            "genweight_sign_sum": 1178640.0
+          },
+          "wall_s": 57.01971269026399,
+          "execute_s": 57.01971386745572,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 34.810717690000004,
+          "rss_after_job_mib": 991.40625,
+          "peak_rss_mib": 1031.2578125,
+          "compilation": {
+            "numba_compile_s": 27.68818120099604,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 145768744,
+            "read_calls": 63
+          },
+          "sample": "single_top_t_chan/nominal",
+          "file_ids": [
+            "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 139200,
+            "selected": 260,
+            "permutation_rows": 9768,
+            "selected/Nominal": 260,
+            "selected/pt_scale_up": 276,
+            "selected/pt_res_up": 263,
+            "selected/btag_var_0_up": 260,
+            "selected/btag_var_0_down": 260,
+            "selected/btag_var_1_up": 260,
+            "selected/btag_var_1_down": 260,
+            "selected/btag_var_2_up": 260,
+            "selected/btag_var_2_down": 260,
+            "selected/btag_var_3_up": 260,
+            "selected/btag_var_3_down": 260
+          },
+          "bookkeeping": {
+            "genweight_sum": 1408726.1017227173,
+            "genweight_sign_sum": 87660.0
+          },
+          "wall_s": 41.51440253481269,
+          "execute_s": 41.51440434344113,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 28.358712705000002,
+          "rss_after_job_mib": 982.99609375,
+          "peak_rss_mib": 993.47265625,
+          "compilation": {
+            "numba_compile_s": 27.14622275531292,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 12119333,
+            "read_calls": 61
+          },
+          "sample": "single_top_s_chan/nominal",
+          "file_ids": [
+            "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1310232,
+            "selected": 26831,
+            "permutation_rows": 1490964,
+            "selected/Nominal": 26831
+          },
+          "bookkeeping": {
+            "genweight_sum": 1310232.0,
+            "genweight_sign_sum": 1310232.0
+          },
+          "wall_s": 65.24603345431387,
+          "execute_s": 65.24603469483554,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 35.278549593,
+          "rss_after_job_mib": 978.94921875,
+          "peak_rss_mib": 1021.0859375,
+          "compilation": {
+            "numba_compile_s": 32.06911380216479,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 231023478,
+            "read_calls": 66
+          },
+          "sample": "ttbar/PS_var",
+          "file_ids": [
+            "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1278695,
+            "selected": 28469,
+            "permutation_rows": 1534884,
+            "selected/Nominal": 28469
+          },
+          "bookkeeping": {
+            "genweight_sum": 1278695.0,
+            "genweight_sign_sum": 1278695.0
+          },
+          "wall_s": 59.69558969698846,
+          "execute_s": 59.69559127278626,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 35.578444184,
+          "rss_after_job_mib": 975.8984375,
+          "peak_rss_mib": 1017.1875,
+          "compilation": {
+            "numba_compile_s": 22.930551778525114,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 217345452,
+            "read_calls": 64
+          },
+          "sample": "ttbar/scaleup",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1209140,
+            "selected": 1488,
+            "permutation_rows": 61992,
+            "selected/Nominal": 1488,
+            "selected/pt_scale_up": 1604,
+            "selected/pt_res_up": 1503,
+            "selected/btag_var_0_up": 1488,
+            "selected/btag_var_0_down": 1488,
+            "selected/btag_var_1_up": 1488,
+            "selected/btag_var_1_down": 1488,
+            "selected/btag_var_2_up": 1488,
+            "selected/btag_var_2_down": 1488,
+            "selected/btag_var_3_up": 1488,
+            "selected/btag_var_3_down": 1488
+          },
+          "bookkeeping": {
+            "genweight_sum": 1209140.0,
+            "genweight_sign_sum": 1209140.0
+          },
+          "wall_s": 55.79565721005201,
+          "execute_s": 55.79565929993987,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 32.072060189000005,
+          "rss_after_job_mib": 991.25390625,
+          "peak_rss_mib": 1030.96875,
+          "compilation": {
+            "numba_compile_s": 25.524405458942056,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 149616768,
+            "read_calls": 63
+          },
+          "sample": "single_top_t_chan/nominal",
+          "file_ids": [
+            "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1291291,
+            "selected": 25386,
+            "permutation_rows": 1457328,
+            "selected/Nominal": 25386
+          },
+          "bookkeeping": {
+            "genweight_sum": 1291291.0,
+            "genweight_sign_sum": 1291291.0
+          },
+          "wall_s": 66.50494514405727,
+          "execute_s": 66.50494675710797,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 34.203094828,
+          "rss_after_job_mib": 969.421875,
+          "peak_rss_mib": 1010.3359375,
+          "compilation": {
+            "numba_compile_s": 31.927787646651268,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 222322586,
+            "read_calls": 65
+          },
+          "sample": "ttbar/scaledown",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1287295,
+            "selected": 25073,
+            "permutation_rows": 1443756,
+            "selected/Nominal": 25073
+          },
+          "bookkeeping": {
+            "genweight_sum": 1287295.0,
+            "genweight_sign_sum": 1287295.0
+          },
+          "wall_s": 59.53752136416733,
+          "execute_s": 59.53752244077623,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 33.2949507,
+          "rss_after_job_mib": 975.76171875,
+          "peak_rss_mib": 1017.36328125,
+          "compilation": {
+            "numba_compile_s": 20.46956142783165,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 221596038,
+            "read_calls": 65
+          },
+          "sample": "ttbar/scaledown",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1249076,
+            "selected": 48,
+            "permutation_rows": 2256,
+            "selected/Nominal": 48,
+            "selected/pt_scale_up": 52,
+            "selected/pt_res_up": 45,
+            "selected/btag_var_0_up": 48,
+            "selected/btag_var_0_down": 48,
+            "selected/btag_var_1_up": 48,
+            "selected/btag_var_1_down": 48,
+            "selected/btag_var_2_up": 48,
+            "selected/btag_var_2_down": 48,
+            "selected/btag_var_3_up": 48,
+            "selected/btag_var_3_down": 48,
+            "selected/scale_var_up": 48,
+            "selected/scale_var_down": 48
+          },
+          "bookkeeping": {
+            "genweight_sum": 193172834859.65625,
+            "genweight_sign_sum": 855154.0
+          },
+          "wall_s": 52.40068391337991,
+          "execute_s": 52.4006852414459,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 34.251595843000004,
+          "rss_after_job_mib": 998.76171875,
+          "peak_rss_mib": 1039.3125,
+          "compilation": {
+            "numba_compile_s": 26.48074926249683,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 89443768,
+            "read_calls": 62
+          },
+          "sample": "wjets/nominal",
+          "file_ids": [
+            "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0000.root"
+          ]
+        }
+      ]
+    },
+    "persistent": {
+      "wall_s": 158.1549473721534,
+      "entries": 30313827,
+      "batches": 8,
+      "observed_child_cpu_s": 589.112694,
+      "max_sampled_worker_rss_mib": 1987.4609375,
+      "merge_and_validation_completed": true,
+      "validation": {
+        "equal": true,
+        "reconstruction_and_counts_equal": true,
+        "per_sample": {
+          "single_top_s_chan__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "single_top_tW__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "single_top_t_chan__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__ME_var": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__PS_var": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__scaledown": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "ttbar__scaleup": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          },
+          "wjets__nominal": {
+            "equal": true,
+            "differences": [],
+            "rtol": 1e-10,
+            "atol": 1e-08,
+            "reconstruction_and_counts_equal": true
+          }
+        }
+      },
+      "jobs": [
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1337402,
+            "selected": 28191,
+            "permutation_rows": 1572444,
+            "selected/Nominal": 28191,
+            "selected/pt_scale_up": 29607,
+            "selected/pt_res_up": 28140,
+            "selected/btag_var_0_up": 28191,
+            "selected/btag_var_0_down": 28191,
+            "selected/btag_var_1_up": 28191,
+            "selected/btag_var_1_down": 28191,
+            "selected/btag_var_2_up": 28191,
+            "selected/btag_var_2_down": 28191,
+            "selected/btag_var_3_up": 28191,
+            "selected/btag_var_3_down": 28191
+          },
+          "bookkeeping": {
+            "genweight_sum": 1337402.0,
+            "genweight_sign_sum": 1337402.0
+          },
+          "wall_s": 84.51325148530304,
+          "execute_s": 84.51325283758342,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 57.108854472,
+          "rss_after_job_mib": 999.33984375,
+          "peak_rss_mib": 1041.8046875,
+          "compilation": {
+            "numba_compile_s": 30.974841410294175,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 229059000,
+            "read_calls": 70
+          },
+          "sample": "ttbar/nominal",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1250192,
+            "selected": 1572,
+            "permutation_rows": 67824,
+            "selected/Nominal": 1572,
+            "selected/pt_scale_up": 1678,
+            "selected/pt_res_up": 1554,
+            "selected/btag_var_0_up": 1572,
+            "selected/btag_var_0_down": 1572,
+            "selected/btag_var_1_up": 1572,
+            "selected/btag_var_1_down": 1572,
+            "selected/btag_var_2_up": 1572,
+            "selected/btag_var_2_down": 1572,
+            "selected/btag_var_3_up": 1572,
+            "selected/btag_var_3_down": 1572
+          },
+          "bookkeeping": {
+            "genweight_sum": 1250192.0,
+            "genweight_sign_sum": 1250192.0
+          },
+          "wall_s": 25.039033114910126,
+          "execute_s": 25.039033845067024,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 10.221267094999995,
+          "rss_after_job_mib": 1000.48046875,
+          "peak_rss_mib": 1043.0859375,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 154625807,
+            "read_calls": 13
+          },
+          "sample": "single_top_t_chan/nominal",
+          "file_ids": [
+            "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 847600,
+            "selected": 7834,
+            "permutation_rows": 401208,
+            "selected/Nominal": 7834,
+            "selected/pt_scale_up": 8327,
+            "selected/pt_res_up": 7833,
+            "selected/btag_var_0_up": 7834,
+            "selected/btag_var_0_down": 7834,
+            "selected/btag_var_1_up": 7834,
+            "selected/btag_var_1_down": 7834,
+            "selected/btag_var_2_up": 7834,
+            "selected/btag_var_2_down": 7834,
+            "selected/btag_var_3_up": 7834,
+            "selected/btag_var_3_down": 7834
+          },
+          "bookkeeping": {
+            "genweight_sum": 847600.0,
+            "genweight_sign_sum": 847600.0
+          },
+          "wall_s": 24.77665181271732,
+          "execute_s": 24.77665246836841,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.182096087999994,
+          "rss_after_job_mib": 991.1328125,
+          "peak_rss_mib": 1043.0859375,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 126948863,
+            "read_calls": 12
+          },
+          "sample": "single_top_tW/nominal",
+          "file_ids": [
+            "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1334428,
+            "selected": 28616,
+            "permutation_rows": 1596720,
+            "selected/Nominal": 28616,
+            "selected/pt_scale_up": 29984,
+            "selected/pt_res_up": 28483,
+            "selected/btag_var_0_up": 28616,
+            "selected/btag_var_0_down": 28616,
+            "selected/btag_var_1_up": 28616,
+            "selected/btag_var_1_down": 28616,
+            "selected/btag_var_2_up": 28616,
+            "selected/btag_var_2_down": 28616,
+            "selected/btag_var_3_up": 28616,
+            "selected/btag_var_3_down": 28616
+          },
+          "bookkeeping": {
+            "genweight_sum": 1334428.0,
+            "genweight_sign_sum": 1334428.0
+          },
+          "wall_s": 84.72307125106454,
+          "execute_s": 84.7230724748224,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 57.308456654,
+          "rss_after_job_mib": 993.0625,
+          "peak_rss_mib": 1034.6953125,
+          "compilation": {
+            "numba_compile_s": 33.5509059112519,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 228658820,
+            "read_calls": 70
+          },
+          "sample": "ttbar/nominal",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1253316,
+            "selected": 25464,
+            "permutation_rows": 1429272,
+            "selected/Nominal": 25464
+          },
+          "bookkeeping": {
+            "genweight_sum": 1253316.0,
+            "genweight_sign_sum": 1253316.0
+          },
+          "wall_s": 28.292085465043783,
+          "execute_s": 28.29208641126752,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.201563965000005,
+          "rss_after_job_mib": 994.07421875,
+          "peak_rss_mib": 1034.6953125,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 220909700,
+            "read_calls": 15
+          },
+          "sample": "ttbar/PS_var",
+          "file_ids": [
+            "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 878799,
+            "selected": 1492,
+            "permutation_rows": 54312,
+            "selected/Nominal": 1492,
+            "selected/pt_scale_up": 1598,
+            "selected/pt_res_up": 1484,
+            "selected/btag_var_0_up": 1492,
+            "selected/btag_var_0_down": 1492,
+            "selected/btag_var_1_up": 1492,
+            "selected/btag_var_1_down": 1492,
+            "selected/btag_var_2_up": 1492,
+            "selected/btag_var_2_down": 1492,
+            "selected/btag_var_3_up": 1492,
+            "selected/btag_var_3_down": 1492
+          },
+          "bookkeeping": {
+            "genweight_sum": 8912209.42120552,
+            "genweight_sign_sum": 554575.0
+          },
+          "wall_s": 16.82691297121346,
+          "execute_s": 16.8269135504961,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 6.703077010999991,
+          "rss_after_job_mib": 994.4765625,
+          "peak_rss_mib": 1036.109375,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 108777320,
+            "read_calls": 12
+          },
+          "sample": "single_top_s_chan/nominal",
+          "file_ids": [
+            "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_50000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1297266,
+            "selected": 27302,
+            "permutation_rows": 1523952,
+            "selected/Nominal": 27302,
+            "selected/pt_scale_up": 28603,
+            "selected/pt_res_up": 27199,
+            "selected/btag_var_0_up": 27302,
+            "selected/btag_var_0_down": 27302,
+            "selected/btag_var_1_up": 27302,
+            "selected/btag_var_1_down": 27302,
+            "selected/btag_var_2_up": 27302,
+            "selected/btag_var_2_down": 27302,
+            "selected/btag_var_3_up": 27302,
+            "selected/btag_var_3_down": 27302
+          },
+          "bookkeeping": {
+            "genweight_sum": 1297266.0,
+            "genweight_sign_sum": 1297266.0
+          },
+          "wall_s": 88.61468687653542,
+          "execute_s": 88.61468867585063,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 55.825919223,
+          "rss_after_job_mib": 988.5234375,
+          "peak_rss_mib": 1030.2265625,
+          "compilation": {
+            "numba_compile_s": 32.395259119570255,
+            "numba_kernels_compiled": 10,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 222184655,
+            "read_calls": 70
+          },
+          "sample": "ttbar/nominal",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1257883,
+            "selected": 28256,
+            "permutation_rows": 1528440,
+            "selected/Nominal": 28256
+          },
+          "bookkeeping": {
+            "genweight_sum": 1257883.0,
+            "genweight_sign_sum": 1257883.0
+          },
+          "wall_s": 28.67267189361155,
+          "execute_s": 28.67267250083387,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.529568662999992,
+          "rss_after_job_mib": 989.51171875,
+          "peak_rss_mib": 1031.515625,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 213804723,
+            "read_calls": 14
+          },
+          "sample": "ttbar/scaleup",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1000000,
+            "selected": 9179,
+            "permutation_rows": 450492,
+            "selected/Nominal": 9179,
+            "selected/pt_scale_up": 9717,
+            "selected/pt_res_up": 9194,
+            "selected/btag_var_0_up": 9179,
+            "selected/btag_var_0_down": 9179,
+            "selected/btag_var_1_up": 9179,
+            "selected/btag_var_1_down": 9179,
+            "selected/btag_var_2_up": 9179,
+            "selected/btag_var_2_down": 9179,
+            "selected/btag_var_3_up": 9179,
+            "selected/btag_var_3_down": 9179
+          },
+          "bookkeeping": {
+            "genweight_sum": 1000000.0,
+            "genweight_sign_sum": 1000000.0
+          },
+          "wall_s": 30.938218308612704,
+          "execute_s": 30.938218887895346,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 15.744887261000002,
+          "rss_after_job_mib": 989.92578125,
+          "peak_rss_mib": 1031.515625,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 149532946,
+            "read_calls": 15
+          },
+          "sample": "single_top_tW/nominal",
+          "file_ids": [
+            "ST_tW_top_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19419_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_70000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1356800,
+            "selected": 34299,
+            "permutation_rows": 2272980,
+            "selected/Nominal": 34299
+          },
+          "bookkeeping": {
+            "genweight_sum": 920813393.890625,
+            "genweight_sign_sum": 667844.0
+          },
+          "wall_s": 73.59854114986956,
+          "execute_s": 73.59854257851839,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 39.286096432,
+          "rss_after_job_mib": 978.0,
+          "peak_rss_mib": 1018.75390625,
+          "compilation": {
+            "numba_compile_s": 30.311798164620996,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 245542977,
+            "read_calls": 70
+          },
+          "sample": "ttbar/ME_var",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1268248,
+            "selected": 24753,
+            "permutation_rows": 1418076,
+            "selected/Nominal": 24753
+          },
+          "bookkeeping": {
+            "genweight_sum": 1268248.0,
+            "genweight_sign_sum": 1268248.0
+          },
+          "wall_s": 35.07962879911065,
+          "execute_s": 35.079629661515355,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.625038422000003,
+          "rss_after_job_mib": 978.640625,
+          "peak_rss_mib": 1020.48046875,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 218249722,
+            "read_calls": 14
+          },
+          "sample": "ttbar/scaledown",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1133764,
+            "selected": 34,
+            "permutation_rows": 1344,
+            "selected/Nominal": 34,
+            "selected/pt_scale_up": 35,
+            "selected/pt_res_up": 32,
+            "selected/btag_var_0_up": 34,
+            "selected/btag_var_0_down": 34,
+            "selected/btag_var_1_up": 34,
+            "selected/btag_var_1_down": 34,
+            "selected/btag_var_2_up": 34,
+            "selected/btag_var_2_down": 34,
+            "selected/btag_var_3_up": 34,
+            "selected/btag_var_3_down": 34,
+            "selected/scale_var_up": 34,
+            "selected/scale_var_down": 34
+          },
+          "bookkeeping": {
+            "genweight_sum": 175260466896.65625,
+            "genweight_sign_sum": 775858.0
+          },
+          "wall_s": 21.633208809420466,
+          "execute_s": 21.63320946507156,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 12.157917239999996,
+          "rss_after_job_mib": 984.72265625,
+          "peak_rss_mib": 1025.3125,
+          "compilation": {
+            "numba_compile_s": 2.472726710140705,
+            "numba_kernels_compiled": 3,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 81189329,
+            "read_calls": 11
+          },
+          "sample": "wjets/nominal",
+          "file_ids": [
+            "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 632000,
+            "selected": 1078,
+            "permutation_rows": 38088,
+            "selected/Nominal": 1078,
+            "selected/pt_scale_up": 1153,
+            "selected/pt_res_up": 1067,
+            "selected/btag_var_0_up": 1078,
+            "selected/btag_var_0_down": 1078,
+            "selected/btag_var_1_up": 1078,
+            "selected/btag_var_1_down": 1078,
+            "selected/btag_var_2_up": 1078,
+            "selected/btag_var_2_down": 1078,
+            "selected/btag_var_3_up": 1078,
+            "selected/btag_var_3_down": 1078
+          },
+          "bookkeeping": {
+            "genweight_sum": 6426240.14384079,
+            "genweight_sign_sum": 399882.0
+          },
+          "wall_s": 13.119967458769679,
+          "execute_s": 13.119968207553029,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 5.842714459000007,
+          "rss_after_job_mib": 985.40625,
+          "peak_rss_mib": 1027.80078125,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 78242234,
+            "read_calls": 11
+          },
+          "sample": "single_top_s_chan/nominal",
+          "file_ids": [
+            "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1335217,
+            "selected": 33606,
+            "permutation_rows": 2191344,
+            "selected/Nominal": 33606
+          },
+          "bookkeeping": {
+            "genweight_sum": 904390683.8945312,
+            "genweight_sign_sum": 655933.0
+          },
+          "wall_s": 74.87770262360573,
+          "execute_s": 74.87770433723927,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 38.979972757,
+          "rss_after_job_mib": 974.71875,
+          "peak_rss_mib": 1015.13671875,
+          "compilation": {
+            "numba_compile_s": 30.41978113166988,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 241672029,
+            "read_calls": 70
+          },
+          "sample": "ttbar/ME_var",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1271000,
+            "selected": 32162,
+            "permutation_rows": 2108424,
+            "selected/Nominal": 32162
+          },
+          "bookkeeping": {
+            "genweight_sum": 861089936.0625,
+            "genweight_sign_sum": 624528.0
+          },
+          "wall_s": 33.024996073916554,
+          "execute_s": 33.02499702386558,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 16.457865284,
+          "rss_after_job_mib": 975.296875,
+          "peak_rss_mib": 1015.3203125,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 230047833,
+            "read_calls": 15
+          },
+          "sample": "ttbar/ME_var",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8/cmsopendata2015_ttbar_19978_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1_60000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1161093,
+            "selected": 47,
+            "permutation_rows": 1836,
+            "selected/Nominal": 47,
+            "selected/pt_scale_up": 51,
+            "selected/pt_res_up": 48,
+            "selected/btag_var_0_up": 47,
+            "selected/btag_var_0_down": 47,
+            "selected/btag_var_1_up": 47,
+            "selected/btag_var_1_down": 47,
+            "selected/btag_var_2_up": 47,
+            "selected/btag_var_2_down": 47,
+            "selected/btag_var_3_up": 47,
+            "selected/btag_var_3_down": 47,
+            "selected/scale_var_up": 47,
+            "selected/scale_var_down": 47
+          },
+          "bookkeeping": {
+            "genweight_sum": 179234592824.48438,
+            "genweight_sign_sum": 793451.0
+          },
+          "wall_s": 22.11890727095306,
+          "execute_s": 22.11890814639628,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 12.254394635000004,
+          "rss_after_job_mib": 985.96484375,
+          "peak_rss_mib": 1026.38671875,
+          "compilation": {
+            "numba_compile_s": 2.401200281456113,
+            "numba_kernels_compiled": 3,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 83225965,
+            "read_calls": 11
+          },
+          "sample": "wjets/nominal",
+          "file_ids": [
+            "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 151800,
+            "selected": 1403,
+            "permutation_rows": 68004,
+            "selected/Nominal": 1403,
+            "selected/pt_scale_up": 1487,
+            "selected/pt_res_up": 1410,
+            "selected/btag_var_0_up": 1403,
+            "selected/btag_var_0_down": 1403,
+            "selected/btag_var_1_up": 1403,
+            "selected/btag_var_1_down": 1403,
+            "selected/btag_var_2_up": 1403,
+            "selected/btag_var_2_down": 1403,
+            "selected/btag_var_3_up": 1403,
+            "selected/btag_var_3_down": 1403
+          },
+          "bookkeeping": {
+            "genweight_sum": 151800.0,
+            "genweight_sign_sum": 151800.0
+          },
+          "wall_s": 8.606644282117486,
+          "execute_s": 8.606644744053483,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 4.269911965999995,
+          "rss_after_job_mib": 987.3125,
+          "peak_rss_mib": 1026.38671875,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 16049580,
+            "read_calls": 11
+          },
+          "sample": "single_top_tW/nominal",
+          "file_ids": [
+            "ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_tW_19412_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_20000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1327524,
+            "selected": 27311,
+            "permutation_rows": 1520244,
+            "selected/Nominal": 27311
+          },
+          "bookkeeping": {
+            "genweight_sum": 1327524.0,
+            "genweight_sign_sum": 1327524.0
+          },
+          "wall_s": 69.03745848499238,
+          "execute_s": 69.03745986893773,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 36.871985823,
+          "rss_after_job_mib": 966.140625,
+          "peak_rss_mib": 1006.12890625,
+          "compilation": {
+            "numba_compile_s": 31.02617856860161,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 233934127,
+            "read_calls": 70
+          },
+          "sample": "ttbar/PS_var",
+          "file_ids": [
+            "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1275926,
+            "selected": 28422,
+            "permutation_rows": 1536528,
+            "selected/Nominal": 28422
+          },
+          "bookkeeping": {
+            "genweight_sum": 1275926.0,
+            "genweight_sign_sum": 1275926.0
+          },
+          "wall_s": 31.251224473118782,
+          "execute_s": 31.25122532248497,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.871887408,
+          "rss_after_job_mib": 966.87890625,
+          "peak_rss_mib": 1008.94921875,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 216735279,
+            "read_calls": 14
+          },
+          "sample": "ttbar/scaleup",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1178640,
+            "selected": 1480,
+            "permutation_rows": 60720,
+            "selected/Nominal": 1480,
+            "selected/pt_scale_up": 1585,
+            "selected/pt_res_up": 1488,
+            "selected/btag_var_0_up": 1480,
+            "selected/btag_var_0_down": 1480,
+            "selected/btag_var_1_up": 1480,
+            "selected/btag_var_1_down": 1480,
+            "selected/btag_var_2_up": 1480,
+            "selected/btag_var_2_down": 1480,
+            "selected/btag_var_3_up": 1480,
+            "selected/btag_var_3_down": 1480
+          },
+          "bookkeeping": {
+            "genweight_sum": 1178640.0,
+            "genweight_sign_sum": 1178640.0
+          },
+          "wall_s": 27.45427256077528,
+          "execute_s": 27.45427319407463,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 12.956194779999997,
+          "rss_after_job_mib": 986.3359375,
+          "peak_rss_mib": 1025.97265625,
+          "compilation": {
+            "numba_compile_s": 2.3585621993988752,
+            "numba_kernels_compiled": 3,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 145731048,
+            "read_calls": 13
+          },
+          "sample": "single_top_t_chan/nominal",
+          "file_ids": [
+            "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 139200,
+            "selected": 260,
+            "permutation_rows": 9768,
+            "selected/Nominal": 260,
+            "selected/pt_scale_up": 276,
+            "selected/pt_res_up": 263,
+            "selected/btag_var_0_up": 260,
+            "selected/btag_var_0_down": 260,
+            "selected/btag_var_1_up": 260,
+            "selected/btag_var_1_down": 260,
+            "selected/btag_var_2_up": 260,
+            "selected/btag_var_2_down": 260,
+            "selected/btag_var_3_up": 260,
+            "selected/btag_var_3_down": 260
+          },
+          "bookkeeping": {
+            "genweight_sum": 1408726.1017227173,
+            "genweight_sign_sum": 87660.0
+          },
+          "wall_s": 8.018156899139285,
+          "execute_s": 8.018157383427024,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 2.725889750999997,
+          "rss_after_job_mib": 987.09375,
+          "peak_rss_mib": 1025.97265625,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 10
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 12081637,
+            "read_calls": 11
+          },
+          "sample": "single_top_s_chan/nominal",
+          "file_ids": [
+            "ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8/cmsopendata2015_single_top_s_chan_19394_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1310232,
+            "selected": 26831,
+            "permutation_rows": 1490964,
+            "selected/Nominal": 26831
+          },
+          "bookkeeping": {
+            "genweight_sum": 1310232.0,
+            "genweight_sign_sum": 1310232.0
+          },
+          "wall_s": 68.7439807727933,
+          "execute_s": 68.74398226290941,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 36.468696949000005,
+          "rss_after_job_mib": 975.33984375,
+          "peak_rss_mib": 1017.82421875,
+          "compilation": {
+            "numba_compile_s": 30.83805425837636,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 231024790,
+            "read_calls": 71
+          },
+          "sample": "ttbar/PS_var",
+          "file_ids": [
+            "TT_TuneEE5C_13TeV-powheg-herwigpp/cmsopendata2015_ttbar_19999_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_10000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1278695,
+            "selected": 28469,
+            "permutation_rows": 1534884,
+            "selected/Nominal": 28469
+          },
+          "bookkeeping": {
+            "genweight_sum": 1278695.0,
+            "genweight_sign_sum": 1278695.0
+          },
+          "wall_s": 33.10444371961057,
+          "execute_s": 33.10444430448115,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.426695394999996,
+          "rss_after_job_mib": 976.26171875,
+          "peak_rss_mib": 1017.84375,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 217307708,
+            "read_calls": 14
+          },
+          "sample": "ttbar/scaleup",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8/cmsopendata2015_ttbar_19985_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_10000_0000.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1209140,
+            "selected": 1488,
+            "permutation_rows": 61992,
+            "selected/Nominal": 1488,
+            "selected/pt_scale_up": 1604,
+            "selected/pt_res_up": 1503,
+            "selected/btag_var_0_up": 1488,
+            "selected/btag_var_0_down": 1488,
+            "selected/btag_var_1_up": 1488,
+            "selected/btag_var_1_down": 1488,
+            "selected/btag_var_2_up": 1488,
+            "selected/btag_var_2_down": 1488,
+            "selected/btag_var_3_up": 1488,
+            "selected/btag_var_3_down": 1488
+          },
+          "bookkeeping": {
+            "genweight_sum": 1209140.0,
+            "genweight_sign_sum": 1209140.0
+          },
+          "wall_s": 28.07111112587154,
+          "execute_s": 28.071111723780632,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.482556422999991,
+          "rss_after_job_mib": 988.015625,
+          "peak_rss_mib": 1029.11328125,
+          "compilation": {
+            "numba_compile_s": 2.376919073984027,
+            "numba_kernels_compiled": 3,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 149579072,
+            "read_calls": 13
+          },
+          "sample": "single_top_t_chan/nominal",
+          "file_ids": [
+            "ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1/cmsopendata2015_single_top_t_chan_19408_PU25nsData2015v1_76X_mcRun2_asymptotic_v12-v1_00000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1291291,
+            "selected": 25386,
+            "permutation_rows": 1457328,
+            "selected/Nominal": 25386
+          },
+          "bookkeeping": {
+            "genweight_sum": 1291291.0,
+            "genweight_sign_sum": 1291291.0
+          },
+          "wall_s": 68.4011737909168,
+          "execute_s": 68.40117545798421,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 33.821765815,
+          "rss_after_job_mib": 962.94140625,
+          "peak_rss_mib": 1004.03515625,
+          "compilation": {
+            "numba_compile_s": 29.340206064283848,
+            "numba_kernels_compiled": 7,
+            "numba_cache_hits": 0
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 222323910,
+            "read_calls": 70
+          },
+          "sample": "ttbar/scaledown",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0002.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1287295,
+            "selected": 25073,
+            "permutation_rows": 1443756,
+            "selected/Nominal": 25073
+          },
+          "bookkeeping": {
+            "genweight_sum": 1287295.0,
+            "genweight_sign_sum": 1287295.0
+          },
+          "wall_s": 32.22742804698646,
+          "execute_s": 32.2274289354682,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 13.290358615999999,
+          "rss_after_job_mib": 966.91796875,
+          "peak_rss_mib": 1008.77734375,
+          "compilation": {
+            "numba_compile_s": 0.0,
+            "numba_kernels_compiled": 0,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 221558302,
+            "read_calls": 15
+          },
+          "sample": "ttbar/scaledown",
+          "file_ids": [
+            "TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8/cmsopendata2015_ttbar_19983_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0001.root"
+          ]
+        },
+        {
+          "backend": "python",
+          "counts": {
+            "input": 1249076,
+            "selected": 48,
+            "permutation_rows": 2256,
+            "selected/Nominal": 48,
+            "selected/pt_scale_up": 52,
+            "selected/pt_res_up": 45,
+            "selected/btag_var_0_up": 48,
+            "selected/btag_var_0_down": 48,
+            "selected/btag_var_1_up": 48,
+            "selected/btag_var_1_down": 48,
+            "selected/btag_var_2_up": 48,
+            "selected/btag_var_2_down": 48,
+            "selected/btag_var_3_up": 48,
+            "selected/btag_var_3_down": 48,
+            "selected/scale_var_up": 48,
+            "selected/scale_var_down": 48
+          },
+          "bookkeeping": {
+            "genweight_sum": 193172834859.65625,
+            "genweight_sign_sum": 855154.0
+          },
+          "wall_s": 25.481163563206792,
+          "execute_s": 25.481164325028658,
+          "setup_s": 0.0,
+          "aggregate_cpu_s": 12.934593909999997,
+          "rss_after_job_mib": 985.36328125,
+          "peak_rss_mib": 1025.91796875,
+          "compilation": {
+            "numba_compile_s": 2.384763676673174,
+            "numba_kernels_compiled": 3,
+            "numba_cache_hits": 7
+          },
+          "event_loops": 1,
+          "root_io": {
+            "bytes_read": 89406024,
+            "read_calls": 12
+          },
+          "sample": "wjets/nominal",
+          "file_ids": [
+            "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20547_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext2-v1_10000_0000.root"
+          ]
+        }
+      ]
+    }
+  }
+}

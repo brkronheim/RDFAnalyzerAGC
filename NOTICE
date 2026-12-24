@@ -34,3 +34,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+The CMS task uses the IRIS-HEP NanoAOD conversion of the 2015 CMS Open Data
+samples. See the pinned dataset inventory and the CMS Open Data guide:
+https://opendata.cern/docs/cms-getting-started-2015
+
+The ATLAS workflow uses the four-lepton collection from the ATLAS 2020
+educational Open Data release:
+https://opendata.cern.ch/record/atlas-15005
+
+The published comparison executes these independently fetched MIT-licensed sources:
+  ROOT project Analysis Grand Challenge, ee7946440d27a730d67a366ee495ca5c0735a57e
+  https://github.com/root-project/analysis-grand-challenge
+  IRIS-HEP calver Coffea AGC demo, 803e59b29785097f943e4320b52973c9142c64ba
+  https://github.com/iris-hep/calver-coffea-agc-demo
+The benchmark drivers verify source pins and supply runtime configuration and
+measurement hooks. Consult each source checkout for its license and notices.
+
+The input manifests refer to the public dataset hosts. ROOT files, prepared
+models and framework runtime packages are fetched separately.

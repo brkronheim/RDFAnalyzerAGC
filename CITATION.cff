@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: Cite this implementation alongside the IRIS-HEP Analysis Grand Challenge specification and the relevant data and software.
+title: Analysis Grand Challenge with RDFAnalyzerCore
+type: software
+authors:
+  - family-names: Kronheim
+    given-names: Braden
+license: MIT
+references:
+  - type: conference-paper
+    title: The IRIS-HEP Analysis Grand Challenge
+    doi: 10.22323/1.414.0235
+    authors:
+      - family-names: Held
+        given-names: Alexander
+  - type: conference-paper
+    title: Physics analysis for the HL-LHC. Concepts and pipelines in practice with the Analysis Grand Challenge
+    doi: 10.1051/epjconf/202429506016
+    authors:
+      - family-names: Held
+        given-names: Alexander
+  - type: software
+    title: IRIS-HEP Analysis Grand Challenge
+    version: 2.0.0
+    repository-code: https://github.com/iris-hep/analysis-grand-challenge
+    authors:
+      - name: IRIS-HEP
+  - type: software
+    title: RDFAnalyzerCore
+    version: 1.1.0
+    repository-code: https://github.com/brkronheim/RDFAnalyzerCore
+    authors:
+      - family-names: Kronheim
+        given-names: Braden
+  - type: software
+    title: ROOT Analysis Grand Challenge implementation
+    commit: ee7946440d27a730d67a366ee495ca5c0735a57e
+    repository-code: https://github.com/root-project/analysis-grand-challenge
+    authors:
+      - name: ROOT Project
+  - type: software
+    title: Calver Coffea AGC Demo
+    commit: 803e59b29785097f943e4320b52973c9142c64ba
+    repository-code: https://github.com/iris-hep/calver-coffea-agc-demo
+    authors:
+      - name: IRIS-HEP

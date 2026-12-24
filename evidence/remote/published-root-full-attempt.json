@@ -1,0 +1,48 @@
+{
+  "scope": "published ROOT CLI reconstruction over the complete manifest, with one additional input Count per graph",
+  "expected_files": 787,
+  "committed_files": 0,
+  "strategy": "ROOT implicit multithreading, four logical CPUs",
+  "wall_s": 3241.14,
+  "cpu_s": 4097.12,
+  "peak_rss_kib": 1181368,
+  "exit_code": 129,
+  "diagnostics": [
+    "Error in <TNetXNGFile::ReadBuffers>: [ERROR] Operation expired",
+    "Error in <TBranch::GetBasket>: File: root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20548_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext4-v1_00000_0001.root at byte:0, branch:nElectron, entry:0, badread=1, nerrors=1, basketnumber=0",
+    " *** Break *** segmentation violation"
+  ],
+  "failed_file_replay": {
+    "request_timeout_s": 90,
+    "receipt": {
+      "complete": true,
+      "revision": "ee7946440d27a730d67a366ee495ca5c0735a57e",
+      "threads": 1,
+      "inference": false,
+      "samples": [
+        {
+          "process": "wjets",
+          "variation": "nominal",
+          "expected_and_observed_entries": 1365019,
+          "event_loops": 1,
+          "normalization_entries": 433719099,
+          "ranges": [
+            {
+              "id": "WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20548_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext4-v1_00000_0001.root",
+              "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/cmsopendata2015_wjets_20548_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext4-v1_00000_0001.root",
+              "first_entry": 0,
+              "stop_entry": 1365019,
+              "uuid": "d7dd15de-7ad3-11ed-9dac-160013acbeef",
+              "bytes": 1849010816
+            }
+          ]
+        }
+      ],
+      "analysis_and_output_wall_s": 48.39418521896005,
+      "root_io": {
+        "bytes_read": 82381164,
+        "read_calls": 77
+      }
+    }
+  }
+}

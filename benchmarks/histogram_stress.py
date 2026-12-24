@@ -9,6 +9,7 @@ import statistics
 import sys
 
 from agc_compare import REPO,ANALYSIS,digest
+from worker_config import write_config
 from process_metrics import run_monitored
 from runtime_artifacts import copy_verified,freeze_project_libraries,rdf_runtime_environment
 
@@ -39,6 +40,9 @@ def main():
     parser.add_argument('--cpu',default=str(min(os.sched_getaffinity(0))))
     parser.add_argument('--python',type=Path,default=Path(sys.executable))
     parser.add_argument('--baseline-executable',type=Path)
+    parser.add_argument('--executable',type=Path,default=REPO/'build/analyses/AGC/rdf-agc-hist-stress')
+    parser.add_argument('--core-build-directory',type=Path)
+    parser.add_argument('--strict',action='store_true')
     parser.add_argument('--modes',nargs='+',choices=('boost-sparse','boost-dense','root-sparse','coffea','boost-sparse-baseline','boost-dense-baseline'),
         default=['boost-sparse','boost-dense','root-sparse','coffea'])
     args=parser.parse_args()
@@ -52,17 +56,17 @@ def main():
         target.mktree('Events',{'entry':'uint64'})
         target['Events'].extend({'entry':np.arange(args.entries,dtype='uint64')})
     runtime=args.output/'runtime';runtime.mkdir()
-    copy_verified(REPO/'build/analyses/AGC/rdf-agc-hist-stress',runtime/'rdf-agc-hist-stress')
+    copy_verified(args.executable,runtime/'rdf-agc-hist-stress')
     if args.baseline_executable:copy_verified(args.baseline_executable,runtime/'rdf-agc-hist-stress-baseline')
     shutil.copytree(ANALYSIS/'stress',runtime/'stress',ignore=shutil.ignore_patterns('__pycache__'))
     helpers=runtime/'benchmarks';helpers.mkdir()
     for path in Path(__file__).parent.glob('*.py'):copy_verified(path,helpers/path.name)
-    libraries=freeze_project_libraries(runtime,REPO)
+    libraries=freeze_project_libraries(runtime,REPO,build_directory=args.core_build_directory)
     info={'complete':False,'scope':'synthetic CPU/storage diagnostic, not additional AGC physics events or HL-LHC pileup simulation',
         'input':{'path':str(source),'sha256':digest(source),'entries':args.entries},'cpu':args.cpu,
         'dynamic_runtime':libraries,'runtime_sha256':{str(path.relative_to(runtime)):digest(path) for path in runtime.rglob('*') if path.is_file()},
         'output_contract':'all occupied bins including cancelled contents with nonzero variance and observable flows; native additionally retains normal ROOT metadata/THnSparseF output',
-        'runs':[]}
+        'strict_systematics':args.strict,'runs':[]}
     for case in args.cases:
         contract={**BASE,**CASES[case]};oracle=None
         for repeat in range(args.repeats):
@@ -79,7 +83,8 @@ def main():
                     settings.update(fileList=str(source),treeList='Events',saveTree='Events',saveFile=str(directory/'unused.root'),
                         metaFile=str(directory/'metadata.root'),enableSkim='false',enableSystematics='true',enableCounters='true',batch='true',threads='1',
                         histogramBackend='root' if storage_mode=='root-sparse' else 'boost',histogramBoostPrecision='float',histogramDenseLimitMiB='64' if storage_mode=='boost-dense' else '0')
-                    config=directory/'analysis.txt';config.write_text(''.join(f'{key}={value}\n' for key,value in settings.items()))
+                    if args.strict:settings['strictSystematics']='true'
+                    config=directory/'analysis.yaml';write_config(settings, config)
                     binary='rdf-agc-hist-stress-baseline' if mode.endswith('-baseline') else 'rdf-agc-hist-stress'
                     command=[str(runtime/binary),str(config),str(result)]
                 command=['taskset','-c',args.cpu,*command]
@@ -93,6 +98,8 @@ def main():
                 run.update(throughput_khz=args.entries/run['wall_s']/1000,execute_throughput_khz=args.entries/run['execute_s']/1000)
                 # Cell values live in each worker JSON; keep the summary bounded.
                 run['occupied_cells']=len(run.pop('cells'));run['result_path']=str(result)
+                run['storage_profile']=[line for line in (directory/'stderr.log').read_text().splitlines()
+                                        if line.startswith(('histogram summary:', 'histogram profile:'))]
                 # The oracle must survive removal from this summary record.
                 if oracle is run:oracle=json.loads(result.read_text())
                 info['runs'].append(run);(args.output/'results.json').write_text(json.dumps(info,indent=2))

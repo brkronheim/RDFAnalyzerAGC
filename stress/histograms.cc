@@ -71,6 +71,7 @@ int main(int argc,char** argv) {
       out<<(first ? "":",")<<'"'<<labels.back()[systematic]<<'/'<<coordinates[1]-1<<'/'<<coordinates[2]-1<<'/'<<coordinates[4]<<"\":["<<value<<','<<variance<<']';first=false;
     }
     out<<"},\"setup_s\":"<<std::chrono::duration<double>(ready-start).count()<<",\"execute_s\":"<<std::chrono::duration<double>(executed-ready).count()
+       <<",\"json_serialization_s\":"<<std::chrono::duration<double>(Clock::now()-executed).count()
        <<",\"event_loops\":"<<node.GetNRuns()<<",\"systematic_slices\":"<<labels.back().size()<<"}";
     return 0;
   }catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

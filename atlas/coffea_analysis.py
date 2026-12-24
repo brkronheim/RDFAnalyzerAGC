@@ -30,7 +30,10 @@ def worker(args):
         def process(self, events):
             item = lookup[events.metadata["dataset"]]
             counts = {"input": len(events)}
-            events = events[events.lep_n == cfg["atlas_nleptons"]]
+            four = events.lep_n == cfg["atlas_nleptons"]
+            if getattr(args, "audit_events", False):
+                entries = np.arange(events.metadata["entrystart"], events.metadata["entrystop"])[ak.to_numpy(four)]
+            events = events[four]
             counts["four_leptons"] = len(events)
             type_sum, charge_sum = ak.sum(events.lep_type, axis=1), ak.sum(events.lep_charge, axis=1)
             mask = (charge_sum == cfg["atlas_charge"]) & (
@@ -59,9 +62,14 @@ def worker(args):
                 histogram.fill(mass=ak.to_numpy(observable), weight=ak.to_numpy(weights))
                 histograms[f"sample/{item['name']}/{label}"] = histogram
                 histograms[f"category/{item['category']}/{label}"] = histogram.copy()
-            return {"histograms": histograms, "counts": {"input": counts["input"],
+            result = {"histograms": histograms, "counts": {"input": counts["input"],
                     **{f"{item['name']}/{key}": value for key, value in counts.items()}},
                     "chunk_entries": {str(counts["input"]): 1}}
+            if getattr(args, "audit_events", False):
+                rows = (mass, events.mcWeight, *(observables[label][1] for label in LABELS[:3]))
+                result["event_rows"] = [[int(entry), *map(float, values)] for entry, *values in
+                                        zip(entries[ak.to_numpy(mask)], *(ak.to_numpy(v) for v in rows))]
+            return result
 
         def postprocess(self, accumulator):
             return accumulator
@@ -81,11 +89,14 @@ def worker(args):
                    peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,
                    metrics={key: value for key, value in metrics.items() if isinstance(value, (float, int))},
                    packages={name: importlib.metadata.version(name) for name in ("coffea", "awkward", "uproot", "hist", "vector")})
+    if getattr(args, "audit_events", False):
+        payload["event_rows"] = result["event_rows"]
     args.output.write_text(json.dumps(payload, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit-events", action="store_true")
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--chunksize", type=int, default=DEFAULT_CHUNKSIZE)

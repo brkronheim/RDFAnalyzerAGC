@@ -1,0 +1,19 @@
+# AGC v2.0.0 ATLAS HZZ FuncADL/direct-reading selection contract.
+# Ratios preserve the upstream float32 variation factors without rounding
+# cross-section normalization through DataManager's float constants.
+atlas_nleptons: '4'
+atlas_charge: '0'
+atlas_types_4e: '44'
+atlas_types_2e2mu: '48'
+atlas_types_4mu: '52'
+atlas_mass_unit: '1000'
+atlas_sf_up: '11'
+atlas_sf_down: '9'
+atlas_sf_den: '10'
+atlas_mass_up_num: '101'
+atlas_mass_down_num: '99'
+atlas_mass_den: '100'
+atlas_bins: '34'
+atlas_low: '80'
+atlas_high: '250'
+atlas_lumi: '10000'

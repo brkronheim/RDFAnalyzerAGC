@@ -8,6 +8,7 @@ import statistics
 import subprocess
 
 from agc_compare import REPO,compare,digest
+from worker_config import read_config, write_config
 from process_metrics import run_monitored
 from runtime_artifacts import rdf_runtime_environment
 
@@ -38,12 +39,12 @@ def main():
                 directory=args.output/f'pair{pair}-{mode}-{backend}';directory.mkdir()
                 command=original['command'].copy();output=directory/'result.json'
                 if backend=='core':
-                    config=directory/'analysis.txt'
-                    settings=dict(line.split('=',1) for line in Path(command[-2]).read_text().splitlines() if '=' in line)
+                    config=directory/'analysis.yaml'
+                    settings=read_config(command[-2])
                     settings.update(metaFile=str(directory/'metadata.root'),saveFile=str(directory/'unused.root'))
                     for key in snapshot:settings.pop(key,None)
                     if mode=='snapshot':settings.update(snapshot)
-                    config.write_text(''.join(f'{key}={value}\n' for key,value in settings.items()));command[-2:]=[str(config),str(output)]
+                    write_config(settings, config);command[-2:]=[str(config),str(output)]
                 else:
                     index=command.index('--config')+1;settings=json.loads(Path(command[index]).read_text())
                     config=directory/'analysis.json';settings['output']=str(directory/'unused.root')

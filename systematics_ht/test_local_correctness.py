@@ -68,6 +68,10 @@ def oracle(identity):
 
 class ControllerTest(unittest.TestCase):
     def test_default_plan_and_scan_no_input_reads_or_workers(self):
+        # Forbid array runtimes during planning even when a different test imported one.
+        blocked_imports = patch.dict(sys.modules, dict.fromkeys(("ROOT", "coffea", "awkward", "numpy")))
+        blocked_imports.start()
+        self.addCleanup(blocked_imports.stop)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary);manifest, prep = catalog(root)
             output = root / "campaign"
@@ -82,7 +86,6 @@ class ControllerTest(unittest.TestCase):
             self.assertEqual(sum(row["backend"] == "core" for row in plan["rows"]), 1)
             self.assertFalse(output.exists())
             self.assertEqual(plan["blockers"], [])
-            self.assertFalse({"ROOT", "rdfanalyzer", "coffea", "awkward", "numpy"}.intersection(sys.modules))
 
     def test_remote_incomplete_inputs_and_chunk_policy_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:

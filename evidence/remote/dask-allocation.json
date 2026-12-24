@@ -1,0 +1,273 @@
+{
+  "entries": 1334428,
+  "input": [
+    {
+      "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+      "first_entry": 0,
+      "stop_entry": 1334428
+    }
+  ],
+  "trial_order": [
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      4,
+      2,
+      1
+    ]
+  ],
+  "same_partition_boundaries": true,
+  "summary": {
+    "1": {
+      "wall_median_s": 87.0,
+      "execution_median_s": 66.46293476503342
+    },
+    "2": {
+      "wall_median_s": 66.61,
+      "execution_median_s": 45.9315891796723
+    },
+    "4": {
+      "wall_median_s": 54.965,
+      "execution_median_s": 32.346128795295954
+    }
+  },
+  "trials": [
+    {
+      "threads": 1,
+      "repeat": 0,
+      "wall_s": 98.14,
+      "phases": {
+        "setup_s": 24.35316878184676,
+        "execute_s": 72.49116648174822,
+        "necessary_columns": {
+          "from-uproot-800c030373b664b4faad5a4d79be122c": [
+            "Electron_cutBased",
+            "Electron_eta",
+            "Electron_pt",
+            "Electron_sip3d",
+            "Jet_btagCSVV2",
+            "Jet_eta",
+            "Jet_jetId",
+            "Jet_mass",
+            "Jet_phi",
+            "Jet_pt",
+            "Muon_eta",
+            "Muon_pfRelIso04_all",
+            "Muon_pt",
+            "Muon_sip3d",
+            "Muon_tightId",
+            "nElectron",
+            "nJet",
+            "nMuon"
+          ]
+        }
+      },
+      "ranges": [
+        {
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "histograms_equal": true
+    },
+    {
+      "threads": 1,
+      "repeat": 1,
+      "wall_s": 75.86,
+      "phases": {
+        "setup_s": 14.620804022997618,
+        "execute_s": 60.434703048318624,
+        "necessary_columns": {
+          "from-uproot-d8d9b1acf61340000e428f89d16d38a0": [
+            "Electron_cutBased",
+            "Electron_eta",
+            "Electron_pt",
+            "Electron_sip3d",
+            "Jet_btagCSVV2",
+            "Jet_eta",
+            "Jet_jetId",
+            "Jet_mass",
+            "Jet_phi",
+            "Jet_pt",
+            "Muon_eta",
+            "Muon_pfRelIso04_all",
+            "Muon_pt",
+            "Muon_sip3d",
+            "Muon_tightId",
+            "nElectron",
+            "nJet",
+            "nMuon"
+          ]
+        }
+      },
+      "ranges": [
+        {
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "histograms_equal": true
+    },
+    {
+      "threads": 2,
+      "repeat": 0,
+      "wall_s": 77.31,
+      "phases": {
+        "setup_s": 26.3133031912148,
+        "execute_s": 50.12112814001739,
+        "necessary_columns": {
+          "from-uproot-ab952137a8ed167a261ee4c83f07b16b": [
+            "Electron_cutBased",
+            "Electron_eta",
+            "Electron_pt",
+            "Electron_sip3d",
+            "Jet_btagCSVV2",
+            "Jet_eta",
+            "Jet_jetId",
+            "Jet_mass",
+            "Jet_phi",
+            "Jet_pt",
+            "Muon_eta",
+            "Muon_pfRelIso04_all",
+            "Muon_pt",
+            "Muon_sip3d",
+            "Muon_tightId",
+            "nElectron",
+            "nJet",
+            "nMuon"
+          ]
+        }
+      },
+      "ranges": [
+        {
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "histograms_equal": true
+    },
+    {
+      "threads": 2,
+      "repeat": 1,
+      "wall_s": 55.91,
+      "phases": {
+        "setup_s": 13.24979299120605,
+        "execute_s": 41.74205021932721,
+        "necessary_columns": {
+          "from-uproot-dc3b49603dc876dad3c55b40cad687d7": [
+            "Electron_cutBased",
+            "Electron_eta",
+            "Electron_pt",
+            "Electron_sip3d",
+            "Jet_btagCSVV2",
+            "Jet_eta",
+            "Jet_jetId",
+            "Jet_mass",
+            "Jet_phi",
+            "Jet_pt",
+            "Muon_eta",
+            "Muon_pfRelIso04_all",
+            "Muon_pt",
+            "Muon_sip3d",
+            "Muon_tightId",
+            "nElectron",
+            "nJet",
+            "nMuon"
+          ]
+        }
+      },
+      "ranges": [
+        {
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "histograms_equal": true
+    },
+    {
+      "threads": 4,
+      "repeat": 0,
+      "wall_s": 59.31,
+      "phases": {
+        "setup_s": 25.098355371505022,
+        "execute_s": 33.01434808038175,
+        "necessary_columns": {
+          "from-uproot-45d6ca29fbb9cad6cbbde3244e192d4f": [
+            "Electron_cutBased",
+            "Electron_eta",
+            "Electron_pt",
+            "Electron_sip3d",
+            "Jet_btagCSVV2",
+            "Jet_eta",
+            "Jet_jetId",
+            "Jet_mass",
+            "Jet_phi",
+            "Jet_pt",
+            "Muon_eta",
+            "Muon_pfRelIso04_all",
+            "Muon_pt",
+            "Muon_sip3d",
+            "Muon_tightId",
+            "nElectron",
+            "nJet",
+            "nMuon"
+          ]
+        }
+      },
+      "ranges": [
+        {
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "histograms_equal": true
+    },
+    {
+      "threads": 4,
+      "repeat": 1,
+      "wall_s": 50.62,
+      "phases": {
+        "setup_s": 17.82833692058921,
+        "execute_s": 31.677909510210156,
+        "necessary_columns": {
+          "from-uproot-9bcee3676935f3ddf255a0407146dd97": [
+            "Electron_cutBased",
+            "Electron_eta",
+            "Electron_pt",
+            "Electron_sip3d",
+            "Jet_btagCSVV2",
+            "Jet_eta",
+            "Jet_jetId",
+            "Jet_mass",
+            "Jet_phi",
+            "Jet_pt",
+            "Muon_eta",
+            "Muon_pfRelIso04_all",
+            "Muon_pt",
+            "Muon_sip3d",
+            "Muon_tightId",
+            "nElectron",
+            "nJet",
+            "nMuon"
+          ]
+        }
+      },
+      "ranges": [
+        {
+          "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+          "first_entry": 0,
+          "stop_entry": 1334428
+        }
+      ],
+      "histograms_equal": true
+    }
+  ]
+}

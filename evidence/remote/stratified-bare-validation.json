@@ -1,0 +1,125 @@
+{
+  "files": 9,
+  "entries": 10455719,
+  "histogram_slice_checks": 1342,
+  "all_paired_shards_equal": true,
+  "paired_shards": [
+    {
+      "id": "single_top_s_chan__nominal-000",
+      "files": 1,
+      "entries": 632000,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "single_top_tW__nominal-000",
+      "files": 1,
+      "entries": 847600,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "single_top_t_chan__nominal-000",
+      "files": 1,
+      "entries": 1178640,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "ttbar__ME_var-000",
+      "files": 1,
+      "entries": 1356800,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "ttbar__PS_var-000",
+      "files": 1,
+      "entries": 1310232,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "ttbar__nominal-000",
+      "files": 1,
+      "entries": 1334428,
+      "histogram_slices": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "ttbar__scaledown-000",
+      "files": 1,
+      "entries": 1268248,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "ttbar__scaleup-000",
+      "files": 1,
+      "entries": 1278695,
+      "histogram_slices": 22,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    },
+    {
+      "id": "wjets__nominal-000",
+      "files": 1,
+      "entries": 1249076,
+      "histogram_slices": 286,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "residuals": {}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "files_per_sample": 3,
+  "recipes": [
+    {
+      "name": "coffea-reco",
+      "backend": "coffea",
+      "stage": "reco",
+      "systematics": "all",
+      "threads": 1,
+      "shard": 3,
+      "cpus": 8
+    },
+    {
+      "name": "coffea-integrated",
+      "backend": "coffea",
+      "stage": "integrated",
+      "systematics": "all",
+      "threads": 1,
+      "shard": 3,
+      "cpus": 8
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import sys
 import time
 
 from agc_compare import ANALYSIS, REPO, compare, digest
+from worker_config import write_config
 from benchmark_inputs import DEFAULT_CHUNKSIZE, inspect_inputs, load_inputs
 from process_metrics import run_monitored
 from runtime_artifacts import copy_verified, freeze_project_libraries, rdf_runtime_environment, freeze_python_frontend
@@ -276,8 +277,8 @@ def native_config(directory, validated):
         'saveFile': str(directory/'unused.root'), 'metaFile': str(directory/'metadata.root'),
         'saveTree': 'Events', 'treeList': 'Events', 'threads': '1', 'enableSkim': 'false',
         'enableSystematics': 'false', 'enableCounters': 'true', 'batch': 'true'}
-    config = directory/'analysis.txt'
-    config.write_text(''.join(f'{name}={value}\n' for name, value in settings.items()))
+    config = directory/'analysis.yaml'
+    write_config(settings, config)
     python_config = directory/'analysis.json'
     save(python_config, {'files': [item['url'] for item in validated['files']],
         'output': str(directory/'unused.root'), 'skim': False, 'systematics': False,

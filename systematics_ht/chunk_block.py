@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import subprocess
 
+from prepare_inputs import dump_config
 import owned_process
 import sustained_campaign as campaign
 
@@ -65,7 +66,7 @@ def native_inputs(job, plan):
         options = dict(fileList=','.join(urls), treeList='Events', saveTree='Events', threads='1',
             enableSystematics='true', enableSkim='false', enableCounters='true', batch='true',
             saveFile=str(directory / 'unused.root'), metaFile=str(directory / 'metadata.root'))
-        write_once(directory / 'analysis.txt', ''.join(key + '=' + value + '\n' for key, value in options.items()))
+        write_once(directory / 'analysis.yaml', dump_config(options))
 
 
 def validate_ready(plan, reviewed_hash, readiness, phase_parser):

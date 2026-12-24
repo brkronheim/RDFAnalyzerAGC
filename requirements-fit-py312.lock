@@ -1,0 +1,11 @@
+# Install alongside requirements-modern-py312.lock.
+cabinetry==0.6.0
+iminuit==2.32.0
+jsonpatch==1.48
+jsonpointer==3.12
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+pyhf==0.7.6
+referencing==0.37.0
+rpds-py==2026.9.1
+tabulate==0.10.0

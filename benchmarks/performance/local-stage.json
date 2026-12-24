@@ -1,0 +1,204 @@
+{
+  "files_per_sample": 1,
+  "recipes": [
+    {
+      "name": "core-reco-nominal",
+      "backend": "core",
+      "stage": "reco",
+      "systematics": "nominal",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-reco-nominal",
+      "backend": "bare",
+      "stage": "reco",
+      "systematics": "nominal",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-reco-weights",
+      "backend": "core",
+      "stage": "reco",
+      "systematics": "weights",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-reco-weights",
+      "backend": "bare",
+      "stage": "reco",
+      "systematics": "weights",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-reco-shapes",
+      "backend": "core",
+      "stage": "reco",
+      "systematics": "shapes",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-reco-shapes",
+      "backend": "bare",
+      "stage": "reco",
+      "systematics": "shapes",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-reco-all",
+      "backend": "core",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-reco-all",
+      "backend": "bare",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-features-all",
+      "backend": "core",
+      "stage": "features",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-features-all",
+      "backend": "bare",
+      "stage": "features",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-score-all",
+      "backend": "core",
+      "stage": "score",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-score-all",
+      "backend": "bare",
+      "stage": "score",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-integrated-all",
+      "backend": "core",
+      "stage": "integrated",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-integrated-all",
+      "backend": "bare",
+      "stage": "integrated",
+      "systematics": "all",
+      "shard": 1,
+      "threads": 1,
+      "cpus": 1,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    }
+  ],
+  "groups": [
+    "ttbar/nominal"
+  ]
+}

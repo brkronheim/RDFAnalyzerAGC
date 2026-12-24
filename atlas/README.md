@@ -1,5 +1,7 @@
 # ATLAS HZZ benchmark
 
+For the standalone Core v1.1.0 SDK route, use the public reproduction guide. The input manifest contains the pinned file hashes. [Release instructions](../docs/REPRODUCING.md#atlas-and-partitioned-execution).
+
 The examples that use the historical environment wrapper require the
 [original benchmark environment](../BENCHMARK_PLAN.md#source-only-checkout).
 
@@ -28,7 +30,7 @@ The direct-TTree graphs reproduce the FuncADL selection/query semantics:
 - MC has nominal, scale-factor ×1.1/×0.9, and mass ×1.01/×0.99 histograms.
   These are the upstream technical demonstration's variations.
 
-[selection.txt](config/selection.txt) owns integer constants, binning and exact
+[selection.yaml](config/selection.yaml) owns integer constants, binning and exact
 variation ratios. Both RDF frontends consume the native `intConfig` columns.
 [normalizations.json](config/normalizations.json) owns the pinned sample table;
 normalization is passed in double precision, then explicitly converted where

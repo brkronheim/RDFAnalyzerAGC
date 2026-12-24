@@ -69,20 +69,25 @@ def build(analysis, graph_layout="bundled"):
                 analysis.histogram(f"{region}/{label}", "agc_observable", 25, 50, 550,
                                    selection=f"agc_{region}", weight=label)
 
-def run(source, output, options=None, graph_layout="bundled", threads=1):
+def run(source, output, options=None, graph_layout="bundled", threads=1, strict=False, audit_events=False):
     started = time.perf_counter()
     cpu_started = time.process_time()
     analysis_root = Path(__file__).resolve().parents[1]
     repo = analysis_root.parents[1]
-    sys.path.insert(0, str(repo / "core/python"))
+    sys.path.insert(0, os.environ.get("RDF_AGC_CORE_PYTHON_DIR", str(repo / "core/python")))
     sys.path.insert(0, os.environ.get("RDF_AGC_PYTHON_MODULE_DIR", str(repo / "build/python")))
     import ROOT
     from rdfanalysis import Analysis, AnalysisConfig
     imported = time.perf_counter()
+    strict_settings = {"strict_systematics": True} if strict else {}
+    weights = tuple(f"btag_var_{i}_{direction}" for i in range(4) for direction in ("up", "down"))
+    audit_columns = ("run", "luminosityBlock", "event", "agc_region", "agc_region_pt_scale_up",
+                     "agc_observable", "agc_observable_pt_scale_up", *weights)
+    tree_path = output.parent / ("events.root" if audit_events else "unused.root")
     analysis = Analysis(AnalysisConfig(
-        files=[str(item) for item in source] if isinstance(source, (list, tuple)) else [str(source)], output=str(output.parent / "unused.root"),
-        skim=False, threads=threads, options={"metaFile": str(output.parent / "metadata.root"), "batch": "true",
-                             "enableCounters": "true", **(options or {})}))
+        files=[str(item) for item in source] if isinstance(source, (list, tuple)) else [str(source)], output=str(tree_path),
+        skim=audit_events, save_columns=audit_columns if audit_events else None, threads=threads, options={"metaFile": str(output.parent / "metadata.root"), "batch": "true",
+                             "enableCounters": "true", **(options or {})}, **strict_settings))
     build(analysis, graph_layout)
     booked = time.perf_counter()
     analysis.run()
@@ -100,6 +105,19 @@ def run(source, output, options=None, graph_layout="bundled", threads=1):
                "root_registry": "stock ROOT in Python process",
                "kernel_backend": "Numba nopython (Python/NumPy source)",
                "numba_version": __import__("numba").__version__}
+    if audit_events:
+        import uproot
+        with uproot.open(tree_path) as tree_output:
+            values = tree_output["Events"].arrays(audit_columns, library="np")
+        rows = []
+        for state, suffix in (("nominal", ""), ("pt_scale_up", "_pt_scale_up")):
+            for idx, region in enumerate(values["agc_region" + suffix]):
+                if region < 0:
+                    continue
+                identity = [int(values[name][idx]) for name in ("run", "luminosityBlock", "event")]
+                varied = [float(values[name][idx]) for name in weights] if state == "nominal" else []
+                rows.append([state, *identity, int(region), float(values["agc_observable" + suffix][idx]), *varied])
+        payload["event_rows"] = rows
     payload["graph_throughput_khz"] = counts["input"] / (executed - started) / 1000
     payload["execute_throughput_khz"] = counts["input"] / (executed - booked) / 1000
     output.write_text(json.dumps(payload, indent=2, sort_keys=True))
@@ -114,6 +132,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--core-option", action="append", default=[], metavar="KEY=VALUE")
     parser.add_argument("--graph-layout", choices=("bundled", "split", "factored"), default="bundled")
+    parser.add_argument("--audit-events", action="store_true")
+    parser.add_argument("--strict", action="store_true")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--repeat-in-process", type=int, default=1,
                         help="also record subsequent graphs reusing compiled Numba signatures")
@@ -125,12 +145,12 @@ if __name__ == "__main__":
     from agc_compare import compare
     files = [item["url"] for item in load_inputs(args.input, args.input_list)]
     options = core_options(args.core_option)
-    first = run(files, args.output, options, args.graph_layout, args.threads)
+    first = run(files, args.output, options, args.graph_layout, args.threads, args.strict, args.audit_events)
     warm = []
     for index in range(1, args.repeat_in_process):
         directory = args.output.parent / f"warm-{index}"
         directory.mkdir(exist_ok=False)
-        current = run(files, directory / "result.json", options, args.graph_layout, args.threads)
+        current = run(files, directory / "result.json", options, args.graph_layout, args.threads, args.strict, args.audit_events)
         check = compare(first, current)
         if not check["equal"]:
             raise RuntimeError("in-process warm result differs from cold result")

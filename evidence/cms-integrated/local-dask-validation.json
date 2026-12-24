@@ -1,0 +1,86 @@
+{
+  "core_commit": "90177d4192855ae57dff8a548f2456e5914e5cd8",
+  "scope": "Loopback Dask LocalCluster, nominal integrated ML, two source-entry partitions and an injected commit retry",
+  "input_sha256": "395bb1a597ede6fe60221fc709408e0ae1f733378deeaf4575b3330a9f8ab258",
+  "events": 36651,
+  "requested_partition_entries": 20000,
+  "range_mode": "source",
+  "failure_injection": {
+    "partition": 0,
+    "stage": "after compute before atomic result commit"
+  },
+  "jobs": [
+    {
+      "id": 0,
+      "start": 0,
+      "stop": 20000
+    },
+    {
+      "id": 1,
+      "start": 20000,
+      "stop": 36651
+    }
+  ],
+  "runs": [
+    {
+      "backend": "core",
+      "workers_requested": 2,
+      "committed_partition_ids": [
+        0,
+        1
+      ],
+      "retry_attempts": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "counts": {
+        "input": 36651,
+        "selected": 831,
+        "permutation_rows": 47004
+      }
+    },
+    {
+      "backend": "python",
+      "workers_requested": 2,
+      "committed_partition_ids": [
+        0,
+        1
+      ],
+      "retry_attempts": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "counts": {
+        "input": 36651,
+        "selected": 831,
+        "permutation_rows": 47004
+      }
+    },
+    {
+      "backend": "coffea",
+      "workers_requested": 2,
+      "committed_partition_ids": [
+        0,
+        1
+      ],
+      "retry_attempts": 1,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "counts": {
+        "input": 36651,
+        "selected": 831,
+        "permutation_rows": 47004
+      }
+    }
+  ]
+}

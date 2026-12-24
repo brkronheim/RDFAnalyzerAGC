@@ -1,0 +1,296 @@
+{
+  "scope": "normalized ttbar integrated ML; common64; declared systematic mode, keyed resolution and correctionlib weights",
+  "source_case_sha256": "c51658d2e08a76f502c68dbe3b087a0c3bf7fe5ac0be336cb1dd732b7d07641f",
+  "source_runtime_sha256": {
+    "rdf-agc-integrated": "9e034ede16d87d263825054de647daa2bcece75d4a9ca973c1f5d8a21a3615d3",
+    "corrections.json": "7b36a5a1db55895262d7d50ed08810223fc6a06cb94184afb4cd4fdc3b7adc6d",
+    "models/model_even.txt": "f640a2d214c78b8b3ea6e91a9260a6be1ada81b1e91fa6650b6ec266fdea2fe8",
+    "models/model_odd.txt": "06c15c1adeea4278bf63799bf1794f888ca02363aa24fda70067f1b1abffe577",
+    "analysis/config/floats.yaml": "cd2bad73ca3f9e261f8af9cda0da501a565083168b829c3beddd623f127785c4",
+    "analysis/config/ints.yaml": "50975c51d334f119fe1502b8ecb2986267a52d1a11ce6855ea23f3f2d80e3d84",
+    "analysis/config/histograms.yaml": "13235003a3790228aa1a90a82d8745a147fdf4101c82d76e0554b5f97bfdf2de"
+  },
+  "bare_executable_sha256": "e38221bf217abb6e2bd52f2568f4a83518fe935495f7422ea26f8278b2ad81a2",
+  "physical_input": {
+    "files": [
+      {
+        "id": "TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+        "process": "ttbar",
+        "variation": "nominal",
+        "tree": "Events",
+        "expected_entries": 1334428,
+        "url": "root://eospublic.cern.ch//eos/opendata/cms/upload/agc/1.0.0/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+        "alternate_url": "root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+        "upstream_url": "https://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root",
+        "entries": 1334428,
+        "bytes": 3295266958
+      }
+    ],
+    "total_entries": 1334428,
+    "total_bytes": 3295266958,
+    "validation_outside_timing": true,
+    "cache_condition": "local paths pre-read for hashing, cache residency uncontrolled; remote metadata preflight only"
+  },
+  "normalization": {
+    "cross_section_pb": 729.84,
+    "luminosity_inverse_pb": 3378.0,
+    "denominator_events": 1334428,
+    "nominal_weight": 1.8475328155584265
+  },
+  "threads": 1,
+  "cpu": 54,
+  "systematic_mode": "all",
+  "complete": true,
+  "medians": {
+    "core": {
+      "wall_s": 30.502239648252726,
+      "execute_s": 26.095619981,
+      "setup_s": 3.5477073260000003,
+      "aggregate_cpu_s": 23.7261525,
+      "sampled_tree_peak_rss_mib": 623.80859375
+    },
+    "bare": {
+      "wall_s": 40.52032355964184,
+      "execute_s": 35.719230573000004,
+      "setup_s": 4.581313667,
+      "aggregate_cpu_s": 22.405408999999995,
+      "sampled_tree_peak_rss_mib": 576.029296875
+    }
+  },
+  "all_bins_match": true,
+  "runs": [
+    {
+      "backend": "bare",
+      "repeat": 0,
+      "counts": {
+        "input": 1334428,
+        "selected": 28616,
+        "permutation_rows": 1596720,
+        "selected/Nominal": 28616,
+        "selected/btag_var_0_up": 28616,
+        "selected/btag_var_0_down": 28616,
+        "selected/btag_var_1_up": 28616,
+        "selected/btag_var_1_down": 28616,
+        "selected/btag_var_2_up": 28616,
+        "selected/btag_var_2_down": 28616,
+        "selected/btag_var_3_up": 28616,
+        "selected/btag_var_3_down": 28616,
+        "selected/pt_scale_up": 29984,
+        "selected/pt_res_up": 28483
+      },
+      "bookkeeping": {
+        "genweight_sum": 1334428,
+        "genweight_sign_sum": 1334428
+      },
+      "wall_s": 40.78873625583947,
+      "aggregate_cpu_s": 22.521872,
+      "setup_s": 5.414826809,
+      "booking_s": 0.070576596,
+      "execute_s": 35.146648343,
+      "initialization_s": 5.344250213,
+      "root_io": {
+        "bytes_read": 230661718,
+        "read_calls": 58
+      },
+      "event_loops": 1,
+      "histogram_actions": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "sampled_tree_peak_rss_mib": 576.21875,
+      "host_cpu_observation": {
+        "requested": [
+          54
+        ],
+        "smt_siblings": {
+          "54": [
+            22
+          ]
+        },
+        "busy_percent": {
+          "22": 22.434953362788413,
+          "54": 56.58572479764533
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      }
+    },
+    {
+      "backend": "core",
+      "repeat": 0,
+      "counts": {
+        "input": 1334428,
+        "selected": 28616,
+        "permutation_rows": 1596720,
+        "selected/Nominal": 28616,
+        "selected/pt_scale_up": 29984,
+        "selected/pt_res_up": 28483,
+        "selected/btag_var_0_up": 28616,
+        "selected/btag_var_0_down": 28616,
+        "selected/btag_var_1_up": 28616,
+        "selected/btag_var_1_down": 28616,
+        "selected/btag_var_2_up": 28616,
+        "selected/btag_var_2_down": 28616,
+        "selected/btag_var_3_up": 28616,
+        "selected/btag_var_3_down": 28616
+      },
+      "bookkeeping": {
+        "genweight_sum": 1334428,
+        "genweight_sign_sum": 1334428
+      },
+      "wall_s": 31.71497423388064,
+      "aggregate_cpu_s": 23.734477000000002,
+      "setup_s": 3.640220683,
+      "booking_s": 0.133216444,
+      "execute_s": 26.593091188,
+      "initialization_s": 3.507004239,
+      "root_io": {
+        "bytes_read": 228661365,
+        "read_calls": 82
+      },
+      "event_loops": 1,
+      "histogram_actions": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "sampled_tree_peak_rss_mib": 626.2890625,
+      "host_cpu_observation": {
+        "requested": [
+          54
+        ],
+        "smt_siblings": {
+          "54": [
+            22
+          ]
+        },
+        "busy_percent": {
+          "22": 6.437361943830862,
+          "54": 76.1438939728621
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      }
+    },
+    {
+      "backend": "core",
+      "repeat": 1,
+      "counts": {
+        "input": 1334428,
+        "selected": 28616,
+        "permutation_rows": 1596720,
+        "selected/Nominal": 28616,
+        "selected/pt_scale_up": 29984,
+        "selected/pt_res_up": 28483,
+        "selected/btag_var_0_up": 28616,
+        "selected/btag_var_0_down": 28616,
+        "selected/btag_var_1_up": 28616,
+        "selected/btag_var_1_down": 28616,
+        "selected/btag_var_2_up": 28616,
+        "selected/btag_var_2_down": 28616,
+        "selected/btag_var_3_up": 28616,
+        "selected/btag_var_3_down": 28616
+      },
+      "bookkeeping": {
+        "genweight_sum": 1334428,
+        "genweight_sign_sum": 1334428
+      },
+      "wall_s": 29.289505062624812,
+      "aggregate_cpu_s": 23.717828,
+      "setup_s": 3.455193969,
+      "booking_s": 0.1445399,
+      "execute_s": 25.598148774,
+      "initialization_s": 3.310654069,
+      "root_io": {
+        "bytes_read": 228661365,
+        "read_calls": 82
+      },
+      "event_loops": 1,
+      "histogram_actions": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "sampled_tree_peak_rss_mib": 621.328125,
+      "host_cpu_observation": {
+        "requested": [
+          54
+        ],
+        "smt_siblings": {
+          "54": [
+            22
+          ]
+        },
+        "busy_percent": {
+          "22": 7.516228220020499,
+          "54": 81.42710822806418
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      }
+    },
+    {
+      "backend": "bare",
+      "repeat": 1,
+      "counts": {
+        "input": 1334428,
+        "selected": 28616,
+        "permutation_rows": 1596720,
+        "selected/Nominal": 28616,
+        "selected/btag_var_0_up": 28616,
+        "selected/btag_var_0_down": 28616,
+        "selected/btag_var_1_up": 28616,
+        "selected/btag_var_1_down": 28616,
+        "selected/btag_var_2_up": 28616,
+        "selected/btag_var_2_down": 28616,
+        "selected/btag_var_3_up": 28616,
+        "selected/btag_var_3_down": 28616,
+        "selected/pt_scale_up": 29984,
+        "selected/pt_res_up": 28483
+      },
+      "bookkeeping": {
+        "genweight_sum": 1334428,
+        "genweight_sign_sum": 1334428
+      },
+      "wall_s": 40.25191086344421,
+      "aggregate_cpu_s": 22.288945999999992,
+      "setup_s": 3.747800525,
+      "booking_s": 0.072100937,
+      "execute_s": 36.291812803,
+      "initialization_s": 3.675699588,
+      "root_io": {
+        "bytes_read": 230661718,
+        "read_calls": 58
+      },
+      "event_loops": 1,
+      "histogram_actions": 242,
+      "comparison": {
+        "equal": true,
+        "differences": [],
+        "rtol": 1e-10,
+        "atol": 1e-08
+      },
+      "sampled_tree_peak_rss_mib": 575.83984375,
+      "host_cpu_observation": {
+        "requested": [
+          54
+        ],
+        "smt_siblings": {
+          "54": [
+            22
+          ]
+        },
+        "busy_percent": {
+          "22": 16.036797613127796,
+          "54": 56.57043305126929
+        },
+        "definition": "host /proc/stat busy fraction across the whole worker; sibling activity is not exclusive to this benchmark"
+      }
+    }
+  ],
+  "bare_link_check": "FastForest and correctionlib are taken from the pinned SDK static archive. No Analyzer, DataManager, SystematicManager or Core ROOT interposition symbols were present."
+}

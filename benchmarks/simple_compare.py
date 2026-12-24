@@ -10,6 +10,7 @@ import statistics
 import sys
 
 from agc_compare import REPO,ANALYSIS,compare,digest
+from worker_config import write_config
 from benchmark_inputs import DEFAULT_CHUNKSIZE,load_inputs,inspect_inputs
 from process_metrics import run_monitored
 from runtime_artifacts import copy_verified,freeze_project_libraries,rdf_runtime_environment,freeze_python_frontend,runtime_hashes,runtime_matches
@@ -99,7 +100,7 @@ def main():
                       'metaFile':str(directory/'metadata.root'),'saveTree':'Events','treeList':'Events','threads':'1',
                       'enableSkim':'false','enableSystematics':'false','enableCounters':'true','batch':'true'}
             if backend=='core':
-                config=directory/'analysis.txt';config.write_text(''.join(f'{key}={value}\n' for key,value in settings.items()))
+                config=directory/'analysis.yaml';write_config(settings, config)
                 command=[str(runtime/'rdf-agc-simple'),str(config),str(result)]
             elif backend.startswith('python'):
                 config=directory/'analysis.json';config.write_text(json.dumps({'files':[item['url'] for item in validated['files']],

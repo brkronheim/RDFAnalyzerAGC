@@ -40,10 +40,13 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(payload["actual_chunks"], [dict(filename="/input.root", start=3, stop=6, entries=3)])
 
     def test_describe_never_calls_runner(self):
+        # Forbid array runtimes during planning even when a different test imported one.
+        blocked_imports = patch.dict(sys.modules, dict.fromkeys(("ROOT", "coffea", "awkward", "numpy")))
+        blocked_imports.start()
+        self.addCleanup(blocked_imports.stop)
         with patch.object(sys, "argv", ["coffea_coverage.py"]), redirect_stdout(io.StringIO()), patch.object(coffea_coverage, "run") as run:
             self.assertEqual(coffea_coverage.main(), 0)
             run.assert_not_called()
-        self.assertFalse({"coffea", "awkward", "numpy", "ROOT"}.intersection(sys.modules))
 
 
 if __name__ == "__main__":

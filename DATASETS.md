@@ -1,10 +1,15 @@
-# Larger AGC datasets and next comparisons
+# CMS Analysis Grand Challenge datasets
 
 The active reference is v2.0.0, commit
 `c37bf595519089fb1f20272721c705a20cd34d24`. The
 [pinned inventory](https://github.com/iris-hep/analysis-grand-challenge/blob/c37bf595519089fb1f20272721c705a20cd34d24/analyses/cms-open-data-ttbar/nanoaod_inputs.json)
 contains 787 files and advertises 940,160,174 events across nine process/variation
 samples. The upstream notebook quotes 1.78 TB for the full set.
+
+The [92.7 MB CMS checkpoint](datasets/cms-small.json) and the [15.88 GB
+six-file checkpoint](datasets/cms-six.json) now record exact file hashes
+and entry counts. The [reproduction guide](docs/REPRODUCING.md) shows
+how to stage them and run the four workers.
 
 ## Manageable starting points
 
@@ -29,9 +34,10 @@ complete URLs, individual byte sizes and expected/observed counts. The
 probe evidence (local artifact `results/20261104-dataset-probes/`) preserves endpoint/stat/header
 and ROOT metadata observations.
 
-A practical next step is the five-file ttbar set for a matched performance
-comparison, then the complete nine-file set as full systematics and normalization
-are implemented. Around 50 GB of local space gives useful headroom for the
+The six-file nominal benchmark and the nine-sample normalized run target
+different contracts. The former measures the matched 20-slice benchmark,
+while the latter carries the full starter-sample composition and integrated ML
+with a specified deterministic resolution model. Around 50 GB of local space gives useful headroom for the
 22.88-GB input set, ordinary outputs and caches. ML materialization needs a
 separate memory/disk budget; it should be streamed in chunks.
 

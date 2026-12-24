@@ -70,7 +70,7 @@ def execute_range(job,configuration):
         jobs=manifest,output=output,models_config=Path(configuration['models_config']),
         reference=Path(configuration['reference']),fail_partition=configuration['fail_partition'],
         scheduler_retry_marker=root/'injected-failure.marker',worker_context=plugin.context,max_jobs=configuration['max_jobs'],
-        range_mode=configuration['range_mode'],persist_histograms=configuration['persist_histograms'],
+        range_mode=configuration['range_mode'],strict=configuration.get('strict',False),persist_histograms=configuration['persist_histograms'],
         native_memory_limit_mib=configuration['memory_limit_bytes']/1024/1024)
     run_range(args)
     result=json.loads(output.read_text())
@@ -99,7 +99,7 @@ def dispatch(args):
     os.environ['RDF_AGC_NANNY_DIAGNOSTICS']=str(args.output.parent)
     configuration={'output':str(args.output.parent),'runtime':str(args.runtime),'backend':args.backend,
         'models_config':str(args.models_config),'reference':str(args.reference),'fail_partition':args.fail_partition,
-        'memory_limit_bytes':limit,'max_jobs':args.max_jobs_per_worker,'range_mode':args.range_mode,'persist_histograms':args.persist_histograms}
+        'memory_limit_bytes':limit,'max_jobs':args.max_jobs_per_worker,'range_mode':args.range_mode,'strict':getattr(args,'strict',False),'persist_histograms':args.persist_histograms}
     # Spawn avoids forking ROOT/LLVM state. A completed batch is gathered to
     # the coordinator before its whole scheduler/worker context is retired.
     # This avoids depending on in-place Client.restart with native JIT state.

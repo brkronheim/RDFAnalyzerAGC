@@ -1,0 +1,61 @@
+{
+  "files_per_sample": 3,
+  "recipes": [
+    {
+      "name": "core-reco",
+      "backend": "core",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 3,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-reco",
+      "backend": "bare",
+      "stage": "reco",
+      "systematics": "all",
+      "shard": 3,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "core-integrated",
+      "backend": "core",
+      "stage": "integrated",
+      "systematics": "all",
+      "shard": 3,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    },
+    {
+      "name": "bare-integrated",
+      "backend": "bare",
+      "stage": "integrated",
+      "systematics": "all",
+      "shard": 3,
+      "threads": 1,
+      "cpus": 8,
+      "settings": {
+        "rootInputBackend": "root",
+        "treeCacheEnabled": 0,
+        "treeCacheStats": 0
+      }
+    }
+  ]
+}

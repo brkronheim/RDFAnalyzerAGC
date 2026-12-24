@@ -11,6 +11,7 @@ import subprocess
 import time
 
 from agc_compare import REPO, compare, digest
+from worker_config import write_config, write_models
 from benchmark_inputs import inspect_inputs, load_inputs
 from ml_compare import validate
 
@@ -87,12 +88,10 @@ def main():
         with np.load(dataset/"reference.npz") as values:
             scores, counts = values["score"], values["permutation_counts"]
         info["input"] = manifest
-        models = args.output.resolve()/"models.txt"
-        models.write_text("\n".join(f"file={dataset / ('model_'+fold+'.txt')} name=score_{fold} "
-                                    f"inputVariables={','.join('f'+str(i) for i in range(20))} runVar=run_{fold}_model"
-                                    for fold in ("even", "odd"))+"\n")
-        columns = args.output.resolve()/"columns.txt"
-        columns.write_text("row\nscore\n")
+        models = args.output.resolve()/"models.yaml"
+        write_models(models, dataset)
+        columns = args.output.resolve()/"columns.yaml"
+        write_config(["row", "score"], columns)
         cases = [f"{mode}:{sink}" for mode in (args.modes or ["plugin", "routed-vector", "routed"]) for sink in args.sinks]
     for repeat in range(-args.warmup, args.repeats):
         order = cases[:1] if repeat < 0 else cases[repeat%len(cases):]+cases[:repeat%len(cases)]
@@ -101,30 +100,32 @@ def main():
             directory = args.output.resolve()/f"{repeat}_{case.replace(':', '_')}"
             directory.mkdir()
             output = directory/"result.json"
-            config = directory/"analysis.txt"
+            config = directory/"analysis.yaml"
             if args.workload == "cms":
-                config.write_text(f"fileList={','.join(files)}\nthreads=1\nenableSkim=false\n"
-                                  f"metaFile={directory/'metadata.root'}\nenableSystematics=true\n"
-                                  f"enableCounters=true\nbatch=true\nagcGraphLayout={case}\n")
+                settings = dict(fileList=files, threads=1, enableSkim=False, metaFile=str(directory/'metadata.root'),
+                                enableSystematics=True, enableCounters=True, batch=True, agcGraphLayout=case)
                 if args.shape_scales:
-                    with config.open("a") as stream: stream.write("agcShapeScales="+','.join(map(str, args.shape_scales))+"\n")
+                    settings['agcShapeScales'] = ','.join(map(str, args.shape_scales))
+                write_config(settings, config)
                 command = [str(binary), "core", str(config), str(output)]
                 if args.frontend == "python":
                     command = [str(args.python), str(REPO/"analyses/AGC/python/analysis.py"),
                                "--input-list", str(args.input_list), "--output", str(output), "--graph-layout", case]
             else:
                 mode, sink = case.split(":")
-                config.write_text(f"fileList={dataset/'features.root'}\nthreads=1\nenableSystematics=false\n"
-                                  f"enableSkim={str(sink == 'snapshot').lower()}\nsaveTree=Events\n"
-                                  f"saveFile={directory/'predictions.root'}\nsaveConfig={columns}\nbdtConfig={models}\n"
-                                  f"metaFile={directory/'metadata.root'}\nskimCompressionAlgorithm=zlib\nskimCompressionLevel=1\n"
-                                  f"enableCounters=true\nbatch=true\nagcInferenceMode={mode}\nagcInferenceSink={sink}\n")
+                settings = dict(fileList=str(dataset/'features.root'), threads=1, enableSystematics=False,
+                                enableSkim=(sink == 'snapshot'), saveTree="Events", saveFile=str(directory/'predictions.root'),
+                                saveConfig=str(columns), bdtConfig=str(models), metaFile=str(directory/'metadata.root'),
+                                skimCompressionAlgorithm="zlib", skimCompressionLevel=1, enableCounters=True,
+                                batch=True, agcInferenceMode=mode, agcInferenceSink=sink)
                 if mode == "combined":
-                    with config.open("a") as stream: stream.write("bdtCombineModels=true\n")
+                    settings["bdtCombineModels"] = True
                 if mode == "plugin-prepacked":
-                    aliases = directory/"aliases.txt"
-                    aliases.write_text("existingName=features newName=input_score_even\nexistingName=features newName=input_score_odd\n")
-                    with config.open("a") as stream: stream.write(f"aliasConfig={aliases}\n")
+                    aliases = directory / "aliases.yaml"
+                    write_config([{"existingName": "features", "newName": "input_score_" + fold}
+                                  for fold in ("even", "odd")], aliases)
+                    settings["aliasConfig"] = str(aliases)
+                write_config(settings, config)
                 command = [str(binary), str(config), str(output)]
                 if args.frontend == "python":
                     if mode not in ("plugin", "combined", "plugin-prepacked"):

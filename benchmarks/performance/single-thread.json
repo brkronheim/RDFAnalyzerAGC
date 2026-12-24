@@ -1,0 +1,8 @@
+{"files_per_sample": 8, "groups": ["ttbar/nominal"],
+  "recipes": [
+    {"name": "core-reco-1t", "backend": "core", "stage": "reco", "systematics": "all", "shard": 8, "threads": 1, "cpus": 1, "settings": {"rootInputBackend": "root", "treeCacheEnabled": 0, "treeCacheStats": 0}},
+    {"name": "bare-reco-1t", "backend": "bare", "stage": "reco", "systematics": "all", "shard": 8, "threads": 1, "cpus": 1, "settings": {"rootInputBackend": "root", "treeCacheEnabled": 0, "treeCacheStats": 0}},
+    {"name": "core-integrated-1t", "backend": "core", "stage": "integrated", "systematics": "all", "shard": 8, "threads": 1, "cpus": 1, "settings": {"rootInputBackend": "root", "treeCacheEnabled": 0, "treeCacheStats": 0}},
+    {"name": "bare-integrated-1t", "backend": "bare", "stage": "integrated", "systematics": "all", "shard": 8, "threads": 1, "cpus": 1, "settings": {"rootInputBackend": "root", "treeCacheEnabled": 0, "treeCacheStats": 0}}
+  ]
+}

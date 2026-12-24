@@ -1,0 +1,54 @@
+{
+  "scope": "Two retained candidates per changed event, exact saved float32 inputs.",
+  "first_maximum_tie_break": "lowest original permutation rank",
+  "events": [
+    {
+      "event": 347981,
+      "fold": "even",
+      "candidate_ranks": [
+        65,
+        113
+      ],
+      "original_core_probability_winner": 65,
+      "original_xgboost_probability_winner": 113,
+      "fastforest_margins": [
+        7.28219795,
+        7.28222656
+      ],
+      "xgboost_margins": [
+        7.282197952270508,
+        7.2822265625
+      ],
+      "xgboost_leaf_sums_without_intercept": [
+        7.28219657,
+        7.28222677
+      ],
+      "fastforest_margin_preferred_rank": 113,
+      "xgboost_margin_preferred_rank": 113
+    },
+    {
+      "event": 85819237,
+      "fold": "even",
+      "candidate_ranks": [
+        27,
+        26
+      ],
+      "original_core_probability_winner": 27,
+      "original_xgboost_probability_winner": 26,
+      "fastforest_margins": [
+        8.14980221,
+        8.14949894
+      ],
+      "xgboost_margins": [
+        8.149802207946777,
+        8.14949893951416
+      ],
+      "xgboost_leaf_sums_without_intercept": [
+        8.14980224,
+        8.14949904
+      ],
+      "fastforest_margin_preferred_rank": 27,
+      "xgboost_margin_preferred_rank": 27
+    }
+  ]
+}

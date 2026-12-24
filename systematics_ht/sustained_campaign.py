@@ -304,7 +304,7 @@ def worker_command(row, output, manifest, manifest_sha):
     if row['backend'] in ('bare', 'core'):
         if command[-2] != row['result']:
             raise ValueError('native accepted argv envelope differs')
-        command[-3] = '@' + str(output / 'inputs.txt') if row['backend'] == 'bare' else str(output / 'analysis.txt')
+        command[-3] = '@' + str(output / 'inputs.txt') if row['backend'] == 'bare' else str(output / 'analysis.yaml')
         command[-2], command[-1] = result, manifest_sha
     else:
         command = finite.replace_option(command, '--input-list', manifest)
