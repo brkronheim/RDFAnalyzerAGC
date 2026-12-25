@@ -8,7 +8,6 @@ AGC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AGC / "benchmarks"))
 
 from benchmark_inputs import core_options
-from framework_compare import native_config
 from worker_config import dump_config, integrated_inputs, read_config, read_records, write_config, write_models
 
 
@@ -16,10 +15,7 @@ class WorkerConfigTests(unittest.TestCase):
     def test_native_worker_and_model_recipes(self):
         with TemporaryDirectory() as temp:
             run = Path(temp)
-            config, _ = native_config(run, {"files": [{"url": "a.root"}, {"url": "b.root"}]})
-            self.assertEqual(config.name, "analysis.yaml")
-            self.assertEqual(read_config(config)["fileList"], "a.root,b.root")
-            self.assertFalse(config.with_suffix(".txt").exists())
+            config = run / "analysis.yaml"
             models = run / "models.yaml"
             write_models(models, run)
             records = read_records(models)

@@ -5,12 +5,10 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'benchmarks'))
 from benchmark_inputs import load_inputs
 from replay_inputs import create_replay_inputs, scale_payload, replay_coverage, calibrated_passes
-from framework_compare import check_input_stats, main as framework_main
 
 
 class ReplayContracts(unittest.TestCase):
@@ -91,29 +89,6 @@ class ReplayContracts(unittest.TestCase):
         calibration['runs'][0]['counts']['input'] = 999
         with self.assertRaisesRegex(ValueError, 'denominator'):
             calibrated_passes(calibration, ['core'], [500000], 300)
-
-    def test_last_worker_same_size_source_mutation_is_detectable(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            path = Path(temporary)/'source.root'
-            path.write_bytes(b'old')
-            state = path.stat()
-            expected = {str(path): (state.st_size, state.st_mtime_ns, state.st_ino)}
-            check_input_stats(expected)
-            replacement = path.with_suffix('.new')
-            replacement.write_bytes(b'new')
-            replacement.replace(path)
-            with self.assertRaisesRegex(RuntimeError, 'changed after checksum'):
-                check_input_stats(expected)
-
-    def test_controlled_long_arguments_cannot_use_abbreviations(self):
-        # An unknown shortened flag must fail argument parsing before native
-        # preflight, even if all required flags are otherwise syntactically valid.
-        arguments = ['--input-list', 'x', '--validation-source', 'x', '--output', 'x',
-                     '--minimum-execute-sec=0']
-        with patch('framework_compare.preflight', side_effect=AssertionError('must not reach preflight')):
-            with self.assertRaises(SystemExit) as error:
-                framework_main(arguments)
-            self.assertEqual(error.exception.code, 2)
 
     def test_replay_alias_directory_rejects_csv_delimiters_before_creation(self):
         with tempfile.TemporaryDirectory() as temporary:

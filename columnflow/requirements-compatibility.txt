@@ -1,8 +1,0 @@
-# Explicit transitive compatibility choices, layered over unmodified pinned sources.
-# Historical Coffea 2023.10.0rc1 requires numpy>=1.22,<1.26.
-numpy==1.25.2
-numba==0.59.1
-scipy==1.11.4
-# dask-awkward2023.10.1 imports DataFrameTreeReduction removed in modern Dask.
-dask==2023.10.1
-dask-histogram==2023.10.0

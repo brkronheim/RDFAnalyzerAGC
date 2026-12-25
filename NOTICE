@@ -1,13 +1,5 @@
 Original benchmark code by Braden Kronheim is distributed under the MIT License in LICENSE.
 Third-party code and adaptations retain their upstream notices and licensing terms.
-See columnflow/NOTICE, columnflow/UPSTREAM-LICENSE, and bamboo/compiled/upstream_v1_1_0/LICENSE.
-
-The vendored Bamboo v1.1.0 compiled template and its instrumented adaptations
-in bamboo/compiled/main.cc and bamboo/systematics/compiled_ht10_main.cc retain
-the upstream Bamboo licensing notice in bamboo/compiled/upstream_v1_1_0/LICENSE.
-That directory's FindFilesystem.cmake carries its own BSD 3-Clause notice and
-accompanying Copyright.txt. A copy of GPL version 3 is in columnflow/UPSTREAM-LICENSE.
-
 Analysis task and adapted processing logic: IRIS-HEP Analysis Grand Challenge
 https://github.com/iris-hep/analysis-grand-challenge
 Active reference: v2.0.0, c37bf595519089fb1f20272721c705a20cd34d24
@@ -42,14 +34,6 @@ https://opendata.cern/docs/cms-getting-started-2015
 The ATLAS workflow uses the four-lepton collection from the ATLAS 2020
 educational Open Data release:
 https://opendata.cern.ch/record/atlas-15005
-
-The published comparison executes these independently fetched MIT-licensed sources:
-  ROOT project Analysis Grand Challenge, ee7946440d27a730d67a366ee495ca5c0735a57e
-  https://github.com/root-project/analysis-grand-challenge
-  IRIS-HEP calver Coffea AGC demo, 803e59b29785097f943e4320b52973c9142c64ba
-  https://github.com/iris-hep/calver-coffea-agc-demo
-The benchmark drivers verify source pins and supply runtime configuration and
-measurement hooks. Consult each source checkout for its license and notices.
 
 The input manifests refer to the public dataset hosts. ROOT files, prepared
 models and framework runtime packages are fetched separately.

@@ -18,14 +18,6 @@ target_link_libraries(rdf-agc-benchmark PRIVATE ${AGC_CORE_TARGET})
 add_executable(rdf-agc-inference EXCLUDE_FROM_ALL src/inference.cc)
 target_compile_features(rdf-agc-inference PRIVATE cxx_std_17)
 target_link_libraries(rdf-agc-inference PRIVATE ${AGC_CORE_TARGET})
-# The preloaded-matrix diagnostic links a Core build-tree object target.
-if(TARGET fastforest)
-    add_executable(rdf-agc-inference-kernel EXCLUDE_FROM_ALL src/inference_kernel.cc
-        $<TARGET_OBJECTS:fastforest>)
-    target_compile_features(rdf-agc-inference-kernel PRIVATE cxx_std_17)
-    target_include_directories(rdf-agc-inference-kernel PRIVATE
-        ${CMAKE_SOURCE_DIR}/core/extern/XGBoost-FastForest/include)
-endif()
 add_executable(rdf-agc-atlas EXCLUDE_FROM_ALL atlas/analysis.cc)
 target_compile_features(rdf-agc-atlas PRIVATE cxx_std_17)
 target_link_libraries(rdf-agc-atlas PRIVATE ${AGC_CORE_TARGET})
@@ -40,30 +32,9 @@ if(BUILD_TESTS AND TARGET coreAll)
     add_test(NAME AgcWorkloadTest COMMAND testAgcWorkload)
 endif()
 
-add_executable(rdf-agc-io EXCLUDE_FROM_ALL src/io.cc)
-target_compile_features(rdf-agc-io PRIVATE cxx_std_17)
-target_link_libraries(rdf-agc-io PRIVATE ${AGC_CORE_TARGET})
-
 add_executable(rdf-agc-integrated EXCLUDE_FROM_ALL integrated/analysis.cc)
 target_compile_features(rdf-agc-integrated PRIVATE cxx_std_17)
 target_link_libraries(rdf-agc-integrated PRIVATE ${AGC_CORE_TARGET})
-
-add_executable(rdf-agc-simple EXCLUDE_FROM_ALL simple/analysis.cc)
-target_compile_features(rdf-agc-simple PRIVATE cxx_std_17)
-target_link_libraries(rdf-agc-simple PRIVATE ${AGC_CORE_TARGET})
-
-# Direct ROOT control for the same minimal HT graph. No framework runtime.
-add_executable(rdf-agc-simple-bare EXCLUDE_FROM_ALL simple/bare_analysis.cc)
-target_compile_features(rdf-agc-simple-bare PRIVATE cxx_std_17)
-target_link_libraries(rdf-agc-simple-bare PRIVATE ROOT::ROOTDataFrame ROOT::Hist ROOT::Tree)
-
-add_executable(rdf-agc-hist-stress EXCLUDE_FROM_ALL stress/histograms.cc)
-target_compile_features(rdf-agc-hist-stress PRIVATE cxx_std_17)
-target_link_libraries(rdf-agc-hist-stress PRIVATE ${AGC_CORE_TARGET})
-
-# Prepared HT-only shape/weight comparison. Existing targets remain unchanged;
-# these opt-in controls require their own native/output acceptance before timing.
-add_subdirectory(systematics_ht)
 
 # Strict graph diagnostic for an SDK with native TH1 variation booking.
 if(NOT DEFINED AGC_CORE_VERSION OR AGC_CORE_VERSION VERSION_GREATER_EQUAL "1.2.0")

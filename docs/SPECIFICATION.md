@@ -4,15 +4,10 @@
 
 | Workload | Reference | Local status |
 | --- | --- | --- |
-| CMS task 0 | AGC 0.x, 2015 CMS Open Data in POET ntuples | Historical context only |
-| CMS task 1 | [IRIS-HEP v1.4.0](https://github.com/iris-hep/analysis-grand-challenge/tree/42a095692d6db879b862e6a78d0cce50c8c47c0c), converted NanoAOD, 25 GeV object thresholds | Historical experiments. No maintained task-1 runner or release measurements |
 | CMS task 2, histogram subset | [IRIS-HEP v2.0.0](https://github.com/iris-hep/analysis-grand-challenge/tree/c37bf595519089fb1f20272721c705a20cd34d24) | C++, Python/Numba, bare RDF, and modern Coffea. 20 matched slices with public single-file upstream validation |
 | CMS task 2, integrated reconstruction and ML | Same v2.0.0 processor and trained models | C++, Python/Numba and modern Coffea. Nine-sample campaign includes normalized reconstruction, integrated BDT and process-specific templates. Uses common float64 reconstruction and a keyed resolution shift |
 | CMS task 2, standalone BDT inference | Same v2.0.0 feature producer and fold models | C++, Python steering and XGBoost, on materialized upstream feature rows |
 | ATLAS HZZ | [Sibling HZZ example at v2.0.0](https://github.com/iris-hep/analysis-grand-challenge/tree/c37bf595519089fb1f20272721c705a20cd34d24/analyses/atlas-open-data-hzz) | C++, Python/Numba, bare RDF and Coffea. Direct TTree route with a matched-precision upstream oracle |
-| Minimum HT | Subset of CMS task 2, one nominal region | C++, bare RDataFrame, Python/Numba and Python steering, modern and legacy Coffea, PocketCoffea, Bamboo compiled/dataframe, ColumnFlow TAF/persisted workflow |
-| HT-only systematics | Local extension of minimum HT | Nominal, one reselected shape and eight analytic weight slices. Seven adapter families. Dedicated validation and campaign gates |
-| Diagnostic workloads | Local extensions | I/O branch recipes, warm sessions, storage stress, graph granularity, histogram booking, and local partition/retry. Each has an independent output contract |
 
 The [upstream task history](https://agc.readthedocs.io/en/latest/versionsdescription.html)
 also carries WIP labels for task 2. The pinned release processor defines the
@@ -94,13 +89,12 @@ upstream processor. [ATLAS inputs, selections and validation](../atlas/README.md
 
 | Task | Native C++ | Python authoring |
 | --- | --- | --- |
-| Minimal HT example | [simple/analysis.cc](../simple/analysis.cc) | [simple/analysis.py](../simple/analysis.py) |
 | Matched CMS graph, regions and histogram booking | [src/analysis.cc](../src/analysis.cc) | [python/analysis.py](../python/analysis.py) |
 | CMS physics kernels | [src/AgcWorkload.h](../src/AgcWorkload.h) | [python/kernels.py](../python/kernels.py) |
 | Reconstruction, BDT features, corrections and systematics | [integrated/analysis.cc](../integrated/analysis.cc), [Features.h](../integrated/Features.h), [Systematics.h](../integrated/Systematics.h) | [integrated/analysis.py](../integrated/analysis.py), [kernels.py](../integrated/kernels.py), [systematic_setup.py](../integrated/systematic_setup.py) |
 | Configuration and sample weights | [integrated/config/](../integrated/config/) and [sample_contract.py](../integrated/sample_contract.py) | Same configurations |
 | ATLAS selection and normalization | [atlas/analysis.cc](../atlas/analysis.cc), [AtlasWorkload.h](../atlas/AtlasWorkload.h) | [atlas/analysis.py](../atlas/analysis.py), [kernels.py](../atlas/kernels.py) |
-| Worker execution and model fit | [Worker suite](../benchmarks/run_suite.py) and [fit_ttbar.py](../benchmarks/fit_ttbar.py) | Same drivers |
+| Worker execution and model fit | [Full comparison](../benchmarks/full_compare.py) and [fit_ttbar.py](../benchmarks/fit_ttbar.py) | Same drivers |
 
 C++ uses typed callables on Core's graph, with numerical kernels compiled
 into the executable. Python declares the same graph and compiles selected

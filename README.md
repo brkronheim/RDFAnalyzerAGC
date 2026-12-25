@@ -34,6 +34,6 @@ The integrated Coffea worker can rank BDT candidates using raw XGBoost
 margins. Its default uses probabilities. A validation pass on 36,651 events
 compared 143,316 candidate rows with FastForest and found zero winner
 differences when both implementations ranked the same feature tensors
-by raw margin. [Ranking options](integrated/README.md#coffea-raw-margin-ranking)
+by raw margin. [Ranking options](integrated/README.md#precision-and-ranking)
 
 [MIT license](LICENSE) · [Upstream notices](NOTICE) · [Citation](CITATION.cff)

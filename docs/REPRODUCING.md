@@ -50,17 +50,12 @@ existing copy, add `-DONNXRUNTIME_ROOT_DIR=/path/to/onnxruntime-linux-x64-1.24.1
 Keep the SDK library directory on the loader path because the benchmark
 copies the Python binding into each benchmark's runtime directory. For a
 checkout-linked build, place this repository at `analyses/AGC` under the
-pinned Core checkout and configure with `-DRDF_ANALYSES=AGC`. The raw
-FastForest kernel diagnostic requires the checkout-linked `fastforest` object
-target. The standalone `rdf-agc-inference` executable uses the public BDT
-manager.
+pinned Core checkout and configure with `-DRDF_ANALYSES=AGC`.
 
 The modern lock is shared by the Core Python/Numba and Coffea workers.
-The [legacy/PocketCoffea lock](../requirements-pocket-py311.lock) and
-[local scheduler lock](../requirements-dask-driver-py312.lock) describe
-separate environments. Bamboo and ColumnFlow have their own pins and build
-instructions in [bamboo/](../bamboo/README.md) and
-[columnflow/](../columnflow/README.md).
+The optional PocketCoffea comparison uses a separate Python 3.11 environment
+with [its own lock](../requirements-pocket-py311.lock). Pass its interpreter
+as `--pocket-python` when selecting that backend for nominal-only comparisons.
 
 ## Deterministic smoke test
 
@@ -139,7 +134,7 @@ cmake --build "$AGC_WORK/agc-build" --target rdf-agc-integrated rdf-agc-inferenc
 
 The small file yields 47,004 upstream feature rows in 831 nominal 4j2b
 events. Keep the row audit untimed when reporting throughput. Use
-[streaming preparation](../ML_BENCHMARK.md) for larger inputs.
+`benchmarks/prepare_ml_stream.py --input-list LOCAL_MANIFEST` for larger inputs.
 
 ## Nine-sample run and fit
 
@@ -169,17 +164,8 @@ done
   --output "$AGC_WORK/fit-validation.json"
 ```
 
-Replay the known mass-boundary diagnosis with
-`benchmarks/audit_trijet_edge.py --output NEW_REPORT.json`. The script streams
-the official scaledown file and checks the 370 GeV edge in both arithmetic modes.
-
-The strict external check exits nonzero on deterministic bin differences and
-still writes its full report. The shipped nine-sample evidence includes one
-adjacent-bin migration. Independent workspace reproduction from the saved
-[v1.1.0 fit workspace](../evidence/cms-nine/workspace.json) or the fresh
-[development candidate workspace](../evidence/development/nine-workspace.json) needs only
-the fit stack. The candidate command adds `--strict --native-booking helper`
-to `full_compare.py`.
+The strict fit check writes a report before returning nonzero on
+deterministic bin differences.
 
 ### Run the full CMS inventory
 
@@ -226,7 +212,7 @@ To resume, rerun the campaign with the same arguments and output directory.
 The runner reuses accepted shards. The [Core 1.2 benchmark](CORE_1_2_BENCHMARK.md)
 describes the release run and its physics checks.
 
-## ATLAS and partitioned execution
+## ATLAS
 
 Download the twelve files using the [ATLAS manifest](../datasets/atlas-v2-files.json)
 and `stage_public.py`. Build target `rdf-agc-atlas` and run
@@ -234,94 +220,3 @@ and `stage_public.py`. Build target `rdf-agc-atlas` and run
 with `--executable "$AGC_WORK/agc-build/rdf-agc-atlas" --module-dir "$AGC_SDK/python"
 --python "$AGC_PY" --cpu "$AGC_CPU"`. The input is 302 MB.
 [ATLAS direct-TTree analysis](../atlas/README.md).
-
-For a partition/retry/reduction checkpoint, build an unpartitioned nominal
-oracle using the frozen runtime from the completed integrated comparison.
-Use two physical CPUs allowed by your affinity mask.
-
-```bash
-"$AGC_PY" -m pip install -r requirements-dask-driver-py312.lock
-export AGC_DASK_CPUS=8,9  # Select two available physical CPUs.
-
-"$AGC_PY" integrated/compare.py --reference "$AGC_REFERENCE" \
-  --input-list "$AGC_WORK/cms-small.json" --models "$AGC_WORK/models" \
-  --runtime-source "$AGC_WORK/integrated/runtime" --backends coffea \
-  --python "$AGC_PY" --cpu "$AGC_CPU" --repeats 1 --output "$AGC_WORK/nominal"
-
-"$AGC_PY" benchmarks/partition_compare.py run --executor dask \
-  --input-list "$AGC_WORK/cms-small.json" --runtime "$AGC_WORK/nominal/runtime" \
-  --validation-source "$AGC_WORK/nominal/results.json" --reference "$AGC_REFERENCE" \
-  --python "$AGC_PY" --cpu "$AGC_DASK_CPUS" --worker-counts 2 \
-  --range-mode source --chunksize 20000 --diagnostic-small-partitions \
-  --fail-partition 0 --repeats 1 --output "$AGC_WORK/dask-checkpoint"
-```
-
-In the [released checkpoint](../evidence/cms-integrated/local-dask-validation.json),
-each frontend retries one failed pre-commit task, commits both ranges exactly
-once, and matches the unpartitioned reference. Coffea in this test uses
-virtual arrays within each range. Use `--executor local` for the same
-partition contract without the scheduler. Measure distributed startup,
-dispatch and merge independently. For multiple hosts, stage the same byte
-manifest, ROOT ABI, model assets and output destination on every worker
-and provide a deployment-specific workflow. The Core Snakemake production
-DAG provides the deployment pattern.
-[Core production examples](https://github.com/brkronheim/RDFAnalyzerCore/tree/v1.1.0/examples/snakemake).
-
-## Core development qualification candidate
-
-The tested candidate is the local development revision
-`35a9ed598f9579b1f34ecb8a835b2737ff366978`. The original v1.1.0
-recipe remains available and reproduces the evidence shipped with that
-release. Use a checkout of the exact candidate for this qualification.
-Build the SDK, Python module, and AGC executables in separate prefixes
-for the two versions. Pass `-DAGC_CORE_VERSION` set to the version reported by the installed historical SDK when configuring the
-standalone AGC build for the candidate.
-
-Keep the ROOT ABI, compiler and Python versions from the original recipe.
-Set `RDF_AGC_REPO_ROOT`, `RDF_AGC_CORE_PYTHON_DIR`, `PYTHONPATH`, and
-`LD_LIBRARY_PATH` to the candidate source and installed SDK. Use the
-following options with the commands above.
-
-| Workflow | Candidate options |
-| --- | --- |
-| Small CMS | `--backends bare core core-strict python python-strict coffea --audit-events` with one supplied file and one thread |
-| CMS event parity | `benchmarks/validate_event_rows.py --benchmark RESULTS.json --input PUBLIC_FILE --output NEW_REPORT.json` |
-| Six-file matrix | `--backends core-baseline core core-strict bare coffea python-strict --baseline-executable OLD_BINARY --baseline-core-source OLD_CORE --repeats 3 --chunksize 1000000` |
-| Integrated CMS and nine-sample templates | `--strict --native-booking helper` |
-| ATLAS | `--strict`. Add `--sample mc_361106.Zee.4lep --audit-events` for the signed-weight checkpoint |
-| Dask source ranges | `--strict` on the nominal partition driver |
-| Runtime booking A/B | `benchmarks/native_booking_ab.py --source INTEGRATED_RESULT_DIRECTORY --output NEW_OUTPUT --cpu CPU_ID` with a completed matched comparison run without audit flags |
-
-Use `core` and `python` for the legacy histogram comparison. For the
-legacy integrated graph, omit `--strict` and use `--native-booking manual`. For the
-native fault diagnostics, build `rdf-agc-strict-probe` and pass a strict
-native YAML from the small CMS comparison and one mode from `definition`,
-`helper` and `raw`. The probe opens the small input and uses separate
-processes for the scenarios. [Graph and authoring findings](STRICT_AUTHORING.md).
-
-### Candidate performance diagnostics
-
-For integrated timing, stage the first regular nominal ttbar input from
-[the six-file manifest](../datasets/cms-six.json). Run the integrated command
-with the one-file local manifest, `--chunksize 1000000 --repeats 2`,
-`--backends core python-batch coffea --share-matrix --prune-records`, and
-`--strict --native-booking helper`. Omit the row audit from these
-timed runs. Run `--systematic-mode nominal`,
-`weights`, `shapes` and `all` in separate output directories. For the
-feature-call diagnostic, use the small file, add `--audit-calls` and keep
-those runs out of the timing table.
-
-For Python startup, `benchmarks/session_compare.py run` takes the validated
-six-file input and `--reference` pointing at a completed matched comparison.
-Use `--partitions 2 --repeats 2 --strict` and pass `--core-source`,
-`--core-build-directory` and `--module-dir` for the candidate artifacts.
-The runner alternates independent fresh jobs and a process that reuses a
-bounded session across the same disjoint input groups.
-
-The synthetic storage diagnostic uses the standalone
-`rdf-agc-hist-stress` target. Run `benchmarks/histogram_stress.py` with
-`--strict --entries 250000 --cases baseline weights0
---modes boost-sparse boost-dense coffea --repeats 2`, its executable and
-the candidate `--core-build-directory`. Compare its CPU and wall clocks
-with the documented native ROOT export overhead and keep the results
-outside the ordinary AGC physics benchmark.
