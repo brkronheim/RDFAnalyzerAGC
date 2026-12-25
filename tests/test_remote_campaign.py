@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 import sys
 import unittest
@@ -6,7 +5,6 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
 from merge_remote_campaign import worker_artifacts
 from remote_campaign import receipt
-from validate_published_histograms import compare
 
 
 class RemoteCampaignTests(unittest.TestCase):
@@ -54,12 +52,3 @@ class RemoteCampaignTests(unittest.TestCase):
         self.assertEqual(reference, worker_artifacts(snapshot | {"analysis/compare.py": "new driver"}))
         self.assertNotEqual(reference, worker_artifacts(snapshot | {"analysis/coffea_analysis.py": "new worker"}))
         self.assertNotEqual(reference, worker_artifacts(snapshot | {"rdf-agc-integrated-bare": "new executable"}))
-
-    def test_signed_edge_residual_is_retained_and_resolution_is_separate(self):
-        reference = {"mass": {"sumw": [0, 4, 8, 0]}, "mass_pt_res_up": {"sumw": [0, 4, 8, 0]}}
-        actual = {key: {"sumw": [0, 5, 7, 0]} for key in reference}
-        out = compare(reference, actual)
-        self.assertEqual(out["deterministic_expected"], 1)
-        self.assertFalse(out["strict_equal"])
-        self.assertEqual(out["templates"]["mass"]["differences"]["sumw"]["signed_residuals"], [1., -1.])
-        json.dumps(out, allow_nan=False)

@@ -85,7 +85,7 @@ class ReplayContracts(unittest.TestCase):
                            for name, chunk, elapsed in (('core', None, 1.), ('coffea', 500000, 2.))]}
         self.assertEqual(calibrated_passes(calibration, ['core', 'coffea'], [500000], 300), 345)
         with self.assertRaisesRegex(ValueError, 'missing calibration'):
-            calibrated_passes(calibration, ['core', 'pocket'], [500000], 300)
+            calibrated_passes(calibration, ['core', 'bare'], [500000], 300)
         calibration['runs'][0]['counts']['input'] = 999
         with self.assertRaisesRegex(ValueError, 'denominator'):
             calibrated_passes(calibration, ['core'], [500000], 300)

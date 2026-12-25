@@ -8,7 +8,6 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
 from benchmark_inputs import core_options, inspect_inputs, load_inputs
 from benchmark_metrics import enrich, rates
-from ttbar_campaign import ttbar_files
 
 
 class InputContractTests(unittest.TestCase):
@@ -56,14 +55,13 @@ class InputContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing branches"):
                 inspect_inputs(items[:1], ["missing"])
 
-    def test_six_file_campaign_totals_and_identity(self):
-        with tempfile.TemporaryDirectory() as directory:
-            files = ttbar_files(Path(directory))
-        self.assertTrue(all("local" not in item for item in ttbar_files()))
+    def test_six_file_manifest_totals_and_identity(self):
+        manifest = Path(__file__).resolve().parents[1] / "datasets/cms-six.json"
+        files = load_inputs(manifest=manifest)
+        self.assertEqual(len(files), 6)
         self.assertEqual(sum(item["expected_entries"] for item in files), 6426452)
         self.assertEqual(sum(item["bytes"] for item in files), 15876140320)
-        self.assertEqual(len({item["name"] for item in files}), 6)
-        self.assertTrue(all(item["cern"].rsplit("/", 1)[1] == Path(item["local"]).name for item in files))
+        self.assertTrue(all(len(item["sha256"]) == 64 for item in files))
 
     def test_reader_options_cannot_override_physics_or_input(self):
         self.assertEqual(core_options(["treeCacheEnabled=true"]), {"treeCacheEnabled": "true"})

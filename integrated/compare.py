@@ -85,7 +85,6 @@ def main():
     parser.add_argument('--reference',type=Path, required=True)
     parser.add_argument('--models',type=Path, required=True)
     parser.add_argument('--python',type=Path,default=Path(sys.executable))
-    parser.add_argument('--pocket-python',type=Path)
     parser.add_argument('--bare-executable', type=Path, help='same-kernel RDF executable for integrated reconstruction and BDT')
     parser.add_argument('--executable',type=Path,default=REPO/'build/analyses/AGC/rdf-agc-integrated')
     parser.add_argument('--core-build-directory',type=Path,help='Core build directory for freezing runtime libraries')
@@ -119,11 +118,9 @@ def main():
     parser.add_argument('--live-provenance',action='store_true',help='query current working-directory Git state in every RDF worker instead of using explicit staging-time context')
     parser.add_argument('--audit-calls',action='store_true',help='native feature-call instrumentation; untimed diagnostic contract')
     parser.add_argument('--share-matrix',action='store_true',help='opt-in shared feature matrix for both core BDT folds')
-    parser.add_argument('--prune-records',action='store_true',help='opt-in declared-input records in Coffea/Pocket to avoid materializing unused fields')
-    parser.add_argument('--backends',nargs='+',choices=('core','python','python-old','python-batch','bare','coffea','legacy-coffea','pocket'),default=['core','python','coffea'])
+    parser.add_argument('--prune-records',action='store_true',help='opt-in declared-input records in Coffea to avoid materializing unused fields')
+    parser.add_argument('--backends',nargs='+',choices=('core','python','python-old','python-batch','bare','coffea'),default=['core','python','coffea'])
     args=parser.parse_args()
-    if {'pocket', 'legacy-coffea'}.intersection(args.backends) and args.pocket_python is None:
-        parser.error('--pocket-python is required for PocketCoffea and legacy Coffea')
     rdf_backends=('core','python','python-old','python-batch')
     if args.python_correction_booking=='batch' and (not args.systematics or args.sample_variation!='nominal' or args.systematic_mode not in ('all','weights')
             or not any(name.startswith('python') for name in args.backends)):
@@ -143,11 +140,7 @@ def main():
         parser.error('bare integrated RDF requires normalized reconstruction and generator sums, without row or call audits')
     if args.bare_executable is not None and ('bare' not in args.backends or args.runtime_source is not None):
         parser.error('a bare executable can only be added to a fresh bare runtime')
-    if args.reconstruction and {'legacy-coffea','pocket'}.intersection(args.backends):
-        parser.error('legacy/Pocket adapters do not yet book the reconstruction add-on')
     if args.systematics and args.audit_original_precision:parser.error('run original32 audit separately from the systematic campaign')
-    if {'legacy-coffea','pocket'}.intersection(args.backends) and args.systematics:
-        parser.error('legacy/Pocket adapters currently implement nominal processing')
     if args.repeats<1 or args.chunksize<1 or args.threads!=1 or len(set(args.backends))!=len(args.backends):
         parser.error('positive repetitions/chunks, unique backends, and currently one thread required')
     if args.input_passes<1 or not math.isfinite(args.minimum_execute_seconds) or args.minimum_execute_seconds<0 or not math.isfinite(args.timeout) or args.timeout<=args.minimum_execute_seconds:
@@ -170,7 +163,7 @@ def main():
     if args.runtime_source and (args.python_module_directory or args.baseline_python_directory or args.bare_executable):
         parser.error('artifact overrides cannot replace an automatically selected frozen suite runtime')
     items=load_inputs(manifest=args.input_list)
-    book_genweights=args.book_genweights or 'pocket' in args.backends
+    book_genweights=args.book_genweights
     validated=inspect_inputs(items,[*BRANCHES,*(['genWeight'] if book_genweights else [])])
     physical_input=validated
     physical_identity=input_identity(physical_input['files'])
@@ -362,16 +355,14 @@ def main():
                     **({'strict_systematics':True} if args.strict else {})},indent=2))
                 command=[str(args.python),str(analysis_dir/'analysis.py'),'--config',str(config),'--output',str(result)]
             else:
-                interpreter=args.pocket_python if backend in ('pocket','legacy-coffea') else args.python
-                script='pocket_analysis.py' if backend=='pocket' else 'coffea_analysis.py'
-                command=[str(interpreter),str(analysis_dir/script),'--input-list',str(manifest),'--reference',str(args.reference),
+                command=[str(args.python),str(analysis_dir/'coffea_analysis.py'),'--input-list',str(manifest),
+                         '--reference',str(args.reference),
                          '--models',str(models),'--output',str(result),'--chunksize',str(args.chunksize)]
                 if args.audit_rows:command+=['--audit-output',str(skim)]
                 if args.systematics:command+=['--systematics','--systematic-mode',args.systematic_mode,'--normalization',repr(normalization),'--corrections',str(corrections)]
-                if backend in ('coffea','legacy-coffea'):
-                    command+=['--process',args.process]
-                    if args.reconstruction:command+=['--reconstruction']
-                if book_genweights and backend!='pocket':command+=['--book-genweights']
+                command+=['--process',args.process]
+                if args.reconstruction:command+=['--reconstruction']
+                if book_genweights:command+=['--book-genweights']
                 if args.prune_records:command+=['--prune-records']
             command=['taskset','-c',args.cpu,*command]
             selected_modules=runtime/'python-before' if backend=='python-old' else modules

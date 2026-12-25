@@ -35,6 +35,9 @@ folds. The output gives the number of compared rows and different winners
 for each shape. In the local 143,316-row audit, the two evaluators selected
 the same winner in every event.
 
+Use `integrated/audit_precision.py` to identify changes in saved audit
+rows when repeating the comparison with `--audit-original-precision`.
+
 ## Run and verify
 
 Follow the [integrated workflow](../docs/REPRODUCING.md#integrated-reconstruction-and-ml)

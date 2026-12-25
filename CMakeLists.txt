@@ -15,9 +15,6 @@ endif()
 add_executable(rdf-agc-benchmark EXCLUDE_FROM_ALL src/analysis.cc)
 target_compile_features(rdf-agc-benchmark PRIVATE cxx_std_17)
 target_link_libraries(rdf-agc-benchmark PRIVATE ${AGC_CORE_TARGET})
-add_executable(rdf-agc-inference EXCLUDE_FROM_ALL src/inference.cc)
-target_compile_features(rdf-agc-inference PRIVATE cxx_std_17)
-target_link_libraries(rdf-agc-inference PRIVATE ${AGC_CORE_TARGET})
 add_executable(rdf-agc-atlas EXCLUDE_FROM_ALL atlas/analysis.cc)
 target_compile_features(rdf-agc-atlas PRIVATE cxx_std_17)
 target_link_libraries(rdf-agc-atlas PRIVATE ${AGC_CORE_TARGET})
@@ -35,13 +32,6 @@ endif()
 add_executable(rdf-agc-integrated EXCLUDE_FROM_ALL integrated/analysis.cc)
 target_compile_features(rdf-agc-integrated PRIVATE cxx_std_17)
 target_link_libraries(rdf-agc-integrated PRIVATE ${AGC_CORE_TARGET})
-
-# Strict graph diagnostic for an SDK with native TH1 variation booking.
-if(NOT DEFINED AGC_CORE_VERSION OR AGC_CORE_VERSION VERSION_GREATER_EQUAL "1.2.0")
-    add_executable(rdf-agc-strict-probe EXCLUDE_FROM_ALL tests/strict_booking_probe.cc)
-    target_compile_features(rdf-agc-strict-probe PRIVATE cxx_std_17)
-    target_link_libraries(rdf-agc-strict-probe PRIVATE ${AGC_CORE_TARGET})
-endif()
 
 # The integrated direct-RDF control pulls FastForest and correctionlib objects
 # from the SDK's static archive. It deliberately skips the SDK link interface

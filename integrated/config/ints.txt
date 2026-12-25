@@ -1,6 +1,0 @@
-# Quality requirements and model-specific combinatoric contract.
-agc_ml_electron_id=4
-agc_ml_jet_id_mask=4
-agc_ml_min_jets=4
-agc_ml_min_tags=2
-agc_ml_max_jets=6

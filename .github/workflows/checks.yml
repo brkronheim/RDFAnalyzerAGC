@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: brkronheim/RDFAnalyzerCore
-          ref: v1.2.0
+          # Core 1.2.0 release source
+          ref: bab651f125b70cf9037d3250dbbeff1c8e045098
           path: core-source
           persist-credentials: false
       - uses: actions/setup-python@v5

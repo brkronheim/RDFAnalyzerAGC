@@ -3,19 +3,22 @@
 ## Build with the public Core SDK
 
 Run from this repository. Use x86-64 EL9 with the environment from
-[RDFAnalyzerCore 1.2.0](https://github.com/brkronheim/RDFAnalyzerCore/tree/v1.2.0)
+[RDFAnalyzerCore 1.2.0](https://github.com/brkronheim/RDFAnalyzerCore/tree/bab651f125b70cf9037d3250dbbeff1c8e045098)
 and access to the public CERN CVMFS software distribution for this recipe.
 Use scratch space with several GB free for the build, virtual environment,
 SDK and frozen runtime. Set `TMPDIR` to choose the scratch filesystem.
 The tested combination is GCC 11.5.0, ROOT 6.40.04, Python 3.12.11, Boost 1.88.0
 and CPU ONNX Runtime 1.24.1. The Core-only build relies on public software and input files. The SDK also supports a separately installed ABI-matched ROOT
-and compiler environment following the [Core SDK guide](https://github.com/brkronheim/RDFAnalyzerCore/blob/v1.2.0/docs/ANALYZER_SDK.md).
+and compiler environment following the [Core SDK guide](https://github.com/brkronheim/RDFAnalyzerCore/blob/bab651f125b70cf9037d3250dbbeff1c8e045098/docs/ANALYZER_SDK.md).
 
 ```bash
 export AGC_WORK="$(mktemp -d)"
 export AGC_CORE="$AGC_WORK/core"
 export AGC_SDK="$AGC_WORK/sdk"
-git clone --branch "${AGC_CORE_REF:-v1.2.0}" https://github.com/brkronheim/RDFAnalyzerCore.git "$AGC_CORE"
+git init "$AGC_CORE"
+git -C "$AGC_CORE" fetch --depth=1 https://github.com/brkronheim/RDFAnalyzerCore.git \
+  "${AGC_CORE_REF:-bab651f125b70cf9037d3250dbbeff1c8e045098}"
+git -C "$AGC_CORE" checkout --detach FETCH_HEAD
 git -C "$AGC_CORE" rev-parse HEAD
 git -C "$AGC_CORE" submodule update --init --recursive -- core/extern
 export RDF_CVMFS_ROOT_RELEASE=6.40.04
@@ -53,9 +56,6 @@ checkout-linked build, place this repository at `analyses/AGC` under the
 pinned Core checkout and configure with `-DRDF_ANALYSES=AGC`.
 
 The modern lock is shared by the Core Python/Numba and Coffea workers.
-The optional PocketCoffea comparison uses a separate Python 3.11 environment
-with [its own lock](../requirements-pocket-py311.lock). Pass its interpreter
-as `--pocket-python` when selecting that backend for nominal-only comparisons.
 
 ## Deterministic smoke test
 
@@ -120,7 +120,7 @@ remote access assumptions are described in [DATASETS.md](../DATASETS.md).
 ## Integrated reconstruction and ML
 
 ```bash
-cmake --build "$AGC_WORK/agc-build" --target rdf-agc-integrated rdf-agc-inference --parallel 2
+cmake --build "$AGC_WORK/agc-build" --target rdf-agc-integrated --parallel 2
 "$AGC_PY" benchmarks/prepare_ml.py --reference "$AGC_REFERENCE" --input "$AGC_INPUT" \
   --output "$AGC_WORK/models"
 

@@ -6,7 +6,6 @@
 | --- | --- | --- |
 | CMS task 2, histogram subset | [IRIS-HEP v2.0.0](https://github.com/iris-hep/analysis-grand-challenge/tree/c37bf595519089fb1f20272721c705a20cd34d24) | C++, Python/Numba, bare RDF, and modern Coffea. 20 matched slices with public single-file upstream validation |
 | CMS task 2, integrated reconstruction and ML | Same v2.0.0 processor and trained models | C++, Python/Numba and modern Coffea. Nine-sample campaign includes normalized reconstruction, integrated BDT and process-specific templates. Uses common float64 reconstruction and a keyed resolution shift |
-| CMS task 2, standalone BDT inference | Same v2.0.0 feature producer and fold models | C++, Python steering and XGBoost, on materialized upstream feature rows |
 | ATLAS HZZ | [Sibling HZZ example at v2.0.0](https://github.com/iris-hep/analysis-grand-challenge/tree/c37bf595519089fb1f20272721c705a20cd34d24/analyses/atlas-open-data-hzz) | C++, Python/Numba, bare RDF and Coffea. Direct TTree route with a matched-precision upstream oracle |
 
 The [upstream task history](https://agc.readthedocs.io/en/latest/versionsdescription.html)
